@@ -1,0 +1,16 @@
+{
+  "decision_metrics": {
+    "Accuracy": 0.75,
+    "F1-Score": 0.75,
+    "MCC": 0.5,
+    "Balanced Accuracy": 0.75,
+    "G-mean": 0.75
+  },
+  "rouge_metrics": {
+    "ROUGE1": 0.571,
+    "ROUGE2": 0.231,
+    "ROUGEL": 0.5,
+    "ROUGELSUM": 0.5
+  },
+  "semantic_alignment_max_sim": 0.573
+}
