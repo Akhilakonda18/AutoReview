@@ -1,0 +1,363 @@
+================================================================================
+AUTOREVIEW - RESEARCH PAPER REVIEW REPORT
+================================================================================
+
+Paper: C:\major project\AutoReview\outputs\uploaded_papers\20261225_183535_950319_Sample_Research_Paper_for_AutoReview_Testing.pdf
+Generated: 2026-12-25 18:37:07
+
+================================================================================
+INDIVIDUAL AGENT RESULTS
+================================================================================
+
+--------------------------------------------------------------------------------
+Structure Agent
+--------------------------------------------------------------------------------
+SCORE: 8.5/10
+
+STRENGTHS:
+- Clear structural organization containing all essential sections: Abstract, Introduction, Related Work, Methodology, Experimental Results, Discussion and Limitations, Conclusion, and References.
+- Logical flow moving smoothly from the problem statement and background to architecture design, empirical evaluation, limitations, and future directions.
+- Concise and well-formatted presentation of quantitative metrics and hardware performance benchmarks in Table I.
+
+WEAKNESSES:
+- The evaluation is limited to a single curated repository (PlantVillage subset) without real-world field imagery testing, as noted by the authors.
+- Ablation analysis and baseline comparisons are relatively narrow (restricted to three lightweight CNN baselines and a single-seed evaluation).
+- Class-wise confusion matrices and multi-seed statistical significance metrics are omitted.
+
+KEY FINDINGS / GAPS:
+- LeafFormer-Lite achieves 96.4% top-1 accuracy with 1.8M parameters and 0.42 GFLOPs, running at 24.5 FPS on a Raspberry Pi 4.
+- Removing the self-attention blocks causes accuracy to drop to 94.3%, demonstrating the utility of global context modeling.
+- Gap exists in testing cross-dataset generalization on complex, real-world field images with varying illumination and occlusion.
+
+SUGGESTIONS:
+- Expand experimental validation to include field-captured images with unconstrained backgrounds, variable illumination, and occlusions.
+- Incorporate multi-seed random initializations and report standard deviations to establish statistical significance.
+- Include class-wise performance breakdowns or confusion matrices to identify specific disease categories where the model struggles.
+
+EVIDENCE AND LIMITATIONS:
+- The evaluation relies entirely on the supplied manuscript text; external reference papers provided in context (e.g., reference paper1.pdf, reference paper2.pdf) were not used to judge the internal manuscript structure.
+- All structural observations are strictly derived from the visible sections and text of the submitted manuscript.
+
+--------------------------------------------------------------------------------
+Novelty Agent
+--------------------------------------------------------------------------------
+NOVELTY SCORE: 6/10
+
+STRENGTHS:
+- Proposes a specific lightweight hybrid architecture ("LeafFormer-Lite") combining MobileNet-style inverted residuals with a compact self-attention bottleneck tailored for edge devices.
+- Provides concrete, reproducible resource-consumption metrics including parameter counts (1.8M), GFLOPs (0.42), top-1 accuracy (96.4%), and on-device frames-per-second measurements (24.5 FPS on a Raspberry Pi 4).
+- Includes a targeted ablation study evaluating the removal of the self-attention blocks to quantify the contribution of global context modeling.
+
+WEAKNESSES:
+- The architectural components (inverted residuals and multi-head self-attention) are well-established individually in prior literature (e.g., MobileNet and Vision Transformers), limiting broader structural originality.
+- Evaluation is restricted to a single curated repository subset (PlantVillage) involving 10 tomato and potato classes, omitting real-world field imagery with complex backgrounds.
+- Comparison is limited to three baseline models, excluding other recent lightweight hybrid architectures.
+
+KEY FINDINGS / GAPS:
+- The manuscript claims novelty in introducing a two-stage stem combining inverted residuals with a compact self-attention bottleneck for edge-based plant pathology.
+- The retrieved external evidence (e.g., Reference Paper 1, arXiv dataset on distributed peer review, and automated literature review studies) focuses entirely on natural language processing, scientific literature review automation, and peer review systems; none of the retrieved evidence discusses plant leaf disease detection, edge AI vision models, or hybrid CNN-Transformer architectures. Thus, external evidence neither overlaps with nor invalidates the manuscript's specific computer vision application.
+- Gaps noted in the manuscript include the lack of cross-dataset generalization tests on field-captured imagery, omitted class-wise confusion matrices, and the absence of evaluation across multiple random seeds.
+
+SUGGESTIONS:
+- Expand the experimental evaluation to include real-world field images featuring varying illumination, occlusion, and background clutter.
+- Compare LeafFormer-Lite against a broader range of recent lightweight vision transformers and hybrid models (e.g., MobileViT).
+- Incorporate statistical significance testing across multiple random seeds and provide detailed class-wise performance breakdowns.
+
+EVIDENCE AND LIMITATIONS:
+- Retrieved evidence sources (reference paper1.pdf and arXiv dataset) pertain to automated literature review generation, NLP approaches (spaCy, T5, GPT-3.5), and distributed peer review; they do not contain computer vision or plant disease detection models. Consequently, direct comparisons to prior edge-AI plant disease architectures cannot be made from the supplied evidence set.
+- Limitations of this analysis: The assessment is constrained strictly to the provided manuscript text and the supplied external retrieval set; absence of prior work in the retrieval set does not imply absolute global originality.
+
+--------------------------------------------------------------------------------
+Methodology Agent
+--------------------------------------------------------------------------------
+METHODOLOGY SCORE: 7.5/10
+
+STRENGTHS:
+- Clear architectural description of the hybrid design, detailing the transition from depthwise separable convolutions/inverted residual blocks to a multi-head self-attention stage at the 14 × 14 feature map resolution.
+- Specific training hyperparameters and data splitting configurations are provided (AdamW, learning rate 3 × 10−4, cosine decay, 40 epochs, batch size 32, 70/15/15 split on 12,000 images).
+- Concrete deployment evaluation criteria (parameters, GFLOPs, top-1 accuracy, and Raspberry Pi 4 frames per second measured via ONNX Runtime).
+- Explicit acknowledgment of limitations, including the lack of field imagery evaluation, omission of multi-seed statistical significance testing, and a restricted baseline comparison.
+
+WEAKNESSES:
+- The ablation study description is minimal (only reporting a drop to 94.3% accuracy when removing self-attention blocks) without broader parameter or component-wise sensitivity analyses.
+- Only three lightweight CNN baselines were evaluated, omitting comparison with newer hybrid or transformer-based edge architectures.
+
+KEY FINDINGS / GAPS:
+- LeafFormer-Lite achieves 96.4% top-1 accuracy using 1.8 million parameters and 0.42 GFLOPs, running at 24.5 FPS on a Raspberry Pi 4.
+- Removing the self-attention bottleneck reduces top-1 accuracy to 94.3%, indicating that global context modeling aids in differentiating visually similar disease symptoms (e.g., early vs. late blight).
+- Real-world validation on cluttered field-captured imagery is identified as an open gap for future work.
+
+SUGGESTIONS:
+- Evaluate cross-dataset generalization and robustness under real-world field conditions featuring variable illumination and complex backgrounds.
+- Expand the baseline comparisons to include more recent lightweight hybrid architectures.
+- Conduct multi-seed training runs to report statistical variance and provide class-wise confusion matrices.
+
+EVIDENCE AND LIMITATIONS:
+- The evaluation relies entirely on a curated subset of the PlantVillage benchmark (10 tomato and potato classes, 12,000 total images); retrieved evidence or external datasets not explicitly cited in the primary manuscript are absent from this assessment.
+
+--------------------------------------------------------------------------------
+Literature Agent
+--------------------------------------------------------------------------------
+LITERATURE SCORE: 6/10
+
+STRENGTHS:
+- The related work section efficiently contextualizes the transition from traditional computer vision and standard CNNs (ResNet, DenseNet, AlexNet, GoogLeNet) to mobile-oriented architectures (MobileNetV3) and Vision Transformers.
+- Cites foundational and highly relevant literature in the domain, including the PlantVillage dataset repository paper [1], Vision Transformers [2], early deep learning plant disease detection by Mohanty et al. [3], and MobileNetV3 [4].
+- Clearly identifies the research gap: standard CNNs struggle with long-range spatial relationships, while vanilla Vision Transformers exceed typical edge hardware memory and compute budgets.
+
+WEAKNESSES:
+- The literature review is relatively brief (spanning only two paragraphs in Section II), lacking an in-depth discussion of existing hybrid CNN-Transformer architectures specifically designed for resource-constrained or agricultural applications.
+- The manuscript explicitly notes in its discussion that it omitted comparisons against recent hybrid architectures, reflecting a gap in covering the broader related literature on lightweight hybrid models.
+
+KEY FINDINGS / GAPS:
+- The manuscript identifies the trade-off between the local feature extraction capabilities of CNNs and the global context modeling of Transformers as the core architectural gap for edge-based plant pathology.
+- It highlights that existing literature predominantly focuses on either pure CNNs or resource-heavy Transformers, failing to provide optimal lightweight hybrid trade-offs for real-time edge deployment on agricultural devices.
+
+SUGGESTIONS:
+- Expand the related work section to include a more thorough review of recent lightweight hybrid CNN-Transformer models (e.g., MobileViT or similar compact architectures) to better position LeafFormer-Lite within the current state of the art.
+- Discuss prior literature addressing field-condition challenges (e.g., complex backgrounds, varying illumination) to further motivate the transition from controlled benchmarks to real-world deployment.
+
+EVIDENCE AND LIMITATIONS:
+- Retrieved external evidence (such as references discussing automated systematic literature reviews and NLP/ML pipelines like reference paper1.pdf and arXiv: Distributed peer review) pertains to automated scientific reviewing and review generation tools, which are outside the primary focus of the submitted manuscript (crop disease detection). These retrieved documents cannot be used to prove missing citations or gaps in the manuscript's specific computer vision domain.
+- The supplied manuscript text is treated as the primary source for evaluating its related work coverage and research gap explanations; limitations are clearly acknowledged regarding the omission of broader hybrid baseline comparisons.
+
+--------------------------------------------------------------------------------
+Experiment Agent
+--------------------------------------------------------------------------------
+EXPERIMENT SCORE: 7.5/10
+
+STRENGTHS:
+- Clear evaluation setup reporting exact dataset splits (12,000 images from PlantVillage partitioned into 70% training, 15% validation, and 15% test splits across 10 tomato and potato classes).
+- Comprehensive performance metrics covering multiple dimensions: model size (parameters), computational complexity (GFLOPs), classification accuracy (Top-1 Acc. %), and deployment throughput (FPS on Raspberry Pi 4).
+- Provides a direct empirical comparison against established lightweight baselines (MobileNetV2, MobileNetV3-Small, and ShuffleNetV2) under identical testing conditions.
+- Includes a targeted ablation experiment removing the self-attention blocks to quantify the contribution of global context modeling.
+- Transparent reporting of hardware/runtime environment specifications (single-threaded CPU using ONNX Runtime).
+
+WEAKNESSES:
+- Absence of statistical significance testing across multiple random seeds, as explicitly acknowledged in the limitations.
+- Limited baseline diversity, restricted to three standard lightweight CNN architectures without comparison to recent hybrid CNN-Transformer models.
+- Evaluation is confined to a single curated repository (PlantVillage) lacking real-world field imagery with complex backgrounds, illumination variations, and occlusions.
+- Omission of class-wise performance metrics (such as per-class precision, recall, confusion matrices, or F1-scores).
+
+KEY FINDINGS / GAPS:
+- LeafFormer-Lite achieves a top-1 accuracy of 96.4% with 1.8M parameters and 0.42 GFLOPs, outperforming MobileNetV3-Small (94.1%) by 2.3 percentage points while running at 24.5 FPS on a Raspberry Pi 4.
+- Ablation results demonstrate that removing the self-attention stage drops accuracy to 94.3%, highlighting its utility in distinguishing visually similar symptoms like early and late blight.
+- Gap: Generalization to real-world, in-the-field agricultural conditions is not reported in the supplied manuscript.
+
+SUGGESTIONS:
+- Conduct evaluations across multiple random seeds and report variance/confidence intervals for accuracy metrics.
+- Expand baseline comparisons to include recent lightweight hybrid architectures or compact Vision Transformers.
+- Perform evaluations on out-of-distribution or field-captured datasets featuring complex backgrounds and lighting variations.
+- Provide class-wise performance breakdowns (confusion matrices or per-class F1-scores) to assess bias across the 10 classes.
+
+EVIDENCE AND LIMITATIONS:
+- The submitted manuscript provides concrete experimental results, training hyperparameters, and hardware benchmarks.
+- Retrieved external evidence (such as reference paper1.pdf regarding automated literature reviews and SciTLDR) is entirely unrelated to this manuscript's edge AI and crop disease detection experiments; therefore, retrieved evidence was not used to verify these specific numerical claims, and all evaluations rely strictly on the supplied manuscript.
+
+--------------------------------------------------------------------------------
+Writing Agent
+--------------------------------------------------------------------------------
+WRITING SCORE: 9/10
+
+STRENGTHS:
+- Exceptionally clear and concise academic prose with a logical flow from introduction to conclusion.
+- Precise terminology regarding deep learning, edge devices, and agricultural applications (e.g., "depthwise separable convolutional blocks", "multi-head self-attention stage").
+- Well-structured methodology and results sections, complete with an explicitly referenced table (Table I) and an effective ablation experiment description.
+- Transparent discussion of limitations, addressing real-world field imagery constraints and omitted statistical significance checks.
+
+WEAKNESSES:
+- The citation for the dataset in Section III.B points to [1] (Hughes and Salathé, 2015), which describes an open access repository of images, but the exact partitioning details (e.g., 70/15/15 split of 12,000 images) are not fully detailed regarding class stratification methods.
+- The ablation study description in Section IV ("In a brief ablation removing the self-attention blocks...") lacks a dedicated subsection or table, making the ablation results slightly informal.
+
+KEY FINDINGS / GAPS:
+- LeafFormer-Lite achieves 96.4% top-1 accuracy using 1.8M parameters and 0.42 GFLOPs, running at 24.5 FPS on a Raspberry Pi 4.
+- The model improves top-1 accuracy by 2.3 percentage points over MobileNetV3-Small.
+- Gaps include the lack of evaluation on real-world field imagery with varying illumination, occlusion, and soil backgrounds, as well as the omission of class-wise confusion matrices and cross-seed statistical significance.
+
+SUGGESTIONS:
+- Expand the ablation findings into a brief standalone paragraph or table to give the self-attention removal experiment more formal prominence.
+- Provide additional details regarding class stratification in the 70/15/15 dataset partition to ensure full reproducibility.
+
+EVIDENCE AND LIMITATIONS:
+- The evaluation is based entirely on the supplied manuscript text and its internal tables. Retrieved external evidence discusses separate literature review automation tools and is not applicable to evaluating this manuscript's writing quality or empirical claims.
+- Any claims regarding broader real-world deployment beyond the Raspberry Pi 4 and PlantVillage subset are not supported by the supplied manuscript.
+
+--------------------------------------------------------------------------------
+Citation Agent
+--------------------------------------------------------------------------------
+CITATION SCORE: 9/10
+
+STRENGTHS:
+- The submitted manuscript provides a clean, properly formatted reference list containing 4 entries ([1] through [4]).
+- All in-text citations ([1], [2], [3], [4]) correspond directly and correctly to the numbered entries in the reference list.
+- Citations are appropriately placed to support foundational claims (e.g., PlantVillage repository [1], Vision Transformers [2], Mohanty et al. plant disease detection [3], and MobileNetV3 [4]).
+- No orphaned citations or broken reference pointers were detected in the main text.
+
+WEAKNESSES:
+- The reference list is relatively sparse (only 4 references), omitting broader context on recent hybrid CNN-Transformer architectures for edge vision, which the discussion acknowledges ("excluding recent hybrid architectures").
+- Partial text scope prevents deeper verification of potential missing citations regarding specialized edge-optimized self-attention mechanisms.
+
+KEY FINDINGS / GAPS:
+- The manuscript correctly links its dataset, architectural foundations, and baseline models to standard literature references ([1]–[4]).
+- The external retrieved evidence papers discuss completely different topics (automated literature reviews using NLP/RAG/SciTLDR and distributed peer review) and do not overlap with this manuscript's domain of crop leaf disease detection on edge devices; thus, they are irrelevant comparison artifacts and do not indicate missing citations.
+
+SUGGESTIONS:
+- Expand the literature review and reference list to include recent peer-reviewed studies on lightweight hybrid CNN-Transformer models designed for resource-constrained vision tasks.
+- Ensure cross-referencing of specific hardware benchmark frameworks if ONNX Runtime optimization details are expanded in future versions.
+
+EVIDENCE AND LIMITATIONS:
+- The submitted manuscript serves as the primary source for evaluating internal citation consistency and coverage.
+- Retrieved external evidence ([Evidence 1] through [5]) pertains to automated literature review systems and peer review, which are entirely orthogonal to the submitted agricultural edge-AI manuscript; consequently, they cannot be used to prove missing citations for this paper.
+- The evaluation is limited to the provided text and reference entries; no external citation databases were queried beyond the supplied evidence context.
+
+================================================================================
+SCORE FUSION
+================================================================================
+
+Overall Score: 7.64/10
+
+================================================================================
+FINAL CONSOLIDATED REVIEW
+================================================================================
+
+==================================================
+FINAL CONSOLIDATED REVIEW
+==================================================
+
+OVERALL SCORE:
+7.64/10
+
+VERIFICATION SUMMARY:
+- Out of seven specialist reviews, five (Structure, Methodology, Experiment, Writing, and Citation) were verified as SUPPORTED based on the supplied manuscript text and internal tables.
+- Two specialist reviews (Novelty and Literature) were marked as UNVERIFIED because the supplied external research evidence set consisted entirely of papers on automated literature review generation, NLP tools, and distributed peer review, which are completely orthogonal to computer vision and plant pathology.
+- Independent external domain evidence verification was unavailable due to this mismatch in the retrieved evidence set. No specialist finding is rejected solely due to this verification limitation.
+
+EXECUTIVE SUMMARY:
+- The manuscript introduces "LeafFormer-Lite," a lightweight hybrid architecture combining inverted residuals and a compact self-attention bottleneck for edge-based plant disease detection on resource-constrained devices like a Raspberry Pi 4.
+- The work is supported by concrete empirical evaluations, achieving 96.4% top-1 accuracy with 1.8M parameters, 0.42 GFLOPs, and 24.5 FPS on a Raspberry Pi 4 using a curated PlantVillage subset.
+- Key weaknesses include the lack of real-world field imagery testing, the absence of multi-seed statistical significance testing, a restricted baseline comparison against only three lightweight CNN models, and a sparse literature review.
+
+MAJOR STRENGTHS:
+- Clear structural organization with logical flow and a well-formatted performance metrics table (Table I).
+- Concrete, reproducible resource-consumption and performance metrics (1.8M parameters, 0.42 GFLOPs, 96.4% top-1 accuracy, and 24.5 FPS).
+- Transparent acknowledgment of limitations, including the lack of field imagery and multi-seed validation.
+- Clean internal citation formatting and consistent reference mapping.
+
+MAJOR WEAKNESSES:
+- Evaluation is restricted to a single curated repository (PlantVillage subset) without real-world field imagery testing under varying illumination, occlusion, or background clutter.
+- Baseline comparisons are narrow, restricted to three lightweight CNN models without evaluation against recent hybrid CNN-Transformer architectures.
+- Omission of class-wise confusion matrices, per-class performance metrics, and multi-seed statistical significance testing.
+- Relatively sparse literature review and reference list (4 references) that omit broader context on recent lightweight hybrid edge vision models.
+
+STRUCTURAL ISSUES:
+- The evaluation is limited to a single curated repository (PlantVillage subset) without real-world field imagery testing, as noted by the authors.
+- Ablation analysis is minimal, and class-wise confusion matrices or multi-seed statistical significance metrics are omitted.
+
+NOVELTY AND RESEARCH GAP:
+- Proposes a specific lightweight hybrid architecture combining MobileNet-style inverted residuals with a compact self-attention bottleneck tailored for edge devices.
+- Architectural components (inverted residuals and self-attention) are well-established individually in prior literature, limiting broader structural originality.
+- The research gap addresses the trade-off between local CNN feature extraction and Transformer global context modeling for edge hardware, though broader comparison to recent hybrid models is missing.
+
+METHODOLOGY ISSUES:
+- Minimal ablation study reporting only a single accuracy drop (to 94.3%) when removing self-attention blocks, without broader parameter or component-wise sensitivity analyses.
+- Restricted baseline comparison lacking recent hybrid or transformer-based edge architectures.
+
+EXPERIMENTAL ISSUES:
+- Absence of statistical significance testing across multiple random seeds, as explicitly acknowledged by the authors.
+- Evaluation is confined to a single curated repository (PlantVillage) lacking real-world field imagery with complex backgrounds and lighting variations.
+- Omission of class-wise performance metrics (precision, recall, F1-scores, or confusion matrices).
+
+LITERATURE AND CITATION ISSUES:
+- The literature review is brief (two paragraphs) and lacks an in-depth discussion of existing hybrid CNN-Transformer architectures for resource-constrained applications.
+- The reference list contains only 4 entries, omitting broader context on specialized edge-optimized self-attention mechanisms and recent hybrid models.
+
+WRITING ISSUES:
+- Precise academic prose and terminology, but the dataset partitioning details (70/15/15 split of 12,000 images) lack explicit class stratification descriptions.
+- The ablation study description in Section IV lacks a dedicated subsection or table, making the results slightly informal.
+
+UNVERIFIED CONCERNS:
+- Claims regarding the novelty and exact positioning of LeafFormer-Lite within the broader state-of-the-art landscape of computer vision and edge-based plant pathology remain unverified due to the absence of domain-specific external literature in the verification set.
+
+PRIORITY RECOMMENDATIONS:
+1. Expand experimental validation to include real-world field-captured images featuring varying illumination, occlusion, and background clutter.
+2. Conduct multi-seed training runs and report standard deviations or confidence intervals to establish statistical significance.
+3. Expand baseline comparisons to include recent lightweight hybrid architectures or compact Vision Transformers (e.g., MobileViT).
+4. Provide class-wise performance breakdowns (confusion matrices, precision, recall, or F1-scores) to assess potential class bias.
+5. Broaden the related work section and reference list to include recent peer-reviewed studies on lightweight hybrid CNN-Transformer models for edge vision.
+
+FINAL ASSESSMENT:
+- The specialist scoring system assigns an overall score of 7.64/10, reflecting a strong, reproducible engineering contribution with clear limitations in evaluation scope and literature breadth. While core structural, experimental, and methodological findings are fully supported by the manuscript text, external domain verification was unavailable due to an irrelevant external evidence set. The authors should address the identified empirical gaps—particularly real-world field testing, multi-seed validation, and broader baseline comparisons—to strengthen the work for publication.
+
+
+
+============================================================
+EVIDENCE VERIFICATION AND SELF-CORRECTION SUMMARY
+============================================================
+
+Agent: Structure Agent
+Final verification status: SUPPORTED
+Correction attempts: 0
+Verifier feedback: All material factual claims, strengths, weaknesses, key findings, and suggestions in the Structure Agent's review accurately reflect the contents of the submitted manuscript and represent standard, reasonable evaluative practices for an academic review without requiring external citations for structural observations.
+
+Agent: Novelty Agent
+Final verification status: UNVERIFIED
+Correction attempts: 0
+Verifier feedback: Although the specialist review's evaluation of the manuscript's architectural components and limitations is internally coherent and plausible based on the manuscript text, the provided external research evidence set entirely lacks papers pertaining to computer vision, plant disease detection, or hybrid CNN-Transformer architectures (focusing instead on automated literature review generation and NLP). Per Rule 2, claims about novelty and the state of the art must be checked against external research evidence. Because the relevant external domain evidence is missing, the novelty claims cannot be meaningfully verified using the supplied sources.
+Claims requiring further checking:
+- Claims regarding the novelty of LeafFormer-Lite in the broader landscape of computer vision and edge-based plant pathology (Specialist Review WEAKNESSES and KEY FINDINGS).
+Missing evidence:
+- External research papers or literature covering lightweight hybrid CNN-Transformer architectures, MobileNet-style inverted residuals, Vision Transformers in agriculture, and edge-based plant disease detection (e.g., PlantVillage benchmarks, MobileViT, etc.). The supplied external evidence set consists entirely of papers on automated literature review generation, NLP tools (spaCy, T5, GPT-3.5), and distributed peer review, which is completely orthogonal to computer vision and plant pathology.
+
+Agent: Methodology Agent
+Final verification status: SUPPORTED
+Correction attempts: 0
+Verifier feedback: All material factual claims regarding the architecture, hyperparameters, performance metrics, ablation results, and limitations in the specialist review accurately reflect the contents of the submitted manuscript text.
+
+Agent: Literature Agent
+Final verification status: UNVERIFIED
+Correction attempts: 0
+Verifier feedback: The specialist review makes reasonable suggestions and correctly identifies aspects of the manuscript's literature coverage based on the submitted text. However, Rule 5 states that when relevant external evidence is missing (in this case, papers on lightweight hybrid CNN-Transformers for edge vision), claims regarding prior research, state of the art, and missing citations cannot be fully verified using the mismatched external evidence provided (which relates to automated reviewing systems). Therefore, the verification status is set to UNVERIFIED.
+Missing evidence:
+- External literature evidence covering lightweight hybrid CNN-Transformer architectures (such as MobileViT or similar models) in computer vision and agricultural applications is missing from the provided external research evidence set. The retrieved external evidence pertains entirely to automated literature reviews, natural language processing for review generation, and distributed peer review systems.
+
+Agent: Experiment Agent
+Final verification status: SUPPORTED
+Correction attempts: 0
+Verifier feedback: All factual claims, experimental results, architectural details, and metrics reported in the specialist review are accurately supported by the submitted manuscript.
+
+Agent: Writing Agent
+Final verification status: SUPPORTED
+Correction attempts: 0
+Verifier feedback: The specialist review accurately summarizes the methodology, findings, and acknowledged limitations of the submitted manuscript. The claimed numerical metrics (96.4% top-1 accuracy, 1.8M parameters, 0.42 GFLOPs, 24.5 FPS) and architectural details are fully verified by the manuscript text and Table I. The weaknesses and suggestions properly identify areas where the paper could be expanded (such as dataset partitioning details and ablation formatting), and the evaluation correctly avoids using unrelated external retrieval evidence regarding literature review tools.
+
+Agent: Citation Agent
+Final verification status: SUPPORTED
+Correction attempts: 0
+Verifier feedback: The specialist review accurately notes that the submitted manuscript contains correct internal citations ([1] through [4]) properly mapped to standard literature references. The specialist correctly identifies that the retrieved external evidence papers ([Evidence 1] through [5]) are completely orthogonal to the manuscript's domain of crop leaf disease detection and edge AI, and thus cannot be used to evaluate broader field coverage or missing citations. The review's factual assessment of the manuscript's internal consistency and reference structure is fully supported by the text.
+
+Note: LLM-based verification is an aid, not a guarantee of factual correctness. Unverified claims require human review.
+============================================================
+
+
+============================================================
+PLAGIARISM SIMILARITY CHECK
+============================================================
+Status: NO MATCHES FOUND IN CHECKED SOURCES
+Main-text words checked: 884
+Exact-match records: 0
+TF-IDF match records: 0
+Semantic match records: 0
+Possible duplicate bibliography entries: 0
+Estimated flagged-word coverage: 0.0%
+Reference PDFs checked: 3
+- reference paper1.pdf
+- reference paper2.pdf
+- reference paper3.pdf
+Detailed text report: C:\major project\AutoReview\outputs\20261225_183535_950319_Sample_Research_Paper_for_AutoReview_Testing_plagiarism_report_20261225_183545.txt
+Detailed JSON report: C:\major project\AutoReview\outputs\20261225_183535_950319_Sample_Research_Paper_for_AutoReview_Testing_plagiarism_report_20261225_183545.json
+Similarity is an indicator for human review, not proof of plagiarism. Only the sources checked are covered; zero matches does not prove originality.
+============================================================
+
+================================================================================
+END OF REPORT
+================================================================================

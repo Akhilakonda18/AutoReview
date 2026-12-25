@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.env
+outputs/uploaded_papers/
+outputs/review_history.json
+data/research_dataset/arxiv-metadata-oai-snapshot.json
+venv/
+.venv/

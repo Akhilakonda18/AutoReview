@@ -1,0 +1,421 @@
+{
+  "paper": "20261026_200807_335258_testing1.pdf",
+  "file_format": "PDF",
+  "checked_at": "2026-10-26T20:08:07",
+  "overall_status": "ISSUES FOUND",
+  "summary": {
+    "PASS": 7,
+    "FAIL": 3,
+    "WARNING": 2,
+    "UNVERIFIED": 11
+  },
+  "detected_sections": [
+    "introduction",
+    "references",
+    "related work"
+  ],
+  "missing_sections": [
+    "Abstract",
+    "Index Terms"
+  ],
+  "findings": [
+    {
+      "Check": "File readable",
+      "Status": "PASS",
+      "Details": "Text extracted from 20261026_200807_335258_testing1.pdf.",
+      "Location": ""
+    },
+    {
+      "Check": "PDF page integrity",
+      "Status": "PASS",
+      "Details": "6 pages detected; pages with no extractable text: none.",
+      "Location": ""
+    },
+    {
+      "Check": "Page count limit",
+      "Status": "PASS",
+      "Details": "6 pages; configured range 4–6.",
+      "Location": ""
+    },
+    {
+      "Check": "Required sections",
+      "Status": "FAIL",
+      "Details": "Missing or not detected: Abstract, Index Terms",
+      "Location": ""
+    },
+    {
+      "Check": "Unresolved placeholders",
+      "Status": "PASS",
+      "Details": "No common placeholder patterns were detected.",
+      "Location": ""
+    },
+    {
+      "Check": "Spacing and typographical patterns",
+      "Status": "WARNING",
+      "Details": "61 potential spacing/typographical issue(s) detected.",
+      "Location": "space before punctuation (line 301); space before punctuation (line 301); three or more consecutive spaces (line 3); three or more consecutive spaces (line 9); three or more consecutive spaces (line 20); three or more consecutive spaces (line 26); three or more consecutive spaces (line 55); three or more consecutive spaces (line 99); three or more consecutive spaces (line 209); three or more consecutive spaces (line 224); three or more consecutive spaces (line 226); three or more consecutive spaces (line 238)"
+    },
+    {
+      "Check": "Indentation and editable styles",
+      "Status": "UNVERIFIED",
+      "Details": "PDF text extraction cannot reliably distinguish intentional indentation from layout effects. Upload DOCX for paragraph-style screening.",
+      "Location": ""
+    },
+    {
+      "Check": "References section",
+      "Status": "PASS",
+      "Details": "A references heading and following text were detected.",
+      "Location": ""
+    },
+    {
+      "Check": "Numeric citation/reference cross-check",
+      "Status": "WARNING",
+      "Details": "13 cited number(s); 5 numbered reference(s). Potential uncited references: none; citations without matching numbered reference: [6, 7, 8, 9, 10, 11, 12, 13].",
+      "Location": "Approximate pattern matching; ranges and complex citation styles may be missed."
+    },
+    {
+      "Check": "Figure captions and references",
+      "Status": "PASS",
+      "Details": "Body figure mentions: 14; caption-like lines: 7. Verify every figure is numbered, captioned, readable, and referenced.",
+      "Location": ""
+    },
+    {
+      "Check": "Table captions and references",
+      "Status": "PASS",
+      "Details": "Body table mentions: 0; caption-like lines: 0. Verify numbering, captions, and in-text references.",
+      "Location": ""
+    },
+    {
+      "Check": "Grammar and spelling screening",
+      "Status": "UNVERIFIED",
+      "Details": "Optional LanguageTool check unavailable. Install language-tool-python and ensure its Java/runtime requirements are met.",
+      "Location": "No java install detected. Please install java to use language-tool-python."
+    },
+    {
+      "Check": "Venue guidelines: Page limit",
+      "Status": "UNVERIFIED",
+      "Details": "6 — No clear maximum total-page limit could be extracted from the guidelines.",
+      "Location": ""
+    },
+    {
+      "Check": "Venue guidelines: Column layout",
+      "Status": "UNVERIFIED",
+      "Details": " — The supplied text did not establish an applicable two-column requirement.",
+      "Location": ""
+    },
+    {
+      "Check": "Venue guidelines: A4 page size",
+      "Status": "FAIL",
+      "Details": "['US Letter', 'US Letter', 'US Letter', 'US Letter', 'US Letter', 'US Letter']",
+      "Location": ""
+    },
+    {
+      "Check": "Venue guidelines: Font size",
+      "Status": "UNVERIFIED",
+      "Details": "[(10.0, 418), (8.0, 93), (9.0, 37), (9.8, 16), (7.9, 13), (11.0, 4), (24.0, 3)] — No explicit body-font size could be extracted from the guidelines.",
+      "Location": ""
+    },
+    {
+      "Check": "Venue guidelines: Font family",
+      "Status": "UNVERIFIED",
+      "Details": "[('Times New Roman', 505), ('Times New Roman,Bold', 37), ('Times New Roman,Italic', 31), ('Arial,Italic', 9), ('Times New Roman,BoldItalic', 2)] — No specific font family was clearly required in the extracted guideline text.",
+      "Location": ""
+    },
+    {
+      "Check": "Venue guidelines: Margins",
+      "Status": "UNVERIFIED",
+      "Details": "6 pages with estimates — No explicit margin requirement was extracted, or margin measurements were unavailable.",
+      "Location": ""
+    },
+    {
+      "Check": "Venue guidelines: Page numbering",
+      "Status": "UNVERIFIED",
+      "Details": " — The guidelines did not clearly require page numbers.",
+      "Location": ""
+    },
+    {
+      "Check": "Venue guidelines: Preliminary anonymization check",
+      "Status": "FAIL",
+      "Details": "possible author/affiliation/email signals found — This is a preliminary heuristic, not proof of anonymity. Manually inspect acknowledgements, self-citations, PDF metadata, and linked artifacts.",
+      "Location": ""
+    },
+    {
+      "Check": "Venue guidelines: Submission banner",
+      "Status": "UNVERIFIED",
+      "Details": " — No explicit submission-banner requirement was extracted.",
+      "Location": ""
+    },
+    {
+      "Check": "Venue guidelines: Common section headings detected (informational only)",
+      "Status": "UNVERIFIED",
+      "Details": "['References'] — Section names vary by venue. Missing a generic heading is not treated as a failure unless explicitly required.",
+      "Location": ""
+    },
+    {
+      "Check": "Venue guidelines: Abstract length",
+      "Status": "UNVERIFIED",
+      "Details": "204 words (estimated) — No clear maximum abstract word count was extracted.",
+      "Location": ""
+    }
+  ],
+  "notes": [
+    "Automated screening does not prove scientific correctness, novelty, ethical approval, or acceptance.",
+    "Formatting checks depend on the official guidelines and template supplied by the author.",
+    "PDF indentation, visual alignment, equations, and figure readability should also be checked visually."
+  ],
+  "venue_guideline_result": {
+    "decision": "NO",
+    "status": "MISMATCH_DETECTED",
+    "venue": "IEEE International Conference on Computer and Information Technology (ICCIT)",
+    "page_count": 6,
+    "page_sizes": [
+      "US Letter",
+      "US Letter",
+      "US Letter",
+      "US Letter",
+      "US Letter",
+      "US Letter"
+    ],
+    "two_column_ratio": 1.0,
+    "abstract_word_count": 204,
+    "sections": [
+      "References"
+    ],
+    "common_font_sizes_pt": [
+      [
+        10.0,
+        418
+      ],
+      [
+        8.0,
+        93
+      ],
+      [
+        9.0,
+        37
+      ],
+      [
+        9.8,
+        16
+      ],
+      [
+        7.9,
+        13
+      ],
+      [
+        11.0,
+        4
+      ],
+      [
+        24.0,
+        3
+      ]
+    ],
+    "common_font_names": [
+      [
+        "Times New Roman",
+        505
+      ],
+      [
+        "Times New Roman,Bold",
+        37
+      ],
+      [
+        "Times New Roman,Italic",
+        31
+      ],
+      [
+        "Arial,Italic",
+        9
+      ],
+      [
+        "Times New Roman,BoldItalic",
+        2
+      ]
+    ],
+    "margin_estimates_pt": [
+      {
+        "page": 1,
+        "left": 48.959999084472656,
+        "top": 49.65597915649414,
+        "right": 46.25,
+        "bottom": 74.672607421875
+      },
+      {
+        "page": 2,
+        "left": 48.959999084472656,
+        "top": 49.685638427734375,
+        "right": 46.24658203125,
+        "bottom": 75.03265380859375
+      },
+      {
+        "page": 3,
+        "left": 48.959999084472656,
+        "top": 49.685638427734375,
+        "right": 46.239013671875,
+        "bottom": 74.5526123046875
+      },
+      {
+        "page": 4,
+        "left": 48.959999084472656,
+        "top": 49.685638427734375,
+        "right": 46.23309326171875,
+        "bottom": 74.5526123046875
+      },
+      {
+        "page": 5,
+        "left": 48.84000015258789,
+        "top": 46.205657958984375,
+        "right": 46.25,
+        "bottom": 74.0726318359375
+      },
+      {
+        "page": 6,
+        "left": 48.959999084472656,
+        "top": 49.685638427734375,
+        "right": 46.72998046875,
+        "bottom": 75.6873779296875
+      }
+    ],
+    "page_number_hits": 0,
+    "checks": [
+      {
+        "check": "Page limit",
+        "passed": null,
+        "observed": 6,
+        "note": "No clear maximum total-page limit could be extracted from the guidelines."
+      },
+      {
+        "check": "Column layout",
+        "passed": null,
+        "note": "The supplied text did not establish an applicable two-column requirement."
+      },
+      {
+        "check": "A4 page size",
+        "passed": false,
+        "observed": [
+          "US Letter",
+          "US Letter",
+          "US Letter",
+          "US Letter",
+          "US Letter",
+          "US Letter"
+        ]
+      },
+      {
+        "check": "Font size",
+        "passed": null,
+        "observed": [
+          [
+            10.0,
+            418
+          ],
+          [
+            8.0,
+            93
+          ],
+          [
+            9.0,
+            37
+          ],
+          [
+            9.8,
+            16
+          ],
+          [
+            7.9,
+            13
+          ],
+          [
+            11.0,
+            4
+          ],
+          [
+            24.0,
+            3
+          ]
+        ],
+        "note": "No explicit body-font size could be extracted from the guidelines."
+      },
+      {
+        "check": "Font family",
+        "passed": null,
+        "observed": [
+          [
+            "Times New Roman",
+            505
+          ],
+          [
+            "Times New Roman,Bold",
+            37
+          ],
+          [
+            "Times New Roman,Italic",
+            31
+          ],
+          [
+            "Arial,Italic",
+            9
+          ],
+          [
+            "Times New Roman,BoldItalic",
+            2
+          ]
+        ],
+        "note": "No specific font family was clearly required in the extracted guideline text."
+      },
+      {
+        "check": "Margins",
+        "passed": null,
+        "observed": "6 pages with estimates",
+        "note": "No explicit margin requirement was extracted, or margin measurements were unavailable."
+      },
+      {
+        "check": "Page numbering",
+        "passed": null,
+        "note": "The guidelines did not clearly require page numbers."
+      },
+      {
+        "check": "Preliminary anonymization check",
+        "passed": false,
+        "observed": "possible author/affiliation/email signals found",
+        "note": "This is a preliminary heuristic, not proof of anonymity. Manually inspect acknowledgements, self-citations, PDF metadata, and linked artifacts."
+      },
+      {
+        "check": "Submission banner",
+        "passed": null,
+        "note": "No explicit submission-banner requirement was extracted."
+      },
+      {
+        "check": "Common section headings detected (informational only)",
+        "passed": null,
+        "observed": [
+          "References"
+        ],
+        "note": "Section names vary by venue. Missing a generic heading is not treated as a failure unless explicitly required."
+      },
+      {
+        "check": "Abstract length",
+        "passed": null,
+        "observed": "204 words (estimated)",
+        "note": "No clear maximum abstract word count was extracted."
+      }
+    ],
+    "reasons": [
+      "2 supported compliance check(s) failed.",
+      "Failed requirement: A4 page size.",
+      "Page(s) [1, 2, 3, 4, 5, 6] do not appear to be A4 size.",
+      "Failed requirement: Preliminary anonymization check."
+    ],
+    "sources": [
+      {
+        "title": "IEEE International Conference on Computer and Information Technology (ICCIT)",
+        "url": "https://iccit.org.bd/2025/paper-submission-guidelines/",
+        "source_type": "user-provided URL; official status not independently confirmed"
+      }
+    ]
+  },
+  "venue": "IEEE International Conference on Computer and Information Technology (ICCIT)",
+  "guidelines_url": "https://iccit.org.bd/2025/paper-submission-guidelines/",
+  "paper_path": "C:\\major project\\AutoReview\\outputs\\full_submission_uploads\\20261026_200807_335258_testing1.pdf"
+}

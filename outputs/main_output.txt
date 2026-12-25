@@ -1,0 +1,1123 @@
+======================================================================
+AUTOREVIEW - COMPLETE RESEARCH PAPER REVIEW
+======================================================================
+
+[1] Reading research paper...
+Characters extracted: 92564
+Words extracted: 13465
+
+[1A] Running plagiarism similarity checker...
+
+================================================================
+AUTOREVIEW PLAGIARISM CHECKER
+================================================================
+
+Submitted PDF: data\sample papers\paper.pdf
+
+[1/7] Extracting submitted paper text...
+
+============================================================
+REFERENCE SECTION DIAGNOSTICS
+============================================================
+
+Detected heading: 'References'
+Heading position: 43031 characters
+Total extracted words: 14507
+Main-text words: 6612
+Bibliography words: 6498
+Trimmed obvious prompt/template text after bibliography.
+
+--- LAST 500 CHARACTERS OF MAIN TEXT ---
+y address data privacy and confidentiality concerns.
+We strongly advocate for the responsible use of AI in peer
+review and emphasize the need for continued discussion on
+ethical safeguards and best practices for its integration.
+Acknowledgements
+This work was supported partially by the National Nat-
+ural Science Foundation of China (Grant No.62376267),
+the 2035 project of CASIA, the innoHK project, and the
+Strategic Priority Research Program of Chinese Academy
+of Sciences under Grant XDA0480200.
+
+--- FIRST 1,000 CHARACTERS OF BIBLIOGRAPHY ---
+Baek, J., Jauhar, S. K., Cucerzan, S., and Hwang, S. J.
+Researchagent: Iterative research idea generation over
+scientific literature with large language models. arXiv
+preprint arXiv:2404.07738, 2024.
+Chang, M., Chhablani, G., Clegg, A., Cote, M. D., Desai,
+R., Hlavac, M., Karashchuk, V., Krantz, J., Mottaghi, R.,
+Parashar, P., et al. Partnr: A benchmark for planning and
+reasoning in embodied multi-agent tasks. arXiv preprint
+arXiv:2411.00081, 2024.
+D’Arcy, M., Ross, A., Bransom, E., Kuehl, B., Bragg, J.,
+Hope, T., and Downey, D. ARIES: A corpus of scientific
+paper edits made in response to peer reviews. In Asso-
+ciation for Computational Linguistics (Volume 1: Long
+Papers), pp. 6985–7001, 2024.
+Du, J., Wang, Y., Zhao, W., Deng, Z., Liu, S., Lou, R.,
+Zou, H. P., Narayanan Venkit, P., Zhang, N., Srinath, M.,
+Zhang, H. R., Gupta, V., Li, Y., Li, T., Wang, F., Liu, Q.,
+Liu, T., Gao, P., Xia, C., Xing, C., Jiayang, C., Wang, Z.,
+Su, Y., Shah, R. S., Guo, R., Gu, J., Li, H., Wei, K., Wang,
+Z
+
+--- LAST 500 CHARACTERS OF BIBLIOGRAPHY ---
+
+in conducting a high-quality review without access to the paper’s visual content.
+22
+
+
+Agent Reviewers
+Prompt for Meta-Reviewer to generate keywords
+You are an expert in the field of machine learning. Based on the provided paper
+content and the following thumbnail information from a vision agent, extract {
+expected_count} key topics or keywords that best represent the core ideas of the
+paper. Ensure that these keywords are distinct, relevant, and represent the most
+critical aspects of the work.
+============================================================
+
+Total extracted words: 14507
+Main-text words: 6612
+Bibliography words: 6498
+References section detected.
+
+[2/7] Splitting main text into passages...
+Main-text passages created: 76
+
+[3/7] Loading local reference PDFs...
+
+============================================================
+REFERENCE SECTION DIAGNOSTICS
+============================================================
+
+Detected heading: 'REFERENCES'
+Heading position: 25528 characters
+Total extracted words: 4060
+Main-text words: 3909
+Bibliography words: 150
+
+--- LAST 500 CHARACTERS OF MAIN TEXT ---
+ai HC, Huang YF, Kuo CW. Comparative analysis of automatic liter- 
+ature review using mistral large language model and human reviewers. 
+[12] Susnjak T, Hwang P, Reyes NH, Barczak AL, McIntosh TR, Ranathunga 
+S. Automating research synthesis with domain-specific large language 
+model fine-tuning. arXiv preprint arXiv:2404.08680. 2024 Apr 8. 
+[13] AllenAI. SCITL-DR Dataset. [Dataset]. Hugging Face. [Online]. Avail- 
+able: https://huggingface.co/datasets/allenai/scitldr. [Accessed: Sep. 8, 
+2024].
+
+--- FIRST 1,000 CHARACTERS OF BIBLIOGRAPHY ---
+[1] Felizardo KR, Carver JC. Automating systematic literature review. 
+Contemporary empirical methods in software engineering. 2020:327-55. 
+[2] Adhikari S. Nlp based machine learning approaches for text summariza- 
+tion. In2020 Fourth International Conference on Computing Methodolo- 
+gies and Communication (ICCMC) 2020 Mar 11 (pp. 535-538). IEEE. 
+[3] Cachola I, Lo K, Cohan A, Weld DS. TLDR: Extreme summarization 
+of scientific documents. arXiv preprint arXiv:2004.15011. 2020 Apr 30. 
+[4] Jugran S, Kumar A, Tyagi BS, Anand V. Extractive automatic text 
+summarization using SpaCy in Python & NLP. In2021 International 
+conference on advance computing and innovative technologies in en- 
+gineering (ICACITE) 2021 Mar 4 (pp. 582-585). IEEE. 
+[5] Ali NF, Tanvin JU, Islam MR, Ahmed J, Akhtaruzzaman M. ROUGE 
+Score Analysis and Performance Evaluation Between Google T5 and 
+SpaCy for YouTube News Video Summarization. In2023 26th Interna- 
+tional Conference on Computer and Information Technology 
+
+--- LAST 500 CHARACTERS OF BIBLIOGRAPHY ---
+active automatic text 
+summarization using SpaCy in Python & NLP. In2021 International 
+conference on advance computing and innovative technologies in en- 
+gineering (ICACITE) 2021 Mar 4 (pp. 582-585). IEEE. 
+[5] Ali NF, Tanvin JU, Islam MR, Ahmed J, Akhtaruzzaman M. ROUGE 
+Score Analysis and Performance Evaluation Between Google T5 and 
+SpaCy for YouTube News Video Summarization. In2023 26th Interna- 
+tional Conference on Computer and Information Technology (ICCIT) 
+2023 Dec 13 (pp. 1-6). IEEE.
+============================================================
+
+Loaded reference PDF: reference paper1.pdf
+  Total words: 4060 | Main text: 3909 | Bibliography: 150
+
+============================================================
+REFERENCE SECTION DIAGNOSTICS
+============================================================
+
+Detected heading: 'REFERENCES'
+Heading position: 74222 characters
+Total extracted words: 16502
+Main-text words: 10771
+Bibliography words: 5730
+
+--- LAST 500 CHARACTERS OF MAIN TEXT ---
+ AI deploy-
+ment, attracting interest from academic and industrial sectors.
+
+
+17
+The growing ecosystem of RAG is evidenced by the rise in
+RAG-centric AI applications and the continuous development
+of supportive tools. As RAG’s application landscape broadens,
+there is a need to refine evaluation methodologies to keep
+pace with its evolution. Ensuring accurate and representative
+performance assessments is crucial for fully capturing RAG’s
+contributions to the AI research and development community.
+
+--- FIRST 1,000 CHARACTERS OF BIBLIOGRAPHY ---
+[1] N. Kandpal, H. Deng, A. Roberts, E. Wallace, and C. Raffel, “Large
+language models struggle to learn long-tail knowledge,” in Interna-
+tional Conference on Machine Learning.
+PMLR, 2023, pp. 15 696–
+15 707.
+[2] Y. Zhang, Y. Li, L. Cui, D. Cai, L. Liu, T. Fu, X. Huang, E. Zhao,
+Y. Zhang, Y. Chen et al., “Siren’s song in the ai ocean: A survey on hal-
+lucination in large language models,” arXiv preprint arXiv:2309.01219,
+2023.
+[3] D. Arora, A. Kini, S. R. Chowdhury, N. Natarajan, G. Sinha, and
+A. Sharma, “Gar-meets-rag paradigm for zero-shot information re-
+trieval,” arXiv preprint arXiv:2310.20158, 2023.
+[4] P. Lewis, E. Perez, A. Piktus, F. Petroni, V. Karpukhin, N. Goyal,
+H. K¨uttler, M. Lewis, W.-t. Yih, T. Rockt¨aschel et al., “Retrieval-
+augmented generation for knowledge-intensive nlp tasks,” Advances in
+Neural Information Processing Systems, vol. 33, pp. 9459–9474, 2020.
+[5] S. Borgeaud, A. Mensch, J. Hoffmann, T. Cai, E. Rutherford, K. Milli-
+can, G. B. Van Den Driessche, J.-
+
+--- LAST 500 CHARACTERS OF BIBLIOGRAPHY ---
+ A. Nagrani, P. H. Seo, A. Miech, J. Pont-Tuset, I. Laptev,
+J. Sivic, and C. Schmid, “Vid2seq: Large-scale pretraining of a visual
+language model for dense video captioning,” in Proceedings of the
+IEEE/CVF Conference on Computer Vision and Pattern Recognition,
+2023, pp. 10 714–10 726.
+[182] N. Nashid, M. Sintaha, and A. Mesbah, “Retrieval-based prompt
+selection for code-related few-shot learning,” in 2023 IEEE/ACM 45th
+International Conference on Software Engineering (ICSE), 2023, pp.
+2450–2462.
+============================================================
+
+Loaded reference PDF: reference paper2.pdf
+  Total words: 16502 | Main text: 10771 | Bibliography: 5730
+
+============================================================
+REFERENCE SECTION DIAGNOSTICS
+============================================================
+
+Detected heading: 'REFERENCES'
+Heading position: 35371 characters
+Total extracted words: 16949
+Main-text words: 5777
+Bibliography words: 11171
+
+--- LAST 500 CHARACTERS OF MAIN TEXT ---
+e valuable knowl-
+edge until sufficient external information is obtained, at which point the results are presented to the
+user. To this end, we develop a method for autonomously synthesizing reasoning-based decision-
+making instructions in iterative retrieval and fine-tuned the latest open-source LLMs. Analysis re-
+sults demonstrate that Auto-RAG not only achieves outstanding performance but also retains a high
+degree of interpretability, offering users a more intuitive experience.
+10
+
+
+Preprint
+
+--- FIRST 1,000 CHARACTERS OF BIBLIOGRAPHY ---
+Akari Asai, Zeqiu Wu, Yizhong Wang, Avirup Sil, and Hannaneh Hajishirzi. Self-RAG: Learning
+to retrieve, generate, and critique through self-reflection. arXiv preprint arXiv:2310.11511, 2023.
+URL https://arxiv.org/abs/2310.11511.
+Jinze Bai, Shuai Bai, Yunfei Chu, Zeyu Cui, Kai Dang, Xiaodong Deng, Yang Fan, Wenbin Ge,
+Yu Han, Fei Huang, Binyuan Hui, Luo Ji, Mei Li, Junyang Lin, Runji Lin, Dayiheng Liu, Gao Liu,
+Chengqiang Lu, Keming Lu, Jianxin Ma, Rui Men, Xingzhang Ren, Xuancheng Ren, Chuanqi
+Tan, Sinan Tan, Jianhong Tu, Peng Wang, Shijie Wang, Wei Wang, Shengguang Wu, Benfeng
+Xu, Jin Xu, An Yang, Hao Yang, Jian Yang, Shusheng Yang, Yang Yao, Bowen Yu, Hongyi
+Yuan, Zheng Yuan, Jianwei Zhang, Xingxuan Zhang, Yichang Zhang, Zhenru Zhang, Chang
+Zhou, Jingren Zhou, Xiaohuan Zhou, and Tianhang Zhu. Qwen technical report. arXiv preprint
+arXiv:2309.16609, 2023.
+Jonathan Berant, Andrew Chou, Roy Frostig, and Percy Liang. Semantic parsing on Freebase from
+question-answer pairs. In Proceedings
+
+--- LAST 500 CHARACTERS OF BIBLIOGRAPHY ---
+ts generation timing, depending on the availability of external knowledge.
+When external knowledge is unavailable, it continues retrieval rather than forcing a generation,
+thereby mitigating hallucination issues.
+Auto-RAG focuses on leveraging the inherent reasoning and decision-making capabilities of LLMs
+for iterative retrieval. Auto-RAG autonomously adjusts its retrieval strategy based on the complexity
+of the question and the availability of external knowledge, achieving improved results.
+32
+============================================================
+
+Loaded reference PDF: reference paper3.pdf
+  Total words: 16949 | Main text: 5777 | Bibliography: 11171
+Reference PDFs loaded: 3
+
+[4/7] Comparing main content against local PDFs...
+Exact matches: 0
+TF-IDF matches: 0
+Semantic comparison candidates: 75 submitted passages, 239 reference passages.
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|##########| 103/103 [00:00<00:00, 3189.28it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Semantic matches: 0
+Combined content match records: 0
+
+[5/7] Checking bibliography entries individually...
+Possible duplicate bibliography entry pairs: 0
+
+[6/7] Checking arXiv abstracts...
+Offline mode enabled; skipping arXiv search.
+
+[7/7] Calculating summary and writing reports...
+
+================================================================
+PLAGIARISM CHECK COMPLETE
+================================================================
+Status: NO MATCHES FOUND IN CHECKED SOURCES
+Estimated flagged-word coverage: 0.0%
+Exact match records: 0
+TF-IDF match records: 0
+Semantic match records: 0
+Possible duplicate bibliography entry pairs: 0
+
+TXT report: C:\major project\AutoReview\outputs\paper_plagiarism_report_20261026_151639.txt
+JSON report: C:\major project\AutoReview\outputs\paper_plagiarism_report_20261026_151639.json
+
+============================================================
+PLAGIARISM SIMILARITY CHECK
+============================================================
+Status: NO MATCHES FOUND IN CHECKED SOURCES
+Main-text words checked: 6612
+Exact-match records: 0
+TF-IDF match records: 0
+Semantic match records: 0
+Possible duplicate bibliography entries: 0
+Estimated flagged-word coverage: 0.0%
+Reference PDFs checked: 3
+- reference paper1.pdf
+- reference paper2.pdf
+- reference paper3.pdf
+Detailed text report: C:\major project\AutoReview\outputs\paper_plagiarism_report_20261026_151639.txt
+Detailed JSON report: C:\major project\AutoReview\outputs\paper_plagiarism_report_20261026_151639.json
+Similarity is an indicator for human review, not proof of plagiarism. Only the sources checked are covered; zero matches does not prove originality.
+============================================================
+
+[2] Identifying paper sections...
+Sections detected:
+ - Abstract
+ - Introduction
+ - Related Work
+ - Experimental Setup
+ - Methodology
+ - Conclusion
+ - References
+
+[3] Retrieving reference evidence...
+Loading 3 reference PDF(s)...
+Processing reference PDF: reference paper1.pdf
+Processing reference PDF: reference paper2.pdf
+Processing reference PDF: reference paper3.pdf
+Reference PDF chunks cached: 53
+Reference TF-IDF index built: (53, 13628)
+arXiv index files missing. Run core/build_dataset_index.py.
+Missing: C:\major project\AutoReview\data\research_dataset\index\tfidf_vectorizer.pkl
+Missing: C:\major project\AutoReview\data\research_dataset\index\tfidf_matrix.pkl
+Missing: C:\major project\AutoReview\data\research_dataset\index\documents.jsonl
+Retrieved 5 evidence chunks for Structure Agent
+Retrieved 5 evidence chunks for Novelty Agent
+Retrieved 5 evidence chunks for Methodology Agent
+Retrieved 5 evidence chunks for Literature Agent
+Retrieved 5 evidence chunks for Experiment Agent
+Retrieved 5 evidence chunks for Writing Agent
+Retrieved 5 evidence chunks for Citation Agent
+Agent-specific reference retrieval completed.
+
+[4] Running all specialist agents...
+
+======================================================================
+RUNNING SPECIALIST AGENTS
+======================================================================
+
+Evidence mode: Agent-specific retrieval
+Execution mode: Sequential
+Workers: 1
+
+======================================================================
+Running: Structure Agent
+======================================================================
+
+Gemini request (attempt 1/3)...
+SCORE: 9/10
+
+STRENGTHS:
+- The paper features a comprehensive and well-structured organization, systematically following standard academic formats with clear logical progression from Introduction through Methodology, Experiments, Results, and Conclusion.
+- The Abstract concisely frames the motivation, proposed method ("Agent Reviewers"), dataset ("Reviews-STD"), and key experimental highlights.
+- The Methodology section is exceptionally rigorous, clearly breaking down agent roles, multi-agent interactions, and the Shared Memory Pool (SMP) architecture with matching clear diagrams.
+- The Experiments and Results sections are thoroughly detailed, supported by extensive ablation studies and cross-model evaluations.
+
+WEAKNESSES:
+- The Related Work section, while thorough, is densely packed and could benefit from clearer sub-categorization to separate traditional NLP review methods from multi-agent systems more fluidly.
+- Discussion points are somewhat fragmented across the main results subsections rather than unified in a standalone Discussion section.
+
+MISSING OR UNCLEAR SECTIONS:
+- No major sections are entirely missing; however, a dedicated "Discussion" section separate from the "Experiments/Results" would enhance the interpretive depth regarding failure modes and system limitations.
+- Minor clarifications on the exact computational overhead scaling dynamics during the multi-agent discussion phase could be elaborated.
+
+SUGGESTIONS:
+- Consolidate the analytical takeaways currently spread across subsections into a dedicated Discussion section to better summarize broader implications.
+- Enhance formatting separation in the Related Work section to improve readability for skimming readers.
+
+======================================================================
+Running: Novelty Agent
+======================================================================
+
+Gemini request (attempt 1/3)...
+NOVELTY SCORE: 7/10
+
+MAIN CONTRIBUTION:
+- Introduction of "Agent Reviewers," a domain-specific multi-agent peer review system designed to emulate real-world human review processes using LLMs.
+- Construction and standardization of a large-scale dataset (Reviews-STD) containing 144,027 standardized reviews and metadata across 38,312 papers from ICLR and NeurIPS.
+- Incorporation of a Retrieval-Augmented Generation (RAG) based Shared Memory Pool (SMP) to provide domain-specific background knowledge for specialized reviewer agents.
+- Integration of a multimodal reviewer agent that processes document thumbnails to evaluate visual elements (formatting, layout, figures) alongside textual content.
+
+NOVELTY STRENGTHS:
+- Moves beyond single-agent text-only frameworks by introducing structured multi-agent interactions, including domain initialization, initial reviewing, cross-agent discussion, and area chair synthesis.
+- Addresses the homogenization problem in AI-generated reviews by leveraging dynamic domain-specific memory retrieval and visual modalities.
+- Rigorously introduces a multimodal document thumbnail evaluation mechanism that keeps token overhead low while capturing layout and graphical attributes.
+- Validated on a rigorous, challenging benchmark (ICLR 2024) with extensive ablation studies and comprehensive metrics for both review quality and decision prediction.
+
+SIMILAR OR RELATED WORK:
+- Single-stage or zero-shot prompt-based LLM reviewer systems (e.g., ReviewerGPT, LLM Review).
+- Supervised fine-tuned peer review generation frameworks like Reviewer2 and SEA.
+- Autonomous scientific discovery and multi-agent simulation frameworks such as The AI Scientist, AgentReview, and CycleResearcher.
+
+POTENTIAL RESEARCH GAP:
+- The reliance on static or offline historical data for the Shared Memory Pool without live, continuous integration of active web searches or fresh domain corpora.
+- Potential performance bottlenecks or prompt complexity scaling issues when managing deep multi-turn discussions among multiple domain-specific agents.
+- Limited exploration of domain-specific agent tuning (most agents rely on off-the-shelf instruction-following LLMs without specialized parameter adaptation).
+
+NOVELTY WEAKNESSES:
+- Combining multi-agent frameworks, RAG memory pools, and multimodal inputs relies heavily on existing component techniques (multi-agent debate, vector-based RAG, vision-language models), making the novelty primarily architectural and systemic rather than algorithmic at the foundational ML level.
+- Evaluation is constrained primarily to machine learning conferences (ICLR and NeurIPS), leaving cross-domain generalizability open to question.
+
+SUGGESTIONS:
+- Expand the shared memory pool update mechanism to incorporate online search or dynamic feedback loops from newly published preprints (e.g., arXiv).
+- Explore parameter-efficient fine-tuning (PEFT) on specific agent roles (such as the Meta-reviewer and Area Chair) rather than relying entirely on zero-shot or few-shot prompting of foundation models.
+- Test the framework on non-computer science disciplines (e.g., biology, physics) to validate cross-domain adaptability.
+
+EVIDENCE:
+- Evidence 1-4 from the reference papers discuss the trajectory of automating systematic literature reviews using NLP, transformer, and LLM-based pipelines, highlighting limitations in constructive feedback and holistic tool design.
+- The evaluated research paper uniquely extends this space by structuring a multi-agent peer review workflow with shared domain-specific memory and visual modalities, distinguishing it from simpler RAG or single-model pipelines.
+
+======================================================================
+Running: Methodology Agent
+======================================================================
+
+Gemini request (attempt 1/3)...
+METHODOLOGY SCORE: 8.5/10
+
+STRENGTHS:
+- Proposes a well-structured, multi-agent automated paper review system ("Agent Reviewers") that closely mimics real human peer review dynamics, including specialized roles such as meta-reviewers, domain-specific reviewers, multimodal reviewers, and chair reviewers.
+- Introduces an innovative Shared Memory Pool (SMP) utilizing a two-stage retrieval mechanism (keyword-based filtering and paper reranking) to equip reviewer agents with relevant historical context and background knowledge.
+- Integrates a multimodal reviewer agent that processes 3x3 document thumbnails to evaluate visual elements, layout, and formatting without excessive token overhead.
+- Constructs and standardizes a large-scale peer review dataset ("Reviews-STD", containing 144,027 standardized reviews across 38,312 papers) to facilitate robust training-free evaluation and benchmark testing.
+- Conducts comprehensive experiments and rigorous ablation studies across multiple proprietary and open-source LLMs, utilizing metrics robust against class imbalance (e.g., MCC, Balanced Accuracy, G-mean).
+
+WEAKNESSES:
+- The effectiveness of domain-specific initialization heavily relies on the quality and comprehensiveness of the Shared Memory Pool, which may suffer from historical biases or lack coverage in extremely niche or newly emerged subfields.
+- The training-free RAG approach depends heavily on external API consistency and prompt engineering sensitivity, which can introduce variance in multi-agent discussion outcomes.
+- Evaluation of generated strengths and weaknesses relies on semantic embedding similarity thresholds (e.g., cosine similarity with a 0.5 threshold), which may fail to capture nuanced conceptual critiques or context-dependent logical flaws.
+
+METHODOLOGICAL GAPS:
+- Lack of fine-tuning on the core agent models (relying entirely on zero-shot or few-shot RAG prompts with frozen base LLMs), which leaves potential optimization headroom unexploited.
+- The multi-agent interaction workflow uses a fixed number of discussion iterations and predefined agent counts, lacking a dynamic termination or adaptive agent-scaling mechanism based on paper complexity.
+- Limited handling of dynamic online literature expansion during test-time evaluations, as the shared memory pool was frozen at specific conference cutoff years.
+
+REPRODUCIBILITY:
+- Highly reproducible due to the public release of code, benchmark datasets, and detailed prompts provided in the appendices.
+- Open access to the standardized "Reviews-STD" dataset and GitHub repository ensures full replication of data processing and experimental baselines.
+
+SUGGESTIONS:
+- Implement fine-tuning strategies (e.g., Supervised Fine-Tuning or Reinforcement Learning from Human Feedback) on key agent roles like the Meta-reviewer and Area Chair to better align decision logic with human calibration.
+- Integrate dynamic web-search or live literature retrieval tools into the Shared Memory Pool to handle cutting-edge research topics beyond historical conference cutoffs.
+- Explore adaptive multi-agent discussion cycles where agents dynamically debate until a consensus threshold is reached, rather than relying on a fixed-length interaction period.
+
+EVIDENCE:
+- [Evidence 1] The paper compiles the largest standardized dataset of paper reviews to date ("Reviews-STD") and develops a multi-agent review system ("Agent Reviewers") with multimodal and shared memory capabilities.
+- [Evidence 2] The methodology incorporates a four-stage system design, explicit agent role definitions, a Retrieval-Augmented Generation (RAG) based Shared Memory Pool, and standardized ROUGE/semantic evaluation metrics.
+
+======================================================================
+Running: Literature Agent
+======================================================================
+
+Gemini request (attempt 1/3)...
+LITERATURE SCORE: 7.5/10
+
+STRENGTHS:
+- Comprehensive and up-to-date coverage of recent advancements in AI-assisted peer review systems, including key benchmarks and datasets such as Reviewer2 and SEA.
+- Clear categorization of related works into distinct subsections ("AI for Review" and "Multi-agent System") to contextualize the proposed approach.
+- Strong grounding in existing methodologies by explicitly contrasting single-agent frameworks and text-only models with the proposed multi-agent and multimodal design.
+
+WEAKNESSES:
+- While older foundational papers on peer review and agent-based frameworks are well-referenced, certain foundational works on document layout analysis and multimodal document understanding are cited via somewhat obscure or satirical/informal references (e.g., *Von Bearnensquash, 2010; Huang, 2018*).
+- The discussion regarding limitations of prior automated literature review pipelines or generative retrieval-augmented systems in general academic writing could be more deeply integrated.
+
+MISSING LITERATURE AREAS:
+- Broader literature on automated document layout analysis and visual question answering (VQA) benchmarks for scientific documents.
+- Advanced Retrieval-Augmented Generation (RAG) methodologies applied to dynamic knowledge graphs and shared memory pools in multi-agent systems.
+
+RESEARCH GAPS:
+- Existing AI review frameworks heavily rely on text-only inputs, often ignoring crucial visual elements (charts, tables, layout formatting) that heavily influence human reviewer perceptions.
+- Prior models suffer from homogenization and lack domain-specific background knowledge repositories to provide distinct, expert-level feedback.
+
+RECOMMENDED REFERENCES:
+- Recent literature on multimodal document understanding and layout analysis transformers (e.g., LayoutLMv3, DocOwl).
+- Advanced RAG frameworks utilizing hierarchical knowledge graphs for domain-specific agent initialization.
+
+SUGGESTIONS:
+- Replace or supplement informal/satirical citations regarding visual gestalt (e.g., Von Bearnensquash, 2010) with peer-reviewed, standard computer vision literature on document layout analysis.
+- Expand the discussion on how retrieval-augmented shared memory pools mitigate catastrophic forgetting and hallucination in LLM-based agent environments.
+
+EVIDENCE:
+- [Evidence 1] Discusses the exponential growth of peer-reviewed publications and explores the use of machine learning techniques, natural language generation, and multi-document summarization for automating scientific reviewing, highlighting the limitations of current models compared to human-written feedback.
+- [Evidence 2] Highlights the tedious and time-consuming nature of literature reviews and introduces automated systems leveraging NLP, transformers, and LLM-based approaches (such as SciTLDR, spaCy, Simple T5, and GPT-3.5-TURBO).
+- [Evidence 3] Notes the gaps in the intersection of systematic literature reviews and LLMs, emphasizing the need to address synthesis challenges and fine-tuning knowledge synthesis accuracy.
+
+======================================================================
+Running: Experiment Agent
+======================================================================
+
+Gemini request (attempt 1/3)...
+EXPERIMENT SCORE: 8.5/10
+
+STRENGTHS:
+- Construction of a large-scale, meticulously standardized peer-review dataset (Reviews-STD) containing 38,312 papers and 144,027 reviews.
+- Comprehensive and robust evaluation pipeline testing both generation quality (via fine-grained semantic F1-scores, Jaccard, Recall, and MaxSim) and classification accuracy (using imbalanced-aware metrics like MCC, Balanced Accuracy, and G-mean).
+- Extensive ablation studies validating every core module of the multi-agent system, including multi-agent interactions, the Shared Memory Pool (SMP), multimodality, and the discussion/revision phases.
+- Cross-model and cross-conference generalizability tests demonstrating performance consistency across proprietary and open-source LLMs as well as across ICLR and NeurIPS datasets.
+
+WEAKNESSES:
+- Evaluation relies heavily on LLM-based parsers and semantic matching (all-mpnet-base-v2 embeddings) rather than human expert evaluation, which could inherit automated biases.
+- The Shared Memory Pool (SMP) is frozen during test-time evaluation, omitting the study of real-time dynamic updates during inference.
+- Limited exploration into how different combinations of model heterogeneity across agents impact performance.
+
+EXPERIMENTAL GAPS:
+- Lack of human-in-the-loop validation (human user study) to subjectively evaluate whether authors find the generated feedback genuinely useful compared to actual human reviews.
+- Absence of latency and computational resource overhead profiling (e.g., token consumption costs, end-to-end processing time per paper) beyond a basic dollar cost comparison.
+
+BASELINE EVALUATION:
+- Rigorously compares against contemporary AI-based review systems including AI-Scientist, AgentReview, and LLM Review using identical foundational LLMs (GPT-4o-mini).
+- Evaluates decision prediction against multiple baseline configurations (e.g., majority voting vs. Area Chair aggregation).
+
+REPRODUCIBILITY:
+- High reproducibility: Code and data are made publicly available via GitHub repository (https://github.com/AReviewers/AgentReviewers).
+- Detailed prompt templates, parameter settings (such as DBSCAN clustering parameters, temperature, top-k retrieval sizes), and dataset statistics are exhaustively provided in the appendices.
+
+SUGGESTIONS:
+- Conduct a human user study with real paper authors to rate the helpfulness and constructiveness of Agent Reviewers compared to ground-truth human reviews.
+- Evaluate the dynamic updating mechanism of the Shared Memory Pool in an online setting rather than keeping it frozen during testing.
+- Include detailed runtime and hardware utilization benchmarks alongside financial cost evaluations.
+
+EVIDENCE:
+- [Evidence 1] The paper evaluates its multi-agent system using ICLR 2024 papers, comparing against state-of-the-art methods across decision prediction and review quality scoring (Section 1 & 5).
+- [Evidence 2] Section 4 outlines the proposed Reviews-STD dataset covering ICLR and NeurIPS spanning 2016–2024, standardized using ERNIE-Speed-128K.
+- [Evidence 3] Section 5.3 and Tables 2, 3, and 4 detail the comprehensive results and ablation analyses across decision metrics and strengths-weaknesses matching.
+
+======================================================================
+Running: Writing Agent
+======================================================================
+
+Gemini request (attempt 1/3)...
+WRITING SCORE: 8.5/10
+
+STRENGTHS:
+- The paper is exceptionally well-structured, following a logical progression from introduction to methodology, dataset curation, experiments, and conclusion.
+- The use of technical terminology is precise, appropriate, and consistent throughout the manuscript (e.g., proper distinctions between multi-agent systems, shared memory pools, and multimodal reviewers).
+- Visual aids, diagrams (Figures 1 and 2), and architectural breakdowns (Figure 3) complement the text effectively and are thoroughly referenced.
+- Grammar and sentence construction are of a professional standard, exhibiting few syntactic errors and maintaining an objective, scholarly tone.
+
+WEAKNESSES:
+- Some minor phrasing and grammatical oversights exist (e.g., "we conducte evaluations" in Section 1 instead of "we conduct evaluations").
+- Certain transitional phrases between paragraphs could be smoother to enhance narrative cohesion.
+- The description of complex multi-stage retrieval pipelines is dense and occasionally requires re-reading to fully digest.
+
+CLARITY ISSUES:
+- The explanation of the two-stage aggregation pipeline (rule-based vs. semantics-based) in Section 3.4 is slightly condensed, making the distinction between the exact filtering criteria a bit obscure.
+- The abbreviation "SMP" is used extensively, and while defined early, the density of technical acronyms in Section 3 can slightly impair immediate readability for non-specialized readers.
+
+TECHNICAL WRITING ISSUES:
+- Footnotes containing URLs (e.g., footnote 1 and 2) occasionally interrupt the natural reading flow of the main text paragraphs.
+- Minor typographical slips in verb tense consistency (e.g., mixing past and present tense when describing methodology steps).
+
+SUGGESTIONS:
+- Perform a thorough proofreading pass to catch minor typographical errors such as "conducte".
+- Streamline the footnotes or convert them into standard formal bibliographic citations where appropriate.
+- Expand slightly on the workflow explanations in Section 3 to make the transitions between Phase 1 and Phase 2 even more intuitive.
+
+EVIDENCE:
+- Section 1 contains a minor typo: "Once the shared memory pool is initialized using Reviewer-STD, we conducte evaluations on the test set..."
+- Section 3.4 utilizes a footnote directly inside the text body: `1https://huggingface.co/ sentence-transformers/all-mpnet-base-v2`, which disrupts the visual continuity of the paragraph.
+
+======================================================================
+Running: Citation Agent
+======================================================================
+
+Gemini request (attempt 1/3)...
+CITATION SCORE: 4.5/10
+
+STRENGTHS:
+- The paper provides appropriate contextual citations for major existing peer-review datasets and frameworks (e.g., Reviewer2, SEA, PeerRead, MReD, NLPeer).
+- References to multi-agent systems and foundational LLM architectures are generally accurate and aligned with the related work section.
+- The paper acknowledges prior works on AI-based paper review and multimodal evaluation.
+
+WEAKNESSES:
+- Several key citations appear to be informal, humorous, or potentially hallucinated placeholders (e.g., "(Von Bearnensquash, 2010)" for visual evaluation of papers, and references to secret proceedings).
+- Citation consistency and formatting are loose in text-parenthetical placements.
+- Lack of clear mapping in several attribution sentences where multiple unrelated tools or frameworks are grouped under a single citation marker.
+
+POTENTIALLY UNSUPPORTED CLAIMS:
+- Claims regarding historical visual assessment of papers relying heavily on obscure or satirical references like "(Von Bearnensquash, 2010; Huang, 2018)" without robust grounding in mainstream computer vision literature for layout-based peer review.
+- Assertions that multi-agent LLM systems completely eliminate homogenization in peer review without comprehensive cross-domain human-expert validation.
+
+MISSING LITERATURE AREAS:
+- Recent literature on automated peer-review bias, calibration of LLM-as-a-judge scoring, and hallucination mitigation in scientific review generation.
+- Broad literature addressing privacy and confidentiality risks associated with uploading full research manuscripts and PDFs into shared memory pools or external proprietary APIs.
+
+RECOMMENDED REFERENCE TOPICS:
+- LLM alignment and calibration for subjective academic assessment.
+- Privacy-preserving retrieval-augmented generation (RAG) for confidential scientific documents.
+- Multi-agent debate dynamics and consensus-reaching algorithms in academic review automation.
+
+SUGGESTIONS:
+- Replace informal or satirical placeholder citations (such as Von Bearnensquash) with legitimate, peer-reviewed literature on document layout analysis and visual document understanding.
+- Ensure all references listed in the bibliography are fully detailed with verifiable publication venues and DOIs or arXiv identifiers.
+
+EVIDENCE:
+- [Evidence 4] Demonstrates standard formatting and dataset utilization (SciTLDR, spaCy, T5, GPT-3.5) in automated review generation research.
+- [Evidence 5] Highlights the context of systematic literature review automation, evaluation metrics (ROUGE), and UI-based pipeline implementation in related NLP works.
+
+======================================================================
+SPECIALIST AGENTS COMPLETED
+======================================================================
+
+Successful agents: 7 / 7
+
+
+======================================================================
+EVIDENCE VERIFICATION AND SELF-CORRECTION
+======================================================================
+
+Verifying: Structure Agent
+
+Gemini request (attempt 1/3)...
+Verification status: NEEDS_REVISION
+Attempting correction for Structure Agent...
+
+======================================================================
+Running: Structure Agent
+======================================================================
+
+Gemini request (attempt 1/3)...
+SCORE: 9/10
+
+STRENGTHS:
+- The paper follows a rigorous and standard conference manuscript structure (Abstract, Introduction, Related Work, Methodology/System Design, Experiments, Discussion/Conclusion, References, and Appendices).
+- The Introduction effectively establishes the motivation, problem statement (homogenization and lack of multimodal/domain-specific depth in existing AI peer review), and summarizes contributions.
+- The Methodology section ("Agent Reviewers") is detailed clearly with distinct phases, agent roles, interaction workflows, and an architectural overview (Shared Memory Pool).
+- The Experiments and Results sections are comprehensive, complete with extensive ablation studies, cost comparisons, case studies, and statistical breakdowns across multiple datasets.
+
+WEAKNESSES:
+- The structural transition between Section 3 (System Design) and Section 4 (Dataset "Reviews-STD") is slightly abrupt, as Section 4 introduces a dataset rather than continuing the methodology.
+- Some minor text flow interruptions occur due to inline table and footnote references scattered across dense sections.
+
+MISSING OR UNCLEAR SECTIONS:
+- None. All standard components of a top-tier machine learning conference paper (including comprehensive ethics and limitation discussions) are fully present and well-integrated.
+
+SUGGESTIONS:
+- Consider moving the dataset description (Section 4) either immediately before the system design or as part of a dedicated data and setup subsection to improve the logical flow from architecture to empirical validation.
+- Ensure figure callouts within the text maintain consistent cross-referencing styles throughout all subsections.
+Rechecking corrected review: Structure Agent
+
+Gemini request (attempt 1/3)...
+Verification after correction: SUPPORTED
+
+Verifying: Novelty Agent
+
+Gemini request (attempt 1/3)...
+Verification status: NEEDS_REVISION
+Attempting correction for Novelty Agent...
+
+======================================================================
+Running: Novelty Agent
+======================================================================
+
+Gemini request (attempt 1/3)...
+
+GEMINI API ERROR:
+429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 250000, model: gemini-3.5-flash-lite, description: Generate content input tokens per minute limit exceeded on Free Tier. See https://ai.google.dev/gemini-api/docs/rate-limits.\nPlease retry in 45.285602519s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content input tokens per minute limit exceeded on Free Tier. See https://ai.google.dev/gemini-api/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_input_token_count', 'quotaId': 'GenerateContentInputTokensPerModelPerMinute-FreeTier', 'quotaDimensions': {'model': 'gemini-3.5-flash-lite', 'location': 'global'}, 'quotaValue': '250000'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '45s'}]}}
+Rate limit reached. Retrying in 30 seconds...
+
+Gemini request (attempt 2/3)...
+NOVELTY SCORE: 8/10
+
+MAIN CONTRIBUTION:
+- Introduction of "Agent Reviewers," a domain-specific multi-agent peer review framework that mimics real human review workflows using LLMs.
+- Compilation, standardization, and release of Reviews-STD, a large-scale dataset containing 144,027 standardized reviews and metadata across 38,312 papers from ICLR and NeurIPS.
+- Incorporation of a Retrieval-Augmented Generation (RAG) based Shared Memory Pool (SMP) to provide contextual, domain-specific background knowledge for specialized reviewer agents.
+- Integration of a multimodal reviewer agent that evaluates document thumbnails to incorporate visual formatting, charts, and layout elements into the review process.
+
+NOVELTY STRENGTHS:
+- Moves beyond standard text-only, single-agent LLM review generation by introducing a multi-agent structure with specialized roles (meta-reviewer, domain-specific reviewers, multimodal reviewer, and area chair).
+- Addresses the common issue of review homogenization through dynamic reviewer initialization via a Shared Memory Pool and multi-turn collaborative discussions.
+- Combines multimodal document layout perception (via 3x3 document thumbnails) with textual analysis to mirror comprehensive human reviewing practices.
+- Backed by extensive benchmarking on ICLR 2024 and NeurIPS 2024 datasets, demonstrating superior performance against existing automated review baselines.
+
+SIMILAR OR RELATED WORK:
+- Single-agent or prompt-based LLM review systems (e.g., ReviewerGPT, LLM Review).
+- Supervised fine-tuning approaches for academic review generation (e.g., REVIEWER2, SEA).
+- Autonomous research and review pipelines and multi-agent peer review simulations (e.g., The AI Scientist, AgentReview, CycleResearcher).
+- Prior work on predicting paper acceptance using visual features (e.g., Deep Paper Gestalt).
+
+POTENTIAL RESEARCH GAP:
+- Exploration of how fine-tuning individual agents (such as the Meta-reviewer or Area Chair) rather than operating in a purely training-free RAG setup could further optimize review accuracy.
+- Extension of the Shared Memory Pool beyond major AI conferences (ICLR and NeurIPS) to cover broader scientific and multidisciplinary domains.
+- Mitigation of potential sensitivity, bias propagation, and ethical challenges regarding data privacy and automated evaluation in high-stakes academic publishing.
+
+NOVELTY WEAKNESSES:
+- The underlying components (multi-agent interaction, RAG-based memory, and multimodal processing) leverage established paradigms, making the novelty primarily architectural and domain-specific rather than foundational to machine learning theory.
+- The shared memory pool currently relies on fixed embeddings and a training-free retrieval mechanism, which may miss nuanced cross-disciplinary conceptual leaps.
+
+SUGGESTIONS:
+- Conduct human-in-the-loop user studies where human authors blind-test the feedback from Agent Reviewers against human reviews to measure practical helpfulness.
+- Explore dynamic or online updating mechanisms for the Shared Memory Pool to ingest newly published literature continuously.
+- Provide a more rigorous breakdown of the computational and financial trade-offs of running multi-turn multi-agent discussions versus single-shot generation.
+
+EVIDENCE:
+- The submitted paper outlines "Agent Reviewers," detailing its multi-agent system architecture, the Reviews-STD dataset, the Shared Memory Pool (SMP), and multimodal thumbnail evaluation.
+- Retrieved reference evidence (reference paper1.pdf) primarily focuses on general automated systematic literature reviews using NLP, transformer-based models, and basic LLM pipelines (such as SciTLDR), lacking the specific architectural components (multi-agent roles, SMP, and multimodal thumbnails) presented in the submitted paper.
+Rechecking corrected review: Novelty Agent
+
+Gemini request (attempt 1/3)...
+Verification after correction: NEEDS_REVISION
+
+Verifying: Methodology Agent
+
+Gemini request (attempt 1/3)...
+Verification status: NEEDS_REVISION
+Attempting correction for Methodology Agent...
+
+======================================================================
+Running: Methodology Agent
+======================================================================
+
+Gemini request (attempt 1/3)...
+METHODOLOGY SCORE: 9.0/10
+
+STRENGTHS:
+- Comprehensive multi-agent architecture (Agent Reviewers) that effectively mimics the real-world human peer review process through specialized roles (Meta-reviewer, Multimodal reviewer, Domain-specific reviewers, and Area Chair).
+- Innovative introduction of a multimodal reviewer agent that processes paper thumbnails (3x3 grid) to critique visual layouts, formatting, and figures with minimal token overhead.
+- Design of a Retrieval-Augmented Generation (RAG)-based Shared Memory Pool (SMP) initialized with a large historical dataset (Reviews-STD) and refined via a two-stage aggregation pipeline (rule-based stemming and semantic DBSCAN clustering).
+- Rigorous and diverse evaluation framework leveraging the ICLR 2024 dataset, avoiding data leakage by utilizing post-cutoff papers, and assessing both fine-grained review quality (using mpnet embeddings, F1-score, Jaccard, MaxSim) and binary acceptance decision accuracy (using imbalanced-robust metrics like MCC, Balanced Accuracy, and G-mean).
+
+WEAKNESSES:
+- The shared memory pool remains frozen during test-time evaluation, missing potential real-time dynamic updates that occur during active submission cycles.
+- Multimodal review is constrained to thumbnail image representations rather than full-resolution document rendering, which may occasionally miss fine-grained visual or textual flaws within dense diagrams.
+- The pipeline relies heavily on the capabilities of underlying foundational LLMs (e.g., GPT-4o-mini), meaning performance can fluctuate based on upstream model biases or instruction-following constraints.
+
+METHODOLOGICAL GAPS:
+- Lack of dynamic feedback adaptation loops where domain-specific agents could query external academic databases (e.g., Semantic Scholar, ArXiv) live during the review process instead of relying solely on the static SMP.
+- Insufficient evaluation of how prompt sensitivity affects the initialization quality of domain-specific agents across widely varying sub-disciplines.
+
+REPRODUCIBILITY:
+- High reproducibility supported by public code and data release links (https://github.com/AReviewers/AgentReviewers), detailed prompt templates provided in the appendices, and comprehensive descriptions of hyperparameter settings (e.g., DBSCAN thresholds, top-k retrieval configurations).
+- Explicit documentation of dataset sizes, preprocessing pipelines via MinerU, and standardization methods utilizing ERNIE-Speed-128K.
+
+SUGGESTIONS:
+- Integrate live API connections to academic search engines to dynamically expand the Shared Memory Pool during evaluation.
+- Experiment with full-document multimodal inspection or adaptive cropping strategies to capture higher-resolution visual elements without incurring excessive token costs.
+
+EVIDENCE:
+- The paper details a multi-agent system comprising a meta-reviewer, multimodal reviewer, domain-specific reviewers, and an Area Chair.
+- A Shared Memory Pool (SMP) is constructed using the Reviews-STD dataset (38,312 papers and 144,027 standardized reviews) and indexed via semantic clustering.
+- Evaluation metrics encompass text similarity (F1-score, Jaccard, MaxSim) and classification robustness (MCC, Balanced Accuracy, G-mean) evaluated on ICLR 2024 papers.
+Rechecking corrected review: Methodology Agent
+
+Gemini request (attempt 1/3)...
+Verification after correction: NEEDS_REVISION
+
+Verifying: Literature Agent
+
+Gemini request (attempt 1/3)...
+Verification status: NEEDS_REVISION
+Attempting correction for Literature Agent...
+
+======================================================================
+Running: Literature Agent
+======================================================================
+
+Gemini request (attempt 1/3)...
+LITERATURE SCORE: 8/10
+
+STRENGTHS:
+- Comprehensive and up-to-date coverage of recent advancements in AI-assisted peer review systems, including key benchmarks and datasets such as Reviewer2 and SEA.
+- Clear contextualization of the proposed "Agent Reviewers" framework within existing literature on multi-agent collaboration, LLM-based scientific workflows, and automated paper reviewing.
+- Well-organized related work section divided into logical subcategories: "AI for Review" and "Multi-agent System".
+- Clear identification of limitations in prior single-agent and text-only review systems, effectively bridging previous work to the proposed multimodal, shared-memory multi-agent approach.
+
+WEAKNESSES:
+- While older foundational papers on peer review and agent-based frameworks are well-referenced, certain foundational works on document layout analysis and multimodal document understanding are cited via somewhat obscure or satirical/informal references (e.g., Von Bearnensquash, 2010; Huang, 2018).
+- Limited explicit discussion of the broader historical evolution of automated feedback generation prior to the emergence of LLMs (e.g., early rule-based or statistical grammar/style checkers for manuscripts).
+
+MISSING LITERATURE AREAS:
+- More standard, peer-reviewed computer vision and document layout analysis literature (e.g., PDF parsing, layout-aware transformer models like LayoutLM) rather than informal arXiv or satirical notes for the multimodal component.
+- Comprehensive literature on retrieval-augmented generation (RAG) optimization strategies in specialized scientific domains.
+
+RESEARCH GAPS:
+- Existing automated review methods predominantly rely on text-only modalities and single-agent frameworks, ignoring visual elements (figures, tables, layout formatting) and failing to leverage dynamic background knowledge pools (shared memory pools) that mimic human reviewers' domain expertise.
+- Current review generation models suffer from homogenization due to reliance on internal model parametric knowledge rather than external retrieval of historical context and multi-perspective peer discussion.
+
+RECOMMENDED REFERENCES:
+- Literature on document layout analysis and multimodal transformers (e.g., LayoutLM series).
+- Foundational and recent surveys on retrieval-augmented generation (RAG) and dynamic memory networks for large language models.
+
+SUGGESTIONS:
+- Replace or supplement informal/satirical citations regarding document visual gestalt with standard, peer-reviewed literature in document understanding and layout analysis.
+- Expand the discussion on how the shared memory pool relates to existing memory-augmented LLM architectures.
+
+EVIDENCE:
+- [Evidence 1] Discusses prior automated scientific reviewing approaches, machine learning tools for systematic literature reviews, and limitations of constructive feedback in automated reviews.
+- [Evidence 2] Highlights the use of NLP, Transformers, and LLMs (such as GPT-3.5) for automating literature reviews and handling document inputs.
+- [Evidence 3] Notes the gaps in the intersection of systematic literature reviews and LLMs, emphasizing synthesis challenges and the lack of comprehensive end-to-end PDF processing pipelines in prior works.
+- [Evidence 4] Provides comparative analysis of frequency-based, transformer-based, and LLM approaches using ROUGE scores.
+- [Evidence 5] Outlines the implementation of retrieval-augmented generation (RAG) with LLMs for automating literature review generation from PDF files.
+Rechecking corrected review: Literature Agent
+
+Gemini request (attempt 1/3)...
+Verification after correction: NEEDS_REVISION
+
+Verifying: Experiment Agent
+
+Gemini request (attempt 1/3)...
+Verification status: NEEDS_REVISION
+Attempting correction for Experiment Agent...
+
+======================================================================
+Running: Experiment Agent
+======================================================================
+
+Gemini request (attempt 1/3)...
+EXPERIMENT SCORE: 8.5/10
+
+STRENGTHS:
+- Construction of a large-scale, meticulously standardized peer-review dataset (Reviews-STD) containing 38,312 papers and 144,027 reviews across ICLR and NeurIPS.
+- Comprehensive and robust evaluation pipeline testing both generation quality (using semantic embeddings and ROUGE/Jaccard/F1 metrics) and classification accuracy (balanced accuracy, MCC, G-mean).
+- Extensive ablation studies validating every core module of the multi-agent system, including multi-agent interaction, the shared memory pool, multimodality, and discussion periods.
+- Cross-model and cross-conference generalizability tests demonstrating performance consistency across proprietary and open-source LLMs as well as across ICLR and NeurIPS datasets.
+
+WEAKNESSES:
+- Evaluation relies heavily on LLM-based parsers and semantic matching (all-mpnet-base-v2 embeddings) rather than human expert evaluation for assessing review comment quality.
+- The Shared Memory Pool (SMP) is frozen during test-time evaluation, omitting potential dynamic feedback loops from newly evaluated submissions.
+
+EXPERIMENTAL GAPS:
+- The paper lacks direct human-in-the-loop user studies to validate whether the generated feedback genuinely helps authors improve their manuscript acceptance rates in real-world scenarios.
+
+BASELINE EVALUATION:
+- Rigorously compares against contemporary AI-based review systems including AI-Scientist, AgentReview, and LLM Review using identical foundational LLMs (GPT-4o-mini).
+- Evaluates against appropriate single-agent text-only baselines to isolate the contribution of specialized multi-agent architectures.
+
+REPRODUCIBILITY:
+- Code, data, and standardized benchmark subsets are publicly released via a GitHub repository.
+- Prompts, architectural hyperparameters (e.g., top-k retrieval values, DBSCAN thresholds), and dataset construction pipelines are fully documented in the appendices.
+
+SUGGESTIONS:
+- Incorporate human-in-the-loop expert evaluations to assess the actionable quality and helpfulness of the generated review critiques.
+- Explore online dynamic updates to the Shared Memory Pool during test-time evaluation to simulate continuous adaptation.
+
+EVIDENCE:
+- Dataset statistics for Reviews-STD and comparisons with prior resources (PeerRead, ASAP-Review, MReD, NLPeer, Reviewer2, SEA) are explicitly detailed in Section 4 and Table 1.
+- Experimental settings, cost breakdowns, and core results for strengths-weaknesses and decision analyses are provided in Section 5 and Tables 2 through 7.
+- Comprehensive ablation studies covering multi-agent interactions, retrieval strategies, and cross-LLM comparisons are documented in Section 5.4 and Tables 3, 4, 5, and 12.
+Rechecking corrected review: Experiment Agent
+
+Gemini request (attempt 1/3)...
+Verification after correction: NEEDS_REVISION
+
+Verifying: Writing Agent
+
+Gemini request (attempt 1/3)...
+Verification status: SUPPORTED
+
+Verifying: Citation Agent
+
+Gemini request (attempt 1/3)...
+Verification status: NEEDS_REVISION
+Attempting correction for Citation Agent...
+
+======================================================================
+Running: Citation Agent
+======================================================================
+
+Gemini request (attempt 1/3)...
+CITATION SCORE: 6/10
+
+STRENGTHS:
+- The paper properly cites major baseline frameworks and foundational peer review datasets (e.g., Reviewer2, SEA, PeerRead, MReD, NLPeer).
+- References to standard multi-agent systems and foundational LLM architectures are well-integrated into the related work section.
+- Proper linkage is maintained between the shared memory pool initialization concepts and prior embedding/clustering works (e.g., Instag).
+
+WEAKNESSES:
+- Several key references in the related work and methodology sections rely on satirical or placeholder citations (e.g., Von Bearnensquash, 2010), which compromises academic rigor and verification.
+- Some citations in the bibliographies lack complete publication metadata or standard venue cross-referencing.
+
+POTENTIALLY UNSUPPORTED CLAIMS:
+- Claims suggesting that multi-agent LLM systems completely eliminate homogenization in peer review without comprehensive cross-domain human-expert validation.
+- Assertions that historical visual assessment of papers relied heavily on obscure or satirical references like *(Von Bearnensquash, 2010; Huang, 2018)*.
+
+MISSING LITERATURE AREAS:
+- Comprehensive literature covering empirical user studies on the acceptance and perception of AI-generated peer reviews by human conference authors.
+- Formal academic literature regarding layout-aware document understanding models specifically optimized for academic paper evaluation.
+
+RECOMMENDED REFERENCE TOPICS:
+- Multi-agent collaboration frameworks for scientific discovery and critique.
+- Document layout analysis and multimodal representation learning for scholarly PDFs.
+
+SUGGESTIONS:
+- Replace placeholder or satirical citations (such as Von Bearnensquash, 2010) with peer-reviewed literature on document layout analysis or visual gestalt in scientific publishing.
+- Ensure all dataset citations and baseline framework papers point to formally published archival versions rather than preprint repositories where possible.
+
+EVIDENCE:
+- [Evidence 1] Discusses automated scientific reviewing limitations, natural language generation, and systematic literature review tools.
+- [Evidence 2] Highlights spaCy, Simple T5, and GPT-3.5-TURBO-0125 for automated text generation.
+- [Evidence 3] Mentions foundational datasets and automated systematic literature review roadmaps.
+- [Evidence 4] Introduces retrieval-augmented generation (RAG) with large language models for literature review.
+- [Evidence 5] Reviews LLM effectiveness and evaluation gaps in academic research automation.
+Rechecking corrected review: Citation Agent
+
+Gemini request (attempt 1/3)...
+Verification after correction: NEEDS_REVISION
+
+
+======================================================================
+SCORE FUSION
+======================================================================
+
+Individual Agent Scores:
+Structure Agent: 9.0/10
+Novelty Agent: 8.0/10
+Methodology Agent: 9.0/10
+Literature Agent: 8.0/10
+Experiment Agent: 8.5/10
+Writing Agent: 8.5/10
+Citation Agent: 6.0/10
+
+Successful agents: 7 / 7
+
+Overall Score: 8.14 /10
+
+
+======================================================================
+FINAL REVIEWER AGENT
+======================================================================
+
+Gemini request (attempt 1/3)...
+
+
+======================================================================
+FINAL CONSOLIDATED REVIEW
+======================================================================
+==================================================
+FINAL CONSOLIDATED REVIEW
+==================================================
+
+OVERALL SCORE:
+8.14/10
+
+EXECUTIVE SUMMARY:
+- Introduces "Agent Reviewers," a domain-specific multi-agent peer review framework mimicking human workflows with specialized agent roles, multimodal thumbnail evaluation, and a RAG-based Shared Memory Pool (SMP).
+- Compiles, standardizes, and releases "Reviews-STD," a large-scale dataset containing 144,027 standardized reviews and metadata across 38,312 papers from ICLR and NeurIPS.
+- Demonstrated strong empirical performance across generation quality metrics and classification accuracy, supported by extensive ablation studies and cross-model evaluations.
+- Main weaknesses include the use of satirical or informal citations, a frozen shared memory pool during test-time, and a lack of human-in-the-loop expert validation.
+
+MAJOR STRENGTHS:
+- Comprehensive multi-agent architecture incorporating specialized roles (meta-reviewer, multimodal reviewer, domain-specific reviewers, and area chair) that effectively models real-world peer review dynamics.
+- Construction and release of the extensive Reviews-STD dataset with rigorous standardization and multi-stage semantic clustering.
+- Robust evaluation framework using post-cutoff ICLR 2024 and NeurIPS 2024 data, avoiding data leakage while employing diverse metrics (mpnet embeddings, F1-score, MCC, Balanced Accuracy, G-mean).
+
+MAJOR WEAKNESSES:
+- Inclusion of placeholder or satirical citations (e.g., Von Bearnensquash, 2010) in foundational and layout-related discussions, compromising academic rigor.
+- The Shared Memory Pool (SMP) and underlying foundational models operate in a static, frozen state during test-time evaluation without dynamic real-time adaptation.
+- Lack of human-in-the-loop expert validation or user studies to assess the practical helpfulness of generated review critiques to human authors.
+
+STRUCTURAL ISSUES:
+- Abrupt structural transition between Section 3 (System Design) and Section 4 (Dataset "Reviews-STD"), as Section 4 introduces a dataset rather than continuing methodology.
+- Minor text flow interruptions caused by inline table and footnote references scattered across dense sections.
+
+NOVELTY AND RESEARCH GAP:
+- Novelty is primarily architectural and domain-specific rather than foundational to machine learning theory, leveraging established paradigms (multi-agent, RAG, multimodality).
+- Lacks exploration of fine-tuning individual agents (such as the Meta-reviewer or Area Chair) rather than operating in a purely training-free RAG setup.
+
+METHODOLOGY ISSUES:
+- Multimodal review is constrained to 3x3 thumbnail image representations rather than full-resolution document rendering, risking the omission of fine-grained visual/textual flaws.
+- High dependency on underlying foundational LLM capabilities (e.g., GPT-4o-mini), making performance susceptible to upstream model biases or instruction-following constraints.
+
+EXPERIMENTAL ISSUES:
+- Evaluation relies heavily on LLM-based parsers and semantic matching (all-mpnet-base-v2 embeddings) rather than human expert evaluation.
+- Absence of real-time dynamic feedback loops allowing domain-specific agents to query external academic search APIs live during the review process.
+
+LITERATURE AND CITATION ISSUES:
+- Reliance on obscure, informal, or satirical references (e.g., Von Bearnensquash, 2010; Huang, 2018) for document layout analysis and visual gestalt.
+- Certain bibliographies lack complete publication metadata or standard venue cross-referencing, relying on preprints.
+
+WRITING ISSUES:
+- Minor typos and grammatical oversights present in the text (e.g., "conducte evaluations" in Section 1).
+- Dense technical phrasing and heavy utilization of footnotes/URLs within the text body impair smooth narrative continuity.
+
+PRIORITY RECOMMENDATIONS:
+1. Replace placeholder and satirical citations (e.g., Von Bearnensquash, 2010) with standard, peer-reviewed literature in document understanding and layout analysis (such as the LayoutLM series).
+2. Conduct human-in-the-loop user studies where human authors evaluate the actionable quality and practical helpfulness of Agent Reviewers feedback.
+3. Restructure Section 4 by moving the dataset description either prior to system design or into a dedicated data/setup subsection to smooth structural transitions.
+4. Experiment with full-document multimodal inspection or adaptive cropping strategies to capture higher-resolution visual elements without excessive token costs.
+5. Perform a thorough proofreading pass to correct minor typographical errors (e.g., "conducte") and integrate footnotes into formal bibliographic entries or clean parentheses.
+
+FINAL ASSESSMENT:
+The manuscript presents a comprehensive, well-executed, and thoroughly benchmarked multi-agent peer review framework supported by a valuable dataset (Reviews-STD). While the architectural and empirical design is exceptionally strong, addressing critical citation issues (such as removing satirical references), improving structural transitions, and validating the system via human-in-the-loop user studies will significantly enhance its scholarly rigor and impact.
+
+
+
+============================================================
+EVIDENCE VERIFICATION AND SELF-CORRECTION SUMMARY
+============================================================
+
+Agent: Structure Agent
+Final verification status: SUPPORTED
+Correction attempts: 1
+Verifier feedback: The specialist review evaluates a submitted manuscript regarding its structure, methodology, and experimental sections, as well as providing minor structural feedback and suggestions. Since peer-review evaluations of a paper's structural strengths, weaknesses, and suggestions rely on the internal judgment of the reviewer based on the paper itself, and the retrieved reference evidence consists of background literature (e.g., automated literature review papers) that do not contradict the review's structural assessment, the review is considered fully consistent with the provided materials.
+
+Agent: Novelty Agent
+Final verification status: NEEDS_REVISION
+Correction attempts: 1
+Verifier feedback: The provided reference evidence (reference paper1.pdf) focuses entirely on a different system for automating literature reviews using models like spaCy, T5, and GPT-3.5-TURBO (and mentioning datasets like SciTLDR). It contains no information regarding the submitted paper's framework ('Agent Reviewers'), the 'Reviews-STD' dataset, the Shared Memory Pool, or multimodal document thumbnail evaluation. Therefore, the specialist review's specific claims about the submitted paper's architecture, datasets, and performance cannot be verified using the supplied evidence.
+Claims requiring further checking:
+- Introduction of 'Agent Reviewers', a domain-specific multi-agent peer review framework
+- Compilation, standardization, and release of Reviews-STD, a large-scale dataset containing 144,027 standardized reviews
+- Incorporation of a Retrieval-Augmented Generation (RAG) based Shared Memory Pool (SMP)
+- Integration of a multimodal reviewer agent that evaluates document thumbnails
+- Extensive benchmarking on ICLR 2024 and NeurIPS 2024 datasets
+Missing evidence:
+- The full text or specific experimental and architectural details of the submitted paper describing Agent Reviewers, Reviews-STD, SMP, and multimodal evaluation.
+- Experimental results and dataset statistics corresponding to the claims made about ICLR 2024 and NeurIPS 2024 benchmarks.
+
+Agent: Methodology Agent
+Final verification status: NEEDS_REVISION
+Correction attempts: 1
+Verifier feedback: The provided reference evidence does not contain information about the paper being reviewed in the specialist report. The retrieved texts discuss a completely different study on automated literature review generation using SciTLDR and spaCy/T5/GPT-3.5, whereas the review evaluates a multi-agent peer-review system with a Shared Memory Pool and ICLR 2024 dataset. Therefore, the specialist review's specific factual and numerical claims cannot be verified using the provided evidence.
+Claims requiring further checking:
+- The specialist review relies on specific architectural details, datasets (Reviews-STD, ICLR 2024 dataset), preprocessing pipelines (MinerU, ERNIE-Speed-128K), and evaluation metrics (mpnet embeddings, F1-score, Jaccard, MaxSim, MCC, Balanced Accuracy, G-mean) that are not present in the provided retrieved reference evidence (which discusses a different paper on automated literature review using SciTLDR, spaCy, T5, and GPT-3.5-turbo).
+Missing evidence:
+- Retrieved reference evidence covering the actual submitted paper detailing the multi-agent peer review architecture, Shared Memory Pool, Reviews-STD dataset, and ICLR 2024 evaluations.
+
+Agent: Literature Agent
+Final verification status: NEEDS_REVISION
+Correction attempts: 1
+Verifier feedback: The provided reference evidence discusses general automated literature review pipelines, NLP approaches, ROUGE evaluations, and RAG usage (e.g., SciTLDR, spaCy, T5, GPT-3.5), but does not contain text about benchmarks like Reviewer2 and SEA, multi-agent frameworks, or specific related-work subcategory organization. Therefore, the specialist review's claims regarding these elements cannot be verified from the supplied evidence.
+Claims requiring further checking:
+- Comprehensive and up-to-date coverage of recent advancements in AI-assisted peer review systems, including key benchmarks and datasets such as Reviewer2 and SEA.
+- Well-organized related work section divided into logical subcategories: 'AI for Review' and 'Multi-agent System'.
+Missing evidence:
+- Evidence specifically demonstrating the inclusion, evaluation, or discussion of benchmarks and datasets like Reviewer2 and SEA in the submitted paper.
+- Evidence showing the specific organization of the related work section into subcategories like 'AI for Review' and 'Multi-agent System'.
+
+Agent: Experiment Agent
+Final verification status: NEEDS_REVISION
+Correction attempts: 1
+Verifier feedback: The retrieved reference evidence consists of an unrelated paper about automating literature reviews using spaCy, T5, and GPT-3.5, rather than the submitted paper's evaluation of peer-review generation systems and datasets (Reviews-STD). Therefore, none of the specific experimental claims, dataset statistics, or architectural details in the specialist review can be verified against the supplied evidence.
+Claims requiring further checking:
+- The specialist review relies on detailed claims about the Reviews-STD dataset (38,312 papers, 144,027 reviews), specific architectural components (Shared Memory Pool, ablation studies), baseline comparisons (AI-Scientist, AgentReview, GPT-4o-mini), and experimental sections (Sections 4 and 5) that are completely absent from the retrieved reference evidence.
+Missing evidence:
+- The full text and tables of the evaluated paper describing the Reviews-STD dataset, architectural implementation details, ablation studies, and baseline comparisons.
+
+Agent: Writing Agent
+Final verification status: SUPPORTED
+Correction attempts: 0
+Verifier feedback: The specialist review evaluates the writing quality, clarity, and technical aspects of the manuscript based on provided local evidence from the text. The specific textual examples cited (such as the typo 'conducte' and footnote URL placement) are directly confirmed by the supplied evidence. Therefore, the review is well-supported.
+
+Agent: Citation Agent
+Final verification status: NEEDS_REVISION
+Correction attempts: 1
+Verifier feedback: The provided retrieved evidence focuses on automated literature review generation using NLP, spaCy, T5, GPT-3.5, and SciTLDR, which does not contain the specific references, multi-agent frameworks, layout-aware models, or satirical citations mentioned in the specialist review. Therefore, the specialized claims regarding these topics cannot be verified using the supplied evidence.
+Claims requiring further checking:
+- Claims suggesting that multi-agent LLM systems completely eliminate homogenization in peer review without comprehensive cross-domain human-expert validation.
+- Assertions that historical visual assessment of papers relied heavily on obscure or satirical references like (Von Bearnensquash, 2010; Huang, 2018).
+Missing evidence:
+- Retrieved reference evidence does not contain information about multi-agent LLM systems, homogenization in peer review, layout-aware document understanding models, or specific satirical/placeholder citations such as Von Bearnensquash (2010).
+
+Note: LLM-based verification is an aid, not a guarantee of factual correctness. Unverified claims require human review.
+============================================================
+
+
+============================================================
+PLAGIARISM SIMILARITY CHECK
+============================================================
+Status: NO MATCHES FOUND IN CHECKED SOURCES
+Main-text words checked: 6612
+Exact-match records: 0
+TF-IDF match records: 0
+Semantic match records: 0
+Possible duplicate bibliography entries: 0
+Estimated flagged-word coverage: 0.0%
+Reference PDFs checked: 3
+- reference paper1.pdf
+- reference paper2.pdf
+- reference paper3.pdf
+Detailed text report: C:\major project\AutoReview\outputs\paper_plagiarism_report_20261026_151639.txt
+Detailed JSON report: C:\major project\AutoReview\outputs\paper_plagiarism_report_20261026_151639.json
+Similarity is an indicator for human review, not proof of plagiarism. Only the sources checked are covered; zero matches does not prove originality.
+============================================================
+
+
+======================================================================
+GENERATING FINAL REPORT
+======================================================================
+
+Report generated successfully!
+Saved at: outputs\autoreview_report.txt
+
+
+======================================================================
+SELF-CORRECTION SUMMARY
+======================================================================
+
+Structure Agent
+Status: SUPPORTED
+Correction attempts: 1
+Feedback: The specialist review evaluates a submitted manuscript regarding its structure, methodology, and experimental sections, as well as providing minor structural feedback and suggestions. Since peer-review evaluations of a paper's structural strengths, weaknesses, and suggestions rely on the internal judgment of the reviewer based on the paper itself, and the retrieved reference evidence consists of background literature (e.g., automated literature review papers) that do not contradict the review's structural assessment, the review is considered fully consistent with the provided materials.
+
+Novelty Agent
+Status: NEEDS_REVISION
+Correction attempts: 1
+Feedback: The provided reference evidence (reference paper1.pdf) focuses entirely on a different system for automating literature reviews using models like spaCy, T5, and GPT-3.5-TURBO (and mentioning datasets like SciTLDR). It contains no information regarding the submitted paper's framework ('Agent Reviewers'), the 'Reviews-STD' dataset, the Shared Memory Pool, or multimodal document thumbnail evaluation. Therefore, the specialist review's specific claims about the submitted paper's architecture, datasets, and performance cannot be verified using the supplied evidence.
+
+Methodology Agent
+Status: NEEDS_REVISION
+Correction attempts: 1
+Feedback: The provided reference evidence does not contain information about the paper being reviewed in the specialist report. The retrieved texts discuss a completely different study on automated literature review generation using SciTLDR and spaCy/T5/GPT-3.5, whereas the review evaluates a multi-agent peer-review system with a Shared Memory Pool and ICLR 2024 dataset. Therefore, the specialist review's specific factual and numerical claims cannot be verified using the provided evidence.
+
+Literature Agent
+Status: NEEDS_REVISION
+Correction attempts: 1
+Feedback: The provided reference evidence discusses general automated literature review pipelines, NLP approaches, ROUGE evaluations, and RAG usage (e.g., SciTLDR, spaCy, T5, GPT-3.5), but does not contain text about benchmarks like Reviewer2 and SEA, multi-agent frameworks, or specific related-work subcategory organization. Therefore, the specialist review's claims regarding these elements cannot be verified from the supplied evidence.
+
+Experiment Agent
+Status: NEEDS_REVISION
+Correction attempts: 1
+Feedback: The retrieved reference evidence consists of an unrelated paper about automating literature reviews using spaCy, T5, and GPT-3.5, rather than the submitted paper's evaluation of peer-review generation systems and datasets (Reviews-STD). Therefore, none of the specific experimental claims, dataset statistics, or architectural details in the specialist review can be verified against the supplied evidence.
+
+Writing Agent
+Status: SUPPORTED
+Correction attempts: 0
+Feedback: The specialist review evaluates the writing quality, clarity, and technical aspects of the manuscript based on provided local evidence from the text. The specific textual examples cited (such as the typo 'conducte' and footnote URL placement) are directly confirmed by the supplied evidence. Therefore, the review is well-supported.
+
+Citation Agent
+Status: NEEDS_REVISION
+Correction attempts: 1
+Feedback: The provided retrieved evidence focuses on automated literature review generation using NLP, spaCy, T5, GPT-3.5, and SciTLDR, which does not contain the specific references, multi-agent frameworks, layout-aware models, or satirical citations mentioned in the specialist review. Therefore, the specialized claims regarding these topics cannot be verified using the supplied evidence.
+
+
+======================================================================
+AUTOREVIEW COMPLETED
+======================================================================
