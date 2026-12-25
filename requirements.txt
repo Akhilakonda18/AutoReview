@@ -13,3 +13,5 @@ fastembed
 beautifulsoup4
 google-genai
 streamlit
+mathplotlib
+rouge-score
