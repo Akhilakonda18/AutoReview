@@ -1,0 +1,80 @@
+{
+  "submitted_pdf": "C:\\major project\\AutoReview\\outputs\\uploaded_papers\\20261226_123657_372863_Smart_Contract_Legal_Risk_IEEE_Paper.pdf",
+  "generated_at": "2026-12-26T12:37:28",
+  "summary": {
+    "status": "POTENTIAL SIMILARITY FOUND",
+    "submitted_main_text_word_count": 3121,
+    "references_section_found": true,
+    "content_match_records": 0,
+    "online_abstract_match_records": 2,
+    "exact_match_records": 0,
+    "tfidf_match_records": 0,
+    "semantic_match_records": 0,
+    "bibliographic_possible_duplicate_entries": 0,
+    "estimated_flagged_word_coverage_percent": 7.15,
+    "note": "Similarity is an indicator for human review, not proof of plagiarism. Only the sources checked are covered; zero matches does not prove originality."
+  },
+  "local_reference_matches": [],
+  "bibliographic_matches": [],
+  "arxiv_abstract_matches": [
+    {
+      "submitted_passage_index": 1,
+      "submitted_passage": "legal risks that contract terms may create. This paper presents the design and implementation of the Smart Contract Analyser, a web- based framework for preliminary, AI-assisted legal-risk assessment of Solidity smart contracts. Uploaded .sol files are validated and processed by a custom Python-based Solidity parser, and the prepared content is classified by a fine-tuned Legal-BERT model (nlpaueb/legal-bert-base-uncased) in a multi-label setting across five categories: Privacy, Termination, Legal Compliance, Liability, and Payment/Financial. Input×Gradient token-level saliency provides explanation support, and results can be exported as PDF and DOCX reports. The system uses a React/Vite frontend, a FastAPI backend, PyTorch with Hugging Face",
+      "source": "SMART LEGAL CONTRACT ANALYZER USING LEGAL-BERT AND RAG",
+      "source_type": "openalex_abstract",
+      "source_path": "https://doi.org/10.34218/ijaird_04_02_005",
+      "match_type": "ONLINE_ABSTRACT_SEMANTIC_SIMILARITY",
+      "detection_methods": [
+        "ONLINE_ABSTRACT_SEMANTIC_SIMILARITY"
+      ],
+      "similarity_score": 0.7524756193161011,
+      "reference_passage": "Contracts can be really long and dense with contract content with critical information on obligations, payments, confidentiality, termination, breach, liability and any other contractual clause you can think of. Human analysis of these contracts can be a time-consuming task and may involve a lot of legal expertise. For average users, it might be really hard to spot risky clauses. Introduction The paper describes Proposed system, a smart legal contract analysis system that leverages Legal-BERT and RAG (Retrieval-Augmented Generation) to facilitate the analysis of contracts, identify risks, and conduct question-answering based on the document. The contract is uploaded, and its text is extracted and formatted for analysis."
+    },
+    {
+      "submitted_passage_index": 5,
+      "submitted_passage": "security properties. Symbolic-execution and static-analysis tools search for exploitable patterns [3], [4], [5], and learning-based detectors classify code as vulnerable or safe [6]. In parallel, clause-level legal-risk classification has been studied mainly for natural-language contracts [7], [8]. Within the limited survey conducted for this work, we did not identify a system that applies a legal-domain language model to Solidity source files to report legal-risk categories together with explanation support. This paper presents the Smart Contract Analyser, a web- based framework for preliminary legal-risk assessment of Solidity contracts. The objectives are to (i) accept and validate Solidity files, (ii) process them",
+      "source": "SMART LEGAL CONTRACT ANALYZER USING LEGAL-BERT AND RAG",
+      "source_type": "openalex_abstract",
+      "source_path": "https://doi.org/10.34218/ijaird_04_02_005",
+      "match_type": "ONLINE_ABSTRACT_SEMANTIC_SIMILARITY",
+      "detection_methods": [
+        "ONLINE_ABSTRACT_SEMANTIC_SIMILARITY"
+      ],
+      "similarity_score": 0.7333152294158936,
+      "reference_passage": "Contracts can be really long and dense with contract content with critical information on obligations, payments, confidentiality, termination, breach, liability and any other contractual clause you can think of. Human analysis of these contracts can be a time-consuming task and may involve a lot of legal expertise. For average users, it might be really hard to spot risky clauses. Introduction The paper describes Proposed system, a smart legal contract analysis system that leverages Legal-BERT and RAG (Retrieval-Augmented Generation) to facilitate the analysis of contracts, identify risks, and conduct question-answering based on the document. The contract is uploaded, and its text is extracted and formatted for analysis."
+    }
+  ],
+  "reference_pdfs_checked": [
+    {
+      "name": "reference paper1.pdf",
+      "path": "C:\\major project\\AutoReview\\data\\reference papers\\reference paper1.pdf",
+      "references_section_detected": true,
+      "total_words": 4060,
+      "main_text_words": 3909,
+      "bibliography_words": 150
+    },
+    {
+      "name": "reference paper2.pdf",
+      "path": "C:\\major project\\AutoReview\\data\\reference papers\\reference paper2.pdf",
+      "references_section_detected": true,
+      "total_words": 16502,
+      "main_text_words": 10771,
+      "bibliography_words": 5730
+    },
+    {
+      "name": "reference paper3.pdf",
+      "path": "C:\\major project\\AutoReview\\data\\reference papers\\reference paper3.pdf",
+      "references_section_detected": true,
+      "total_words": 16949,
+      "main_text_words": 5777,
+      "bibliography_words": 11171
+    }
+  ],
+  "limitations": [
+    "Only the listed local reference files and retrieved online abstracts (arXiv, OpenAlex, Semantic Scholar) were checked.",
+    "Bibliographic matches are possible duplicate citation entries, not plagiarism findings.",
+    "Automatic reference parsing can fail on unusual document layouts.",
+    "Semantic similarity is not proof of copied text; human review is required.",
+    "Estimated flagged-word coverage is approximate and may overcount overlapping passages."
+  ]
+}

@@ -24,6 +24,8 @@ SEMANTIC_SIMILARITY_THRESHOLD = 0.70
 BIBLIOGRAPHY_ENTRY_THRESHOLD = 0.72
 SEMANTIC_MODEL_NAME = "all-MiniLM-L6-v2"
 ARXIV_API_URL = "https://export.arxiv.org/api/query"
+OPENALEX_API_URL = "https://api.openalex.org/works"
+SEMANTIC_SCHOLAR_API_URL = "https://api.semanticscholar.org/graph/v1/paper/search"
 REQUEST_TIMEOUT = 25
 MAX_REFERENCE_FILES = 100
 
@@ -502,10 +504,130 @@ def search_arxiv(query, max_results=5):
                 "title": re.sub(r"\s+", " ", get_text("title")),
                 "abstract": re.sub(r"\s+", " ", get_text("summary")),
                 "url": get_text("id"),
+                "source_db": "arxiv",
             })
         return papers
     except Exception as exc:
         print(f"WARNING: arXiv search failed: {exc}")
+        return []
+
+
+def reconstruct_openalex_abstract(inverted_index):
+    """Converts OpenAlex abstract_inverted_index dict into readable plain text."""
+    if not inverted_index:
+        return ""
+    words = {}
+    for word, positions in inverted_index.items():
+        for pos in positions:
+            words[pos] = word
+    return " ".join(words[k] for k in sorted(words))
+
+
+def search_openalex(query, max_results=10, api_key=None):
+    """Search OpenAlex (300M+ scholarly works) for related papers and abstracts."""
+    if not query or not query.strip():
+        return []
+    params = {
+        "search": query,
+        "per_page": min(max_results, 25),
+        "select": "id,title,doi,abstract_inverted_index,publication_year",
+    }
+    if api_key:
+        params["api_key"] = api_key
+    try:
+        resp = requests.get(
+            OPENALEX_API_URL,
+            params=params,
+            headers={"User-Agent": "AutoReview-PlagiarismChecker/2.0"},
+            timeout=REQUEST_TIMEOUT,
+        )
+        resp.raise_for_status()
+        papers = []
+        for item in resp.json().get("results", []):
+            abstract = reconstruct_openalex_abstract(item.get("abstract_inverted_index"))
+            if not abstract:
+                continue
+            papers.append({
+                "title": item.get("title") or "Untitled",
+                "abstract": abstract,
+                "url": item.get("doi") or item.get("id") or "",
+                "source_db": "openalex",
+            })
+        return papers
+    except Exception as exc:
+        print(f"WARNING: OpenAlex search failed: {exc}")
+        return []
+
+
+def search_semantic_scholar(query, max_results=10, api_key=None):
+    """Search Semantic Scholar for related papers and abstracts."""
+    if not query or not query.strip():
+        return []
+    headers = {"User-Agent": "AutoReview-PlagiarismChecker/2.0"}
+    if api_key:
+        headers["x-api-key"] = api_key
+    params = {
+        "query": query,
+        "limit": min(max_results, 20),
+        "fields": "title,abstract,url,year",
+    }
+    try:
+        resp = requests.get(
+            SEMANTIC_SCHOLAR_API_URL,
+            params=params,
+            headers=headers,
+            timeout=REQUEST_TIMEOUT,
+        )
+        if resp.status_code == 429:
+            print("INFO: Semantic Scholar rate limit (429) reached; skipping for this query.")
+            return []
+        resp.raise_for_status()
+        papers = []
+        for item in resp.json().get("data", []):
+            abstract = (item.get("abstract") or "").strip()
+            if not abstract:
+                continue
+            papers.append({
+                "title": item.get("title") or "Untitled",
+                "abstract": abstract,
+                "url": item.get("url") or "",
+                "source_db": "semantic_scholar",
+            })
+        return papers
+    except Exception as exc:
+        print(f"WARNING: Semantic Scholar search failed: {exc}")
+        return []
+
+
+def build_search_queries(main_text, max_queries=2):
+    """Auto-extract top-ranked topic phrases from the paper body (skipping author/college header)."""
+    body = main_text[150:6000] if len(main_text) > 1000 else main_text
+    if not body.strip():
+        return []
+    try:
+        vec = TfidfVectorizer(stop_words="english", ngram_range=(1, 2), max_features=200)
+        tfidf_matrix = vec.fit_transform([body])
+        feature_names = vec.get_feature_names_out()
+        scores = tfidf_matrix.toarray()[0]
+
+        ranked_indices = scores.argsort()[::-1]
+        noise_words = {
+            "hyderabad", "india", "college", "autonomous", "engineering",
+            "department", "student", "email", "et", "al", "academy",
+        }
+        top_terms = [
+            feature_names[i]
+            for i in ranked_indices
+            if not any(nw in feature_names[i].split() for nw in noise_words)
+        ][: max_queries * 5]
+
+        queries = []
+        for i in range(0, len(top_terms), 5):
+            chunk = " ".join(top_terms[i:i + 5]).strip()
+            if chunk:
+                queries.append(chunk)
+        return queries
+    except Exception:
         return []
 
 
@@ -520,7 +642,7 @@ def compare_against_arxiv_abstracts(submitted_passages, arxiv_papers):
         abstracts = model.encode([p["abstract"] for p in papers], convert_to_tensor=True, show_progress_bar=False, normalize_embeddings=True)
         sims = (sub @ abstracts.T).cpu().numpy()
     except Exception as exc:
-        print(f"WARNING: arXiv semantic matching failed: {exc}")
+        print(f"WARNING: Online semantic matching failed: {exc}")
         return []
     matches = []
     for i, row in enumerate(sims):
@@ -534,10 +656,10 @@ def compare_against_arxiv_abstracts(submitted_passages, arxiv_papers):
                 "submitted_passage_index": i,
                 "submitted_passage": submitted_passages[i],
                 "source": paper["title"],
-                "source_type": "arxiv_abstract",
+                "source_type": f"{paper.get('source_db', 'online')}_abstract",
                 "source_path": paper["url"],
-                "match_type": "ARXIV_ABSTRACT_SEMANTIC_SIMILARITY",
-                "detection_methods": ["ARXIV_ABSTRACT_SEMANTIC_SIMILARITY"],
+                "match_type": "ONLINE_ABSTRACT_SEMANTIC_SIMILARITY",
+                "detection_methods": ["ONLINE_ABSTRACT_SEMANTIC_SIMILARITY"],
                 "similarity_score": score,
                 "reference_passage": paper["abstract"],
             })
@@ -559,19 +681,22 @@ def combine_matches(matches):
     return sorted(unique.values(), key=lambda x: x.get("similarity_score", 0), reverse=True)
 
 
-def calculate_summary(main_text, content_matches, bibliography_matches, references_found):
+def calculate_summary(main_text, content_matches, bibliography_matches, references_found, online_matches=None):
+    online_matches = online_matches or []
+    all_matches = content_matches + online_matches
     total = max(1, count_words(main_text))
     passage_counts = {}
-    for match in content_matches:
+    for match in all_matches:
         idx = match.get("submitted_passage_index")
         if idx is not None:
             passage_counts[idx] = max(passage_counts.get(idx, 0), count_words(match.get("submitted_passage", "")))
     flagged = min(total, sum(passage_counts.values()))
     return {
-        "status": "POTENTIAL SIMILARITY FOUND" if content_matches else "NO MATCHES FOUND IN CHECKED SOURCES",
+        "status": "POTENTIAL SIMILARITY FOUND" if all_matches else "NO MATCHES FOUND IN CHECKED SOURCES",
         "submitted_main_text_word_count": total,
         "references_section_found": references_found,
         "content_match_records": len(content_matches),
+        "online_abstract_match_records": len(online_matches),
         "exact_match_records": sum("EXACT_MATCH" in m.get("detection_methods", []) for m in content_matches),
         "tfidf_match_records": sum("TFIDF_SIMILARITY" in m.get("detection_methods", []) for m in content_matches),
         "semantic_match_records": sum("SEMANTIC_SIMILARITY" in m.get("detection_methods", []) for m in content_matches),
@@ -607,7 +732,7 @@ def write_reports(submitted_file, summary, content_matches, bibliography_matches
             for r in references
         ],
         "limitations": [
-            "Only the listed local reference files and any retrieved arXiv abstracts were checked.",
+            "Only the listed local reference files and retrieved online abstracts (arXiv, OpenAlex, Semantic Scholar) were checked.",
             "Bibliographic matches are possible duplicate citation entries, not plagiarism findings.",
             "Automatic reference parsing can fail on unusual document layouts.",
             "Semantic similarity is not proof of copied text; human review is required.",
@@ -639,12 +764,13 @@ def write_reports(submitted_file, summary, content_matches, bibliography_matches
                 f"Source reference #{m['source_reference_index']}:\n{m['source_reference']}\n"
                 f"Shared meaningful terms: {', '.join(m['shared_terms'])}\n"
             )
-        f.write("\nARXIV ABSTRACT MATCHES\n" + "-" * 72 + "\n")
+        f.write("\nONLINE ACADEMIC ABSTRACT MATCHES (arXiv / OpenAlex / Semantic Scholar)\n" + "-" * 72 + "\n")
         if not arxiv_matches:
             f.write("No abstract-level matches reported; this does not establish that no related paper exists.\n")
         for i, m in enumerate(arxiv_matches, 1):
             f.write(
-                f"\nMatch {i}\nSource: {m['source']}\nScore: {m['similarity_score']*100:.2f}%\nURL: {m['source_path']}\n"
+                f"\nMatch {i}\nSource: {m['source']}\nScore: {m['similarity_score']*100:.2f}%\n"
+                f"Source DB: {m.get('source_type','')}\nURL: {m['source_path']}\n"
                 f"Submitted passage:\n{m['submitted_passage']}\nAbstract:\n{m['reference_passage']}\n"
             )
         f.write("\nREFERENCE FILES CHECKED\n" + "-" * 72 + "\n")
@@ -694,21 +820,32 @@ def run_plagiarism_check(submitted_file, reference_dirs=None, offline=False, arx
     print("\n[5/7] Checking bibliography entries individually...")
     bibliography_matches = find_bibliographic_matches(bibliography, references)
     print(f"Possible duplicate bibliography entry pairs: {len(bibliography_matches)}")
-    print("\n[6/7] Checking arXiv abstracts...")
+    print("\n[6/7] Checking online academic databases (arXiv + OpenAlex + Semantic Scholar)...")
     arxiv_matches = []
     if offline:
-        print("Offline mode enabled; skipping arXiv search.")
-    elif arxiv_query:
-        print(f"arXiv query: {arxiv_query}")
-        papers = search_arxiv(arxiv_query, max_results=max(1, arxiv_results))
-        print(f"arXiv records retrieved: {len(papers)}")
-        arxiv_matches = compare_against_arxiv_abstracts(submitted_passages, papers) if papers else []
-        print(f"arXiv abstract matches: {len(arxiv_matches)}")
-        time.sleep(1)
+        print("Offline mode enabled; skipping online search.")
     else:
-        print("No arXiv query provided; skipping online abstract search.")
+        queries = [arxiv_query] if arxiv_query else build_search_queries(main_text, max_queries=2)
+        all_online_papers = []
+        seen_titles = set()
+        for q in queries:
+            print(f"Online search query: {q}")
+            batch = (
+                search_arxiv(q, max_results=max(1, arxiv_results))
+                + search_openalex(q, max_results=10)
+                + search_semantic_scholar(q, max_results=10)
+            )
+            for p in batch:
+                key = p.get("title", "").lower().strip()
+                if key and key not in seen_titles:
+                    seen_titles.add(key)
+                    all_online_papers.append(p)
+            time.sleep(1)
+        print(f"Unique online papers retrieved: {len(all_online_papers)}")
+        arxiv_matches = compare_against_arxiv_abstracts(submitted_passages, all_online_papers) if all_online_papers else []
+        print(f"Online abstract semantic matches: {len(arxiv_matches)}")
     print("\n[7/7] Calculating summary and writing reports...")
-    summary = calculate_summary(main_text, content, bibliography_matches, refs_found)
+    summary = calculate_summary(main_text, content, bibliography_matches, refs_found, arxiv_matches)
     txt_path, json_path = write_reports(submitted_file, summary, content, bibliography_matches, arxiv_matches, references)
     print("\n" + "=" * 64 + "\nPLAGIARISM CHECK COMPLETE\n" + "=" * 64)
     print(f"Status: {summary['status']}")
@@ -716,6 +853,7 @@ def run_plagiarism_check(submitted_file, reference_dirs=None, offline=False, arx
     print(f"Exact match records: {summary['exact_match_records']}")
     print(f"TF-IDF match records: {summary['tfidf_match_records']}")
     print(f"Semantic match records: {summary['semantic_match_records']}")
+    print(f"Online abstract match records: {summary['online_abstract_match_records']}")
     print(f"Possible duplicate bibliography entry pairs: {summary['bibliographic_possible_duplicate_entries']}")
     print(f"\nTXT report: {txt_path.resolve()}\nJSON report: {json_path.resolve()}")
     return {
@@ -736,12 +874,12 @@ def run_plagiarism_check(submitted_file, reference_dirs=None, offline=False, arx
 
 
 def main():
-    parser = argparse.ArgumentParser(description="AutoReview plagiarism similarity checker. Compares a submitted document against local reference files and optionally arXiv abstracts.")
+    parser = argparse.ArgumentParser(description="AutoReview plagiarism similarity checker. Compares a submitted document against local reference files and online scholarly databases (arXiv, OpenAlex, Semantic Scholar).")
     parser.add_argument("pdf", help="Path to the submitted research paper (PDF, DOCX, TXT, MD, RTF, HTML, CSV, JSON).")
     parser.add_argument("--references", nargs="*", default=None, help="Directories containing reference files.")
-    parser.add_argument("--offline", action="store_true", help="Skip online arXiv abstract searching.")
-    parser.add_argument("--arxiv-query", default=None, help="Topic or keywords to search on arXiv; only abstracts are compared.")
-    parser.add_argument("--arxiv-results", type=int, default=5, help="Maximum number of arXiv records to retrieve.")
+    parser.add_argument("--offline", action="store_true", help="Skip online academic database searching.")
+    parser.add_argument("--arxiv-query", default=None, help="Optional topic/keywords to search online; auto-extracted from the paper if omitted.")
+    parser.add_argument("--arxiv-results", type=int, default=5, help="Maximum number of arXiv records to retrieve per query.")
     args = parser.parse_args()
     dirs = [Path(p) for p in args.references] if args.references else DEFAULT_REFERENCE_DIRS
     try:

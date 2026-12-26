@@ -1,0 +1,70 @@
+AUTOREVIEW - PLAGIARISM SIMILARITY REPORT
+========================================================================
+
+Submitted File: C:\major project\AutoReview\outputs\uploaded_papers\20261226_123944_162425_Border_Surveillance_IEEE_Paper_Revised_1_.docx
+Generated: 2026-12-26T12:40:16
+
+SUMMARY
+------------------------------------------------------------------------
+status: POTENTIAL SIMILARITY FOUND
+submitted_main_text_word_count: 3479
+references_section_found: True
+content_match_records: 0
+online_abstract_match_records: 3
+exact_match_records: 0
+tfidf_match_records: 0
+semantic_match_records: 0
+bibliographic_possible_duplicate_entries: 0
+estimated_flagged_word_coverage_percent: 7.5
+note: Similarity is an indicator for human review, not proof of plagiarism. Only the sources checked are covered; zero matches does not prove originality.
+
+LOCAL REFERENCE CONTENT MATCHES
+------------------------------------------------------------------------
+No matches crossed the configured thresholds in checked local reference main text.
+
+POSSIBLE DUPLICATE BIBLIOGRAPHY ENTRIES (NOT A PLAGIARISM SCORE)
+------------------------------------------------------------------------
+No individual reference-entry pairs crossed the configured threshold.
+
+ONLINE ACADEMIC ABSTRACT MATCHES (arXiv / OpenAlex / Semantic Scholar)
+------------------------------------------------------------------------
+
+Match 1
+Source: UAV Detection and Tracking in Challenging Aerial Environments Using YOLOv11
+Score: 70.54%
+Source DB: openalex_abstract
+URL: https://doi.org/10.57945/manara.hbku.30694319
+Submitted passage:
+Abstract—Watching a border or battlefield video feed by eye is slow, tiring, and easy to get wrong. Many deep learning systems can find military objects in an image, but they stop at detection: they do not follow an object over time, and they do not warn an operator when something enters a restricted area. This paper describes a surveillance pipeline that combines YOLOv11 for detection, DeepSORT for multi-object tracking, and a virtual border line for intrusion monitoring. Frames are read with OpenCV, objects are detected and given persistent track IDs, and an alert is raised and logged when the center
+Abstract:
+Security, surveillance, and public safety concerns have been greatly increased by the fast growth of Unmanned Aerial Vehicle (UAV) utilization in both commercial and civilian fields. This study assesses the most recent developments in visual tracking and object detection based on deep learning to address the increasing demand for precise and efficient UAV detection and tracking systems. In particular, we examine the performance of state of the art You Only Look Once (YOLO) object detectors—YOLOv11-L, YOLOv11-M, YOLOv10-M, and YOLOv9-M—on the Anti-UAV-300 dataset, a demanding benchmark that includes RGB and infrared drone footage captured under a variety of environmental conditions. All models were fine-tuned and evaluated across standard object detection metrics, including precision, recall, mean Average Precision (mAP), and inference speed, using a consistent training pipeline with tailored augmentation strategies. While YOLOv11-M provided an optimal balance between accuracy and real-time efficiency, YOLOv11-L demonstrated the maximum performance, with a mAP 0.5:0.95 of 0.810 and near-perfect precision and recall. Furthermore, the Center Location Error (CLE), Intersection over Union (IoU), and tracking precision were evaluated for two baseline single-object tracking algorithms: SiamRPN and CSRT. The results indicated that both trackers were substantially below the thresholds necessary for reliable UAV tracking in practical applications. The findings emphasize the limitations of conventional tracking algorithms in dynamic aerial surveillance scenarios and demonstrate the superiority of recent YOLO architectures for UAV detection. This research emphasizes the significance of detection-tracking pipelines that are learning-based and integrated, and it establishes a foundation for future research on real-time, robust UAV threat monitoring systems.
+
+Match 2
+Source: YOLOv11-HNU: Enhanced Unmanned Aerial Vehicle Target Detection Based on Improved YOLOv11
+Score: 74.58%
+Source DB: openalex_abstract
+URL: https://doi.org/10.1109/access.2026.3653122
+Submitted passage:
+Recent studies continue to improve the detector itself. Hu et al. [7] modify YOLO11 for UAV military target detection and build a toy-model dataset because public military data are scarce. Zeng et al. [8] add a small-target detection layer and new feature fusion modules to YOLOv11n, and report 39.3% mAP@0.5 on VisDrone2019 against 32.6% for the baseline. These figures come from a different dataset and cannot be compared directly with our system.
+Abstract:
+Unmanned aerial vehicle (UAV) target detection has become increasingly critical across diverse applications including surveillance, search and rescue operations, and autonomous navigation. While the YOLO series models have demonstrated exceptional efficiency and real-time performance in object detection tasks, existing YOLOv11 models still exhibit limitations in complex UAV scenarios. To address these challenges, this paper proposes YOLOv11-HNU, an enhanced detection model incorporating two key innovations. First, we integrate the HFFBlock (Hierarchical Feature Fusion Block) module into the neck of YOLOv11 to enhance multi-scale feature fusion capabilities. Second, we implement the UIOU (Unified Intersection over Union) loss function to optimize training dynamics. Experimental results on the Roboflow UAVs dataset show that the HFFBlock module alone improves mAP@0.5 from 0.975 to 0.978, while the complete YOLOv11-HNU model maintains this optimal performance. On the more challenging Roboflow Drone-Kaggle-Data dataset, the HFFBlock module increases mAP@0.5 from 0.944 to 0.950, while the UIOU loss function alone achieves the best single improvement to 0.957. The final YOLOv11-HNU model, combining both innovations, achieves 0.951 mAP@0.5, representing a solid 0.7 percentage point improvement over the baseline. Comprehensive ablation studies reveal that the improvement strategies exhibit dataset-dependent characteristics, with HFFBlock providing consistent gains across datasets and UIOU showing particular effectiveness in complex detection scenarios. The proposed YOLOv11-HNU effectively enhances UAV target detection accuracy, providing a valuable technical solution for real-world UAV detection applications.
+
+Match 3
+Source: Vehicle Surveillance System Using YOLOv11 and DeepSORT Algorithms
+Score: 70.88%
+Source DB: openalex_abstract
+URL: https://doi.org/10.18535/ijecs/v15i02.5429
+Submitted passage:
+We presented a surveillance pipeline that links YOLOv11 detection, DeepSORT tracking, and a virtual border rule to produce alerts and an event log from video. Unlike detection-only systems, it keeps an identity for each object and uses it to report one clear event per intruding object. The design is complete and the pipeline runs, but the detector is undertrained and tracking, alert, and speed measurements are still to be made. Longer training and the evaluation plan are the next steps.
+Abstract:
+The act of parking vehicles in unauthorised locations, especially in public places, has led to issues such as blocking access paths and parking on green lawns, which have negatively impacted the ecosystem. Although traditional deterrent methods and enhanced surveillance devices have been used, many are ineffective for managing dynamic needs. This paper presents an intelligent surveillance system that combines a cutting-edge machine learning algorithm, You Only Look Once (YOLOv11), with the DeepSORT algorithm to address challenges such as occlusions and identity switches for real-time vehicle recognition and monitoring. The system uses YOLO to capture images and videos of vehicles as input. It tracks their movements across frames with DeepSORT, identifying them based on predefined zone mappings of classified areas. Notifications are then sent via email to designated personnel for prompt action. Testing in a controlled environment demonstrated high detection performance with a Mean Average Precision (mAP) of 99% at an Intersection over Union (IoU) threshold of 0.5. It also maintained consistent object identities across frames, providing reliable tracking at an average processing speed of 28 frames per second, with an ID F1 score of 93%. In conclusion, the combined strengths of YOLOv11 for precise detection and DeepSORT for persistent tracking have yielded a robust solution for real-time vehicle detection, indicating improved vehicle tracking reliability in dynamic scenarios.
+
+REFERENCE FILES CHECKED
+------------------------------------------------------------------------
+reference paper1.pdf | main text: 3909 words | bibliography: 150 words | references heading detected: True
+reference paper2.pdf | main text: 10771 words | bibliography: 5730 words | references heading detected: True
+reference paper3.pdf | main text: 5777 words | bibliography: 11171 words | references heading detected: True
+
+DISCLAIMER
+------------------------------------------------------------------------
+Similarity results require human interpretation. Bibliographic overlaps are not counted as copied main-body content. This tool does not replace a professional plagiarism-detection service.

@@ -1,0 +1,60 @@
+AUTOREVIEW - PLAGIARISM SIMILARITY REPORT
+========================================================================
+
+Submitted File: C:\major project\AutoReview\outputs\uploaded_papers\20261226_123657_372863_Smart_Contract_Legal_Risk_IEEE_Paper.pdf
+Generated: 2026-12-26T12:37:28
+
+SUMMARY
+------------------------------------------------------------------------
+status: POTENTIAL SIMILARITY FOUND
+submitted_main_text_word_count: 3121
+references_section_found: True
+content_match_records: 0
+online_abstract_match_records: 2
+exact_match_records: 0
+tfidf_match_records: 0
+semantic_match_records: 0
+bibliographic_possible_duplicate_entries: 0
+estimated_flagged_word_coverage_percent: 7.15
+note: Similarity is an indicator for human review, not proof of plagiarism. Only the sources checked are covered; zero matches does not prove originality.
+
+LOCAL REFERENCE CONTENT MATCHES
+------------------------------------------------------------------------
+No matches crossed the configured thresholds in checked local reference main text.
+
+POSSIBLE DUPLICATE BIBLIOGRAPHY ENTRIES (NOT A PLAGIARISM SCORE)
+------------------------------------------------------------------------
+No individual reference-entry pairs crossed the configured threshold.
+
+ONLINE ACADEMIC ABSTRACT MATCHES (arXiv / OpenAlex / Semantic Scholar)
+------------------------------------------------------------------------
+
+Match 1
+Source: SMART LEGAL CONTRACT ANALYZER USING LEGAL-BERT AND RAG
+Score: 75.25%
+Source DB: openalex_abstract
+URL: https://doi.org/10.34218/ijaird_04_02_005
+Submitted passage:
+legal risks that contract terms may create. This paper presents the design and implementation of the Smart Contract Analyser, a web- based framework for preliminary, AI-assisted legal-risk assessment of Solidity smart contracts. Uploaded .sol files are validated and processed by a custom Python-based Solidity parser, and the prepared content is classified by a fine-tuned Legal-BERT model (nlpaueb/legal-bert-base-uncased) in a multi-label setting across five categories: Privacy, Termination, Legal Compliance, Liability, and Payment/Financial. Input×Gradient token-level saliency provides explanation support, and results can be exported as PDF and DOCX reports. The system uses a React/Vite frontend, a FastAPI backend, PyTorch with Hugging Face
+Abstract:
+Contracts can be really long and dense with contract content with critical information on obligations, payments, confidentiality, termination, breach, liability and any other contractual clause you can think of. Human analysis of these contracts can be a time-consuming task and may involve a lot of legal expertise. For average users, it might be really hard to spot risky clauses. Introduction The paper describes Proposed system, a smart legal contract analysis system that leverages Legal-BERT and RAG (Retrieval-Augmented Generation) to facilitate the analysis of contracts, identify risks, and conduct question-answering based on the document. The contract is uploaded, and its text is extracted and formatted for analysis.
+
+Match 2
+Source: SMART LEGAL CONTRACT ANALYZER USING LEGAL-BERT AND RAG
+Score: 73.33%
+Source DB: openalex_abstract
+URL: https://doi.org/10.34218/ijaird_04_02_005
+Submitted passage:
+security properties. Symbolic-execution and static-analysis tools search for exploitable patterns [3], [4], [5], and learning-based detectors classify code as vulnerable or safe [6]. In parallel, clause-level legal-risk classification has been studied mainly for natural-language contracts [7], [8]. Within the limited survey conducted for this work, we did not identify a system that applies a legal-domain language model to Solidity source files to report legal-risk categories together with explanation support. This paper presents the Smart Contract Analyser, a web- based framework for preliminary legal-risk assessment of Solidity contracts. The objectives are to (i) accept and validate Solidity files, (ii) process them
+Abstract:
+Contracts can be really long and dense with contract content with critical information on obligations, payments, confidentiality, termination, breach, liability and any other contractual clause you can think of. Human analysis of these contracts can be a time-consuming task and may involve a lot of legal expertise. For average users, it might be really hard to spot risky clauses. Introduction The paper describes Proposed system, a smart legal contract analysis system that leverages Legal-BERT and RAG (Retrieval-Augmented Generation) to facilitate the analysis of contracts, identify risks, and conduct question-answering based on the document. The contract is uploaded, and its text is extracted and formatted for analysis.
+
+REFERENCE FILES CHECKED
+------------------------------------------------------------------------
+reference paper1.pdf | main text: 3909 words | bibliography: 150 words | references heading detected: True
+reference paper2.pdf | main text: 10771 words | bibliography: 5730 words | references heading detected: True
+reference paper3.pdf | main text: 5777 words | bibliography: 11171 words | references heading detected: True
+
+DISCLAIMER
+------------------------------------------------------------------------
+Similarity results require human interpretation. Bibliographic overlaps are not counted as copied main-body content. This tool does not replace a professional plagiarism-detection service.

@@ -280,6 +280,11 @@ if "last_error" not in st.session_state:
 # GENERAL HELPERS
 # ============================================================
 
+def go_to_page(page_name: str):
+    """Safely navigate to another page via an on_click callback."""
+    st.session_state.navigation = page_name
+
+
 def read_history():
     """Read locally saved review history."""
     if not HISTORY_FILE.exists():
@@ -386,10 +391,10 @@ def show_file_download(path, label, key_suffix=""):
 def display_uploaded_paper_selector(key):
     """Provide a PDF upload control and save the selected paper."""
     uploaded = st.file_uploader(
-        "Upload research paper (PDF)",
-        type=["pdf"],
+        "Upload research paper ",
+        type=["pdf", "docx", "txt", "md", "rtf", "html", "htm", "csv", "json"],
         key=key,
-        help="Upload a text-based research paper PDF.",
+        help="Upload a text-based research paper.",
     )
 
     if uploaded is None:
@@ -470,8 +475,8 @@ def run_plagiarism_analysis(pdf_path, online_arxiv=False, arxiv_query=""):
     result = run_plagiarism_check(
         str(pdf_path),
         reference_dirs=reference_dirs or None,
-        offline=not online_arxiv,
-        arxiv_query=arxiv_query.strip() if online_arxiv else None,
+        offline=False,
+        arxiv_query=arxiv_query.strip() or None,
         arxiv_results=5,
     )
 
@@ -1072,7 +1077,6 @@ if selected_page == "🏠 Dashboard":
                 unsafe_allow_html=True,
             )
 
-
     st.info(
         "Choose a tool from the sidebar to upload your paper and "
         "start an evaluation. Full paper reviews can make multiple "
@@ -1329,7 +1333,7 @@ elif selected_page == "🔍 Plagiarism Check":
             ):
                 result = run_plagiarism_analysis(
                     uploaded_path,
-                    online_arxiv=use_arxiv,
+                    online_arxiv=True,
                     arxiv_query=arxiv_query,
                 )
 
@@ -1875,7 +1879,8 @@ elif selected_page == "📋 Template Compliance":
             "but it does not guarantee compliance with every official "
             "conference requirement or guarantee paper acceptance."
         )
-       
+
+
 # ============================================================
 # PAGE 5: PAPER SCORE
 # ============================================================
@@ -1897,9 +1902,11 @@ elif selected_page == "⭐ Paper Score":
             "Open Complete Paper Review and run the pipeline first."
         )
 
-        if st.button("Go to Complete Paper Review"):
-            st.session_state.navigation = "📄 Complete Paper Review"
-            st.rerun()
+        st.button(
+            "Go to Complete Paper Review",
+            on_click=go_to_page,
+            args=("📄 Complete Paper Review",),
+        )
 
     else:
         overall_score = result.get("overall_score")
@@ -2053,8 +2060,6 @@ elif selected_page == "🛡️ Evidence Verification":
                 "for confirmation; it does not automatically mean the "
                 "finding is false."
             )
-
-
 
 
 # ============================================================

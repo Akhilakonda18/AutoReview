@@ -1,0 +1,189 @@
+AUTOREVIEW - PLAGIARISM SIMILARITY REPORT
+========================================================================
+
+Submitted File: data\sample papers\paper.pdf
+Generated: 2026-12-26T12:08:05
+
+SUMMARY
+------------------------------------------------------------------------
+status: NO MATCHES FOUND IN CHECKED SOURCES
+submitted_main_text_word_count: 6612
+references_section_found: True
+content_match_records: 0
+exact_match_records: 0
+tfidf_match_records: 0
+semantic_match_records: 0
+bibliographic_possible_duplicate_entries: 0
+estimated_flagged_word_coverage_percent: 0.0
+note: Similarity is an indicator for human review, not proof of plagiarism. Only the sources checked are covered; zero matches does not prove originality.
+
+LOCAL REFERENCE CONTENT MATCHES
+------------------------------------------------------------------------
+No matches crossed the configured thresholds in checked local reference main text.
+
+POSSIBLE DUPLICATE BIBLIOGRAPHY ENTRIES (NOT A PLAGIARISM SCORE)
+------------------------------------------------------------------------
+No individual reference-entry pairs crossed the configured threshold.
+
+ONLINE ACADEMIC ABSTRACT MATCHES (arXiv / OpenAlex / Semantic Scholar)
+------------------------------------------------------------------------
+
+Match 1
+Source: Agent Reviewers: Domain-specific Multimodal Agents with Shared Memory for Paper Review
+Score: 88.42%
+Source DB: openalex_abstract
+URL: https://openalex.org/W7238717970
+Submitted passage:
+Agent Reviewers: Domain-specific Multimodal Agents with Shared Memory for Paper Review Kai Lu * 1 2 Shixiong Xu * 1 2 Jinqiu Li * 1 2 Kun Ding 1 Gaofeng Meng 1 2 3 Abstract Feedback from peer review is essential to im- prove the quality of scientific articles. However, at present, many manuscripts do not receive suffi- cient external feedback for refinement before or during submission. Therefore, a system capable of providing detailed and professional feedback is crucial for enhancing research efficiency. In this paper, we have compiled the largest dataset of pa- per reviews to date by collecting
+Abstract:
+Feedback from peer review is essential to improve the quality of scientific articles. However, at present, many manuscripts do not receive sufficient external feedback for refinement before or during submission. Therefore, a system capable of providing detailed and professional feedback is crucial for enhancing research efficiency. In this paper, we have compiled the largest dataset of paper reviews to date by collecting historical open-access papers and their corresponding review comments and standardizing them using LLM. We then developed a multi-agent system that mimics real human review processes, based on LLMs. This system, named Agent Reviewers, includes the innovative introduction of multimodal reviewers to provide feedback on the visual elements of papers. Additionally, a shared memory pool that stores historical papers’ metadata is preserved, which supplies reviewer agents with background knowledge from different fields. Our system is evaluated using ICLR 2024 papers and achieves superior performance compared to existing AI-based review systems. Comprehensive ablation studies further demonstrate the effectiveness of each module and agent in this system.
+
+Match 2
+Source: Agent Reviewers: Domain-specific Multimodal Agents with Shared Memory for Paper Review
+Score: 89.28%
+Source DB: openalex_abstract
+URL: https://openalex.org/W7238717970
+Submitted passage:
+paper, we have compiled the largest dataset of pa- per reviews to date by collecting historical open- access papers and their corresponding review com- ments and standardizing them using LLM. We then developed a multi-agent system that mim- ics real human review processes, based on LLMs. This system, named Agent Reviewers, includes the innovative introduction of multimodal review- ers to provide feedback on the visual elements of papers. Additionally, a shared memory pool that stores historical papers’ metadata is preserved, which supplies reviewer agents with background knowledge from different fields. Our system is evaluated using ICLR 2024 papers and achieves
+Abstract:
+Feedback from peer review is essential to improve the quality of scientific articles. However, at present, many manuscripts do not receive sufficient external feedback for refinement before or during submission. Therefore, a system capable of providing detailed and professional feedback is crucial for enhancing research efficiency. In this paper, we have compiled the largest dataset of paper reviews to date by collecting historical open-access papers and their corresponding review comments and standardizing them using LLM. We then developed a multi-agent system that mimics real human review processes, based on LLMs. This system, named Agent Reviewers, includes the innovative introduction of multimodal reviewers to provide feedback on the visual elements of papers. Additionally, a shared memory pool that stores historical papers’ metadata is preserved, which supplies reviewer agents with background knowledge from different fields. Our system is evaluated using ICLR 2024 papers and achieves superior performance compared to existing AI-based review systems. Comprehensive ablation studies further demonstrate the effectiveness of each module and agent in this system.
+
+Match 3
+Source: Agent Reviewers: Domain-specific Multimodal Agents with Shared Memory for Paper Review
+Score: 75.09%
+Source DB: openalex_abstract
+URL: https://openalex.org/W7238717970
+Submitted passage:
+using Keywords Domain- specific Memory 10, Strong accept 8, Accept 6, Weak accept 5, Weak reject 3, Reject 1, Strong reject Thumbnail S1: An interesting … S2: Good expression… W1: The difference… W2: The equation… W3: In line 124-128… Figure 1. Agent Reviewers: a paper review system comprises domain-specific multimodal agents with shared memory. It lever- ages both paper text and thumbnails for evaluation, retrieving domain-specific memory from a shared memory pool to deliver decisions, scores, and insightful comments. the growing number of researchers has led to an explosive rise in annual paper submissions. For example, in artificial intelligence, ICLR
+Abstract:
+Feedback from peer review is essential to improve the quality of scientific articles. However, at present, many manuscripts do not receive sufficient external feedback for refinement before or during submission. Therefore, a system capable of providing detailed and professional feedback is crucial for enhancing research efficiency. In this paper, we have compiled the largest dataset of paper reviews to date by collecting historical open-access papers and their corresponding review comments and standardizing them using LLM. We then developed a multi-agent system that mimics real human review processes, based on LLMs. This system, named Agent Reviewers, includes the innovative introduction of multimodal reviewers to provide feedback on the visual elements of papers. Additionally, a shared memory pool that stores historical papers’ metadata is preserved, which supplies reviewer agents with background knowledge from different fields. Our system is evaluated using ICLR 2024 papers and achieves superior performance compared to existing AI-based review systems. Comprehensive ablation studies further demonstrate the effectiveness of each module and agent in this system.
+
+Match 4
+Source: Agent Reviewers: Domain-specific Multimodal Agents with Shared Memory for Paper Review
+Score: 70.41%
+Source DB: openalex_abstract
+URL: https://openalex.org/W7238717970
+Submitted passage:
+Agent Reviewers ond, current approaches heavily rely on the model’s internal domain knowledge, which is often insufficient for generat- ing constructive and distinctive feedback. Lastly, these meth- ods typically assess papers based solely on text, whereas real peer review also considers figures, layout, and other visual elements. The absence of visual modalities further reduces the diversity of review comments (Von Bearnen- squash, 2010; Huang, 2018). As a result, AI-generated ho- mogenized comments could not provide insightful feedback before submission. Moreover, their increasing presence in academic journal and conference reviews significantly diminishes the submission experience for authors. Inspired by the aforementioned
+Abstract:
+Feedback from peer review is essential to improve the quality of scientific articles. However, at present, many manuscripts do not receive sufficient external feedback for refinement before or during submission. Therefore, a system capable of providing detailed and professional feedback is crucial for enhancing research efficiency. In this paper, we have compiled the largest dataset of paper reviews to date by collecting historical open-access papers and their corresponding review comments and standardizing them using LLM. We then developed a multi-agent system that mimics real human review processes, based on LLMs. This system, named Agent Reviewers, includes the innovative introduction of multimodal reviewers to provide feedback on the visual elements of papers. Additionally, a shared memory pool that stores historical papers’ metadata is preserved, which supplies reviewer agents with background knowledge from different fields. Our system is evaluated using ICLR 2024 papers and achieves superior performance compared to existing AI-based review systems. Comprehensive ablation studies further demonstrate the effectiveness of each module and agent in this system.
+
+Match 5
+Source: Agent Reviewers: Domain-specific Multimodal Agents with Shared Memory for Paper Review
+Score: 74.68%
+Source DB: openalex_abstract
+URL: https://openalex.org/W7238717970
+Submitted passage:
+journal and conference reviews significantly diminishes the submission experience for authors. Inspired by the aforementioned analysis, we propose Agent Reviewers for automated paper review, as shown in Fig- ure 1. This framework fundamentally emulates real-world peer reviewers’ expertise acquisition patterns: By construct- ing multiple reviewers with distinct roles and modalities, it mirrors how actual reviewers leverage domain-specific knowledge related to paper keywords, ultimately generating high-quality, insightful evaluations. The system architecture embodies three core innovations: Multi-agent Interaction (MI), Shared Memory Pool (SMP) designed to mimic re- viewers’ background knowledge repository, and Multimodal Agent (MA). Specifically, the SMP and domain-specific agent design
+Abstract:
+Feedback from peer review is essential to improve the quality of scientific articles. However, at present, many manuscripts do not receive sufficient external feedback for refinement before or during submission. Therefore, a system capable of providing detailed and professional feedback is crucial for enhancing research efficiency. In this paper, we have compiled the largest dataset of paper reviews to date by collecting historical open-access papers and their corresponding review comments and standardizing them using LLM. We then developed a multi-agent system that mimics real human review processes, based on LLMs. This system, named Agent Reviewers, includes the innovative introduction of multimodal reviewers to provide feedback on the visual elements of papers. Additionally, a shared memory pool that stores historical papers’ metadata is preserved, which supplies reviewer agents with background knowledge from different fields. Our system is evaluated using ICLR 2024 papers and achieves superior performance compared to existing AI-based review systems. Comprehensive ablation studies further demonstrate the effectiveness of each module and agent in this system.
+
+Match 6
+Source: Agent Reviewers: Domain-specific Multimodal Agents with Shared Memory for Paper Review
+Score: 82.47%
+Source DB: openalex_abstract
+URL: https://openalex.org/W7238717970
+Submitted passage:
+experiments are conducted to validate the effective- ness of each module within the system. Our contributions are summarized as follows: (1) We con- structed a multi-agent review system, named Agent Review- ers, which consists of a shared memory pool for domain- specific reviewers initialization and a multimodal agent to enhance the diversity of the generated comments. (2) We proposed a meticulously standardized large-scale paper re- view dataset, Reviewer-STD, along with a benchmark from ICLR 2024. (3) Agent Reviewers significantly outperforms existing methods in terms of paper acceptance prediction and the quality of paper review comments. 2. Related work 2.1. AI
+Abstract:
+Feedback from peer review is essential to improve the quality of scientific articles. However, at present, many manuscripts do not receive sufficient external feedback for refinement before or during submission. Therefore, a system capable of providing detailed and professional feedback is crucial for enhancing research efficiency. In this paper, we have compiled the largest dataset of paper reviews to date by collecting historical open-access papers and their corresponding review comments and standardizing them using LLM. We then developed a multi-agent system that mimics real human review processes, based on LLMs. This system, named Agent Reviewers, includes the innovative introduction of multimodal reviewers to provide feedback on the visual elements of papers. Additionally, a shared memory pool that stores historical papers’ metadata is preserved, which supplies reviewer agents with background knowledge from different fields. Our system is evaluated using ICLR 2024 papers and achieves superior performance compared to existing AI-based review systems. Comprehensive ablation studies further demonstrate the effectiveness of each module and agent in this system.
+
+Match 7
+Source: Agent Reviewers: Domain-specific Multimodal Agents with Shared Memory for Paper Review
+Score: 73.13%
+Source DB: openalex_abstract
+URL: https://openalex.org/W7238717970
+Submitted passage:
+1 Description: xxxxx Related Papers: - Paper 1: summary, decision, year, strengths, weaknesses,… - Paper 2… Keyword N Figure 2. Overview of the Agent Reviewers system. In PHASE 1, the meta reviewer extracts keywords from the paper text and retrieves memory from the SMP to initialize domain-specific reviewers. In PHASE 2, a multimodal reviewer provides visual comments, and domain-specific reviewers integrate these with the paper text for initial review and discussion to refine their assessments. Finally, the AC consolidates all revised reviews to produce the final comments and decision, updating the SMP with the paper information and review. and enhance
+Abstract:
+Feedback from peer review is essential to improve the quality of scientific articles. However, at present, many manuscripts do not receive sufficient external feedback for refinement before or during submission. Therefore, a system capable of providing detailed and professional feedback is crucial for enhancing research efficiency. In this paper, we have compiled the largest dataset of paper reviews to date by collecting historical open-access papers and their corresponding review comments and standardizing them using LLM. We then developed a multi-agent system that mimics real human review processes, based on LLMs. This system, named Agent Reviewers, includes the innovative introduction of multimodal reviewers to provide feedback on the visual elements of papers. Additionally, a shared memory pool that stores historical papers’ metadata is preserved, which supplies reviewer agents with background knowledge from different fields. Our system is evaluated using ICLR 2024 papers and achieves superior performance compared to existing AI-based review systems. Comprehensive ablation studies further demonstrate the effectiveness of each module and agent in this system.
+
+Match 8
+Source: Agent Reviewers: Domain-specific Multimodal Agents with Shared Memory for Paper Review
+Score: 71.65%
+Source DB: openalex_abstract
+URL: https://openalex.org/W7238717970
+Submitted passage:
+which developed a multi-agent peer review system to simulate and study psy- chological phenomena in peer review. In contrast, our work focuses on enhancing the design of multi-agent systems by introducing a shared memory pool and multimodal capa- bilities, to leverage multi-agent collaboration to generate high-quality review feedback. 3. Agent Reviewers 3.1. System Overview We overview our proposed system in Figure 2. Agent Re- viewers comprise four categories of agent roles and two main phases: Domain-Specific Reviewers Initialization and Visual-enhanced Review Process. Domain-Specific Reviewers Initialization. During the Domain-Specific Reviewers Initialization phase, the meta re- 3
+Abstract:
+Feedback from peer review is essential to improve the quality of scientific articles. However, at present, many manuscripts do not receive sufficient external feedback for refinement before or during submission. Therefore, a system capable of providing detailed and professional feedback is crucial for enhancing research efficiency. In this paper, we have compiled the largest dataset of paper reviews to date by collecting historical open-access papers and their corresponding review comments and standardizing them using LLM. We then developed a multi-agent system that mimics real human review processes, based on LLMs. This system, named Agent Reviewers, includes the innovative introduction of multimodal reviewers to provide feedback on the visual elements of papers. Additionally, a shared memory pool that stores historical papers’ metadata is preserved, which supplies reviewer agents with background knowledge from different fields. Our system is evaluated using ICLR 2024 papers and achieves superior performance compared to existing AI-based review systems. Comprehensive ablation studies further demonstrate the effectiveness of each module and agent in this system.
+
+Match 9
+Source: Agent Reviewers: Domain-specific Multimodal Agents with Shared Memory for Paper Review
+Score: 70.97%
+Source DB: openalex_abstract
+URL: https://openalex.org/W7238717970
+Submitted passage:
+paper, comments from multi- modal reviewer, reviews from other reviewers Output: Comments, score, and decision Responsibility: Generating the {Attention/NLP/Optimization}-related reviews, discussing with other reviewers, modifying the reviews accordingly Area Chair Reviewer Input: The reviews from different reviewers Output: Final reviews, score, and decision Responsibility: Synthesizing final comments from domain-specific reviewers to in two mode: single- paper and batch review. Figure 3. Key roles in Agent Reviewers system. viewer agent extracts k keywords from the manuscript. For each keyword, historical paper information (e.g., summaries, decisions) is retrieved from a shared memory pool and in- corporated into a prompt template to initialize
+Abstract:
+Feedback from peer review is essential to improve the quality of scientific articles. However, at present, many manuscripts do not receive sufficient external feedback for refinement before or during submission. Therefore, a system capable of providing detailed and professional feedback is crucial for enhancing research efficiency. In this paper, we have compiled the largest dataset of paper reviews to date by collecting historical open-access papers and their corresponding review comments and standardizing them using LLM. We then developed a multi-agent system that mimics real human review processes, based on LLMs. This system, named Agent Reviewers, includes the innovative introduction of multimodal reviewers to provide feedback on the visual elements of papers. Additionally, a shared memory pool that stores historical papers’ metadata is preserved, which supplies reviewer agents with background knowledge from different fields. Our system is evaluated using ICLR 2024 papers and achieves superior performance compared to existing AI-based review systems. Comprehensive ablation studies further demonstrate the effectiveness of each module and agent in this system.
+
+Match 10
+Source: Agent Reviewers: Domain-specific Multimodal Agents with Shared Memory for Paper Review
+Score: 73.70%
+Source DB: openalex_abstract
+URL: https://openalex.org/W7238717970
+Submitted passage:
+paper. These agents are specialized in distinct subfields, assigned by the meta reviewer agent based on keywords extracted from the paper. Each agent is initialized with domain- specific memory from a shared memory pool to assess the paper’s strengths, weaknesses, and overall quality, providing scores and acceptance recommendations. Chair reviewer agent. The chair reviewer agent combines paper information and domain-specific agents’ reviews to deliver the final score, decision and comments, and it also updates the relevant keyword entries in the shared memory pool, enabling the dynamic expansion of the pool. 3.3. Agent Interactions Inspired by the peer review process, we
+Abstract:
+Feedback from peer review is essential to improve the quality of scientific articles. However, at present, many manuscripts do not receive sufficient external feedback for refinement before or during submission. Therefore, a system capable of providing detailed and professional feedback is crucial for enhancing research efficiency. In this paper, we have compiled the largest dataset of paper reviews to date by collecting historical open-access papers and their corresponding review comments and standardizing them using LLM. We then developed a multi-agent system that mimics real human review processes, based on LLMs. This system, named Agent Reviewers, includes the innovative introduction of multimodal reviewers to provide feedback on the visual elements of papers. Additionally, a shared memory pool that stores historical papers’ metadata is preserved, which supplies reviewer agents with background knowledge from different fields. Our system is evaluated using ICLR 2024 papers and achieves superior performance compared to existing AI-based review systems. Comprehensive ablation studies further demonstrate the effectiveness of each module and agent in this system.
+
+Match 11
+Source: Agent Reviewers: Domain-specific Multimodal Agents with Shared Memory for Paper Review
+Score: 71.57%
+Source DB: openalex_abstract
+URL: https://openalex.org/W7238717970
+Submitted passage:
+dynamic expansion of the pool. 3.3. Agent Interactions Inspired by the peer review process, we have subdivided the two-phase review workflow into the following 5 interaction periods. The domain-specific reviewers initialization phase corresponds to period I, while the visual-enhanced review process encompasses periods II through V. I. Domain Specific Reviewer Agent Initialization. The meta reviewer agent extracts k keywords from the paper text to initialize k domain-specific reviewer agents, each specializing in a distinct field, using relevant knowledge retrieved from the shared memory pool. II. Visual Information Extraction. The multimodal re- viewer agent evaluates the paper’s visual aspects (e.g., lay-
+Abstract:
+Feedback from peer review is essential to improve the quality of scientific articles. However, at present, many manuscripts do not receive sufficient external feedback for refinement before or during submission. Therefore, a system capable of providing detailed and professional feedback is crucial for enhancing research efficiency. In this paper, we have compiled the largest dataset of paper reviews to date by collecting historical open-access papers and their corresponding review comments and standardizing them using LLM. We then developed a multi-agent system that mimics real human review processes, based on LLMs. This system, named Agent Reviewers, includes the innovative introduction of multimodal reviewers to provide feedback on the visual elements of papers. Additionally, a shared memory pool that stores historical papers’ metadata is preserved, which supplies reviewer agents with background knowledge from different fields. Our system is evaluated using ICLR 2024 papers and achieves superior performance compared to existing AI-based review systems. Comprehensive ablation studies further demonstrate the effectiveness of each module and agent in this system.
+
+Match 12
+Source: Agent Reviewers: Domain-specific Multimodal Agents with Shared Memory for Paper Review
+Score: 71.37%
+Source DB: openalex_abstract
+URL: https://openalex.org/W7238717970
+Submitted passage:
+Agent Reviewers quent review phases. III. Initial Review. Each domain-specific reviewer agent generates an initial review by integrating their area-specific knowledge with the paper’s text and visual information, assessing both strengths and weaknesses. IV. Discussion and Revision. Initial reviews are shared with all agents, allowing them to revise their feedback based on peer insights. This process refines the initial reviews. V. Final Review and Memory Update. The chair reviewer agent synthesizes paper information and domain-specific reviews to generate the final comments and decision, while also updating relevant keyword entries in the SMP. 3.4. Shared Memory Pool To equip the domain-specific
+Abstract:
+Feedback from peer review is essential to improve the quality of scientific articles. However, at present, many manuscripts do not receive sufficient external feedback for refinement before or during submission. Therefore, a system capable of providing detailed and professional feedback is crucial for enhancing research efficiency. In this paper, we have compiled the largest dataset of paper reviews to date by collecting historical open-access papers and their corresponding review comments and standardizing them using LLM. We then developed a multi-agent system that mimics real human review processes, based on LLMs. This system, named Agent Reviewers, includes the innovative introduction of multimodal reviewers to provide feedback on the visual elements of papers. Additionally, a shared memory pool that stores historical papers’ metadata is preserved, which supplies reviewer agents with background knowledge from different fields. Our system is evaluated using ICLR 2024 papers and achieves superior performance compared to existing AI-based review systems. Comprehensive ablation studies further demonstrate the effectiveness of each module and agent in this system.
+
+Match 13
+Source: Agent Reviewers: Domain-specific Multimodal Agents with Shared Memory for Paper Review
+Score: 84.32%
+Source DB: openalex_abstract
+URL: https://openalex.org/W7238717970
+Submitted passage:
+Agent Reviewers papers, domain-specific agents responsible for paper review, and an area chair agent for summarizing review comments. To address the common issues of homogenization and un- professional review comments in AI-based peer review, we designed a shared memory to initialize reviewers with differ- ent backgrounds and introduced a reviewer communication phase to revise review opinions. Additionally, we intro- duced a multimodal reviewer agent to provide qualitative comments on the visual elements of the papers. Meanwhile, we collected a large-scale and standardized dataset called Reviews-STD to facilitate our study and built a benchmark using 300 randomly selected ICLR 2024 papers
+Abstract:
+Feedback from peer review is essential to improve the quality of scientific articles. However, at present, many manuscripts do not receive sufficient external feedback for refinement before or during submission. Therefore, a system capable of providing detailed and professional feedback is crucial for enhancing research efficiency. In this paper, we have compiled the largest dataset of paper reviews to date by collecting historical open-access papers and their corresponding review comments and standardizing them using LLM. We then developed a multi-agent system that mimics real human review processes, based on LLMs. This system, named Agent Reviewers, includes the innovative introduction of multimodal reviewers to provide feedback on the visual elements of papers. Additionally, a shared memory pool that stores historical papers’ metadata is preserved, which supplies reviewer agents with background knowledge from different fields. Our system is evaluated using ICLR 2024 papers and achieves superior performance compared to existing AI-based review systems. Comprehensive ablation studies further demonstrate the effectiveness of each module and agent in this system.
+
+Match 14
+Source: Agent Reviewers: Domain-specific Multimodal Agents with Shared Memory for Paper Review
+Score: 71.64%
+Source DB: openalex_abstract
+URL: https://openalex.org/W7238717970
+Submitted passage:
+to facilitate our study and built a benchmark using 300 randomly selected ICLR 2024 papers to evaluate and compare different methods. Agent Reviewers demon- strated excellent performance across multiple metrics. This system can serve as an important tool to provide insightful feedback for researchers to enhance paper quality. Limitations. While our system achieves promising results, it has some limitations. First, we focus only on papers from two major AI conferences, limiting the scope of the memory. This training-free method can generalize to other domains by expanding the memory accordingly. Second, the current memory design is relatively simple and could be
+Abstract:
+Feedback from peer review is essential to improve the quality of scientific articles. However, at present, many manuscripts do not receive sufficient external feedback for refinement before or during submission. Therefore, a system capable of providing detailed and professional feedback is crucial for enhancing research efficiency. In this paper, we have compiled the largest dataset of paper reviews to date by collecting historical open-access papers and their corresponding review comments and standardizing them using LLM. We then developed a multi-agent system that mimics real human review processes, based on LLMs. This system, named Agent Reviewers, includes the innovative introduction of multimodal reviewers to provide feedback on the visual elements of papers. Additionally, a shared memory pool that stores historical papers’ metadata is preserved, which supplies reviewer agents with background knowledge from different fields. Our system is evaluated using ICLR 2024 papers and achieves superior performance compared to existing AI-based review systems. Comprehensive ablation studies further demonstrate the effectiveness of each module and agent in this system.
+
+Match 15
+Source: Agent Reviewers: Domain-specific Multimodal Agents with Shared Memory for Paper Review
+Score: 75.18%
+Source DB: openalex_abstract
+URL: https://openalex.org/W7238717970
+Submitted passage:
+entific research, yet many papers, especially those from early-career researchers, lack sufficient feedback before or during submission. To address this, we introduce Agent Reviewers, a multi-agent LLM-based system that emulates real peer review dynamics. By incorporating a multimodal reviewer and a shared memory pool, our multi-agent system delivers detailed and insightful feedback, aiding researchers in refining their work. However, AI-assisted peer review comes with ethical re- sponsibilities. The integrity of peer review depends on fairness, expertise, and human judgment. While our sys- tem can enhance and support the review process, it is not designed to replace human reviewers, as LLMs
+Abstract:
+Feedback from peer review is essential to improve the quality of scientific articles. However, at present, many manuscripts do not receive sufficient external feedback for refinement before or during submission. Therefore, a system capable of providing detailed and professional feedback is crucial for enhancing research efficiency. In this paper, we have compiled the largest dataset of paper reviews to date by collecting historical open-access papers and their corresponding review comments and standardizing them using LLM. We then developed a multi-agent system that mimics real human review processes, based on LLMs. This system, named Agent Reviewers, includes the innovative introduction of multimodal reviewers to provide feedback on the visual elements of papers. Additionally, a shared memory pool that stores historical papers’ metadata is preserved, which supplies reviewer agents with background knowledge from different fields. Our system is evaluated using ICLR 2024 papers and achieves superior performance compared to existing AI-based review systems. Comprehensive ablation studies further demonstrate the effectiveness of each module and agent in this system.
+
+REFERENCE FILES CHECKED
+------------------------------------------------------------------------
+reference paper1.pdf | main text: 3909 words | bibliography: 150 words | references heading detected: True
+reference paper2.pdf | main text: 10771 words | bibliography: 5730 words | references heading detected: True
+reference paper3.pdf | main text: 5777 words | bibliography: 11171 words | references heading detected: True
+
+DISCLAIMER
+------------------------------------------------------------------------
+Similarity results require human interpretation. Bibliographic overlaps are not counted as copied main-body content. This tool does not replace a professional plagiarism-detection service.
