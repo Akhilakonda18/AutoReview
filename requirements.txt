@@ -15,3 +15,6 @@ google-genai
 streamlit
 mathplotlib
 rouge-score
+python-docx
+beautifulsoup4
+striprtf

@@ -14,6 +14,7 @@ from sklearn.metrics.pairwise import cosine_similarity
 PROJECT_DIR = Path(__file__).resolve().parent
 DEFAULT_REFERENCE_DIRS = [PROJECT_DIR / "data" / "reference papers", PROJECT_DIR / "data" / "reference_papers"]
 OUTPUT_DIR = PROJECT_DIR / "outputs"
+SUPPORTED_EXTENSIONS = {".pdf", ".docx", ".txt", ".md", ".rtf", ".html", ".htm", ".csv", ".json"}
 MIN_PASSAGE_WORDS = 25
 MAX_PASSAGE_WORDS = 100
 PASSAGE_OVERLAP_WORDS = 15
@@ -40,14 +41,51 @@ REFERENCE_ENTRY_PATTERN = re.compile(
 )
 
 
-def extract_pdf_text(pdf_path):
-    pdf_path = Path(pdf_path)
-    if not pdf_path.exists():
-        raise FileNotFoundError(f"PDF not found: {pdf_path}")
-    if pdf_path.suffix.lower() != ".pdf":
-        raise ValueError(f"File is not a PDF: {pdf_path}")
-    with pymupdf.open(str(pdf_path)) as document:
-        return "\n\n".join(page.get_text("text") for page in document if page.get_text("text")).strip()
+def extract_text_from_file(file_path):
+    """Extract plain text from PDF, DOCX, TXT, MD, RTF, HTML, CSV, or JSON files."""
+    file_path = Path(file_path)
+    if not file_path.exists():
+        raise FileNotFoundError(f"File not found: {file_path}")
+
+    ext = file_path.suffix.lower()
+
+    if ext == ".pdf":
+        with pymupdf.open(str(file_path)) as document:
+            return "\n\n".join(page.get_text("text") for page in document if page.get_text("text")).strip()
+
+    if ext == ".docx":
+        from docx import Document
+        doc = Document(str(file_path))
+        parts = [p.text for p in doc.paragraphs if p.text.strip()]
+        for table in doc.tables:
+            for row in table.rows:
+                row_text = " ".join(cell.text.strip() for cell in row.cells if cell.text.strip())
+                if row_text:
+                    parts.append(row_text)
+        return "\n\n".join(parts).strip()
+
+    if ext in {".html", ".htm"}:
+        from bs4 import BeautifulSoup
+        raw_html = file_path.read_text(encoding="utf-8", errors="ignore")
+        soup = BeautifulSoup(raw_html, "html.parser")
+        for tag in soup(["script", "style"]):
+            tag.decompose()
+        return soup.get_text(separator="\n").strip()
+
+    if ext == ".rtf":
+        from striprtf.striprtf import rtf_to_text
+        raw_rtf = file_path.read_text(encoding="utf-8", errors="ignore")
+        return rtf_to_text(raw_rtf).strip()
+
+    if ext in {".txt", ".md", ".csv", ".json"}:
+        return file_path.read_text(encoding="utf-8", errors="ignore").strip()
+
+    # Fallback: attempt to read any other text-based file as UTF-8
+    return file_path.read_text(encoding="utf-8", errors="ignore").strip()
+
+
+# Backwards-compatible alias for any external imports (e.g., app.py)
+extract_pdf_text = extract_text_from_file
 
 
 def normalize_text(text):
@@ -131,7 +169,6 @@ def split_references_section(text):
         r"|[-*]\s*[‘'\"`]?merged_keyword[’'\"`]?\b"
         r"|[-*]\s*[‘'\"`]?merged_description\b"
         r"|^\s*\{\{\s*['\"]?can_merge['\"]?\s*:"
-
         r"|prompt for keywords aggregation"
         r"|below are the article.s title, abstract, and introduction:"
         r"|output the keywords and summary below"
@@ -197,7 +234,9 @@ def discover_reference_pdfs(reference_dirs=None, submitted_pdf=None):
         directory = Path(directory)
         if not directory.is_dir():
             continue
-        for path in directory.rglob("*.pdf"):
+        for path in directory.rglob("*"):
+            if not path.is_file() or path.suffix.lower() not in SUPPORTED_EXTENSIONS:
+                continue
             try:
                 resolved = path.resolve()
             except OSError:
@@ -215,17 +254,23 @@ def load_reference_papers(reference_dirs=None, submitted_pdf=None):
     references = []
     for path in discover_reference_pdfs(reference_dirs, submitted_pdf):
         try:
-            full_text = extract_pdf_text(path)
+            full_text = extract_text_from_file(path)
             main_text, bibliography, found = split_references_section(full_text)
-            item = {"name": path.name, "path": str(path), "full_text": full_text,
-                    "main_text": main_text, "bibliography_text": bibliography, "references_found": found}
+            item = {
+                "name": path.name,
+                "path": str(path),
+                "full_text": full_text,
+                "main_text": main_text,
+                "bibliography_text": bibliography,
+                "references_found": found,
+            }
             references.append(item)
-            print(f"Loaded reference PDF: {path.name}")
+            print(f"Loaded reference file: {path.name}")
             print(f"  Total words: {count_words(full_text)} | Main text: {count_words(main_text)} | Bibliography: {count_words(bibliography)}")
             if not found:
-                print("  WARNING: References heading not detected; check this PDF's split manually.")
+                print("  WARNING: References heading not detected; check this file's split manually.")
         except Exception as exc:
-            print(f"WARNING: Could not read reference PDF {path.name}: {exc}")
+            print(f"WARNING: Could not read reference file {path.name}: {exc}")
     return references
 
 
@@ -247,10 +292,17 @@ def find_exact_matches(submitted_passages, references):
         for ref in references:
             source = normalize_text(ref.get("main_text", ""))
             if normalized and normalized in source:
-                matches.append({"submitted_passage_index": idx, "submitted_passage": passage,
-                                "source": ref["name"], "source_type": "local_pdf", "source_path": ref["path"],
-                                "match_type": "EXACT_MATCH", "detection_methods": ["EXACT_MATCH"],
-                                "similarity_score": 1.0, "reference_passage": find_reference_context(passage, ref.get("main_text", ""))})
+                matches.append({
+                    "submitted_passage_index": idx,
+                    "submitted_passage": passage,
+                    "source": ref["name"],
+                    "source_type": "local_file",
+                    "source_path": ref["path"],
+                    "match_type": "EXACT_MATCH",
+                    "detection_methods": ["EXACT_MATCH"],
+                    "similarity_score": 1.0,
+                    "reference_passage": find_reference_context(passage, ref.get("main_text", "")),
+                })
     return matches
 
 
@@ -275,10 +327,17 @@ def find_similar_matches(submitted_passages, references):
             score = float(row[best])
             if score < MODERATE_SIMILARITY_THRESHOLD:
                 continue
-            matches.append({"submitted_passage_index": idx, "submitted_passage": submitted_passages[idx],
-                            "source": ref["name"], "source_type": "local_pdf", "source_path": ref["path"],
-                            "match_type": "TFIDF_SIMILARITY", "detection_methods": ["TFIDF_SIMILARITY"],
-                            "similarity_score": score, "reference_passage": ref_passages[best]})
+            matches.append({
+                "submitted_passage_index": idx,
+                "submitted_passage": submitted_passages[idx],
+                "source": ref["name"],
+                "source_type": "local_file",
+                "source_path": ref["path"],
+                "match_type": "TFIDF_SIMILARITY",
+                "detection_methods": ["TFIDF_SIMILARITY"],
+                "similarity_score": score,
+                "reference_passage": ref_passages[best],
+            })
     return matches
 
 
@@ -322,11 +381,19 @@ def find_semantic_matches(submitted_passages, references):
             continue
         original_idx, submitted = eligible[eligible_idx]
         ref = metadata[best]
-        matches.append({"submitted_passage_index": original_idx, "submitted_passage": submitted,
-                        "source": ref["name"], "source_type": "local_pdf", "source_path": ref["path"],
-                        "match_type": "SEMANTIC_SIMILARITY", "detection_methods": ["SEMANTIC_SIMILARITY"],
-                        "similarity_score": score, "reference_passage": source_passages[best]})
+        matches.append({
+            "submitted_passage_index": original_idx,
+            "submitted_passage": submitted,
+            "source": ref["name"],
+            "source_type": "local_file",
+            "source_path": ref["path"],
+            "match_type": "SEMANTIC_SIMILARITY",
+            "detection_methods": ["SEMANTIC_SIMILARITY"],
+            "similarity_score": score,
+            "reference_passage": source_passages[best],
+        })
     return matches
+
 
 # Bibliography matching: split into entries and compare entry-to-entry, not whole lists.
 # Shared citation boilerplate is downweighted by removing generic terms before scoring.
@@ -335,10 +402,10 @@ GENERIC_CITATION_TERMS = {
     "journal", "volume", "vol", "pages", "page", "pp", "available", "accessed", "doi", "https", "http", "www"
 }
 
+
 def split_bibliography_entries(text):
     if not text or not text.strip():
         return []
-    # First try paragraph-separated entries; PDF extraction often preserves these boundaries.
     blocks = [b.strip() for b in re.split(r"\n\s*\n", text) if b.strip()]
     if len(blocks) <= 2:
         lines = [line.strip() for line in text.splitlines() if line.strip()]
@@ -346,7 +413,6 @@ def split_bibliography_entries(text):
         current = []
         for line in lines:
             starts_entry = bool(re.match(r"^\s*(?:\[\d+\]|\d+[.)])\s+", line))
-            # Author/year-style references often begin with a surname followed by initials.
             starts_author_year = bool(re.match(r"^[A-ZÀ-ÖØ-Þ][A-Za-zÀ-ÿ'’.-]+(?:,|\s+et\s+al\.)", line)) and bool(re.search(r"\b(?:19|20)\d{2}\b", line))
             if current and (starts_entry or starts_author_year):
                 blocks.append(" ".join(current))
@@ -354,7 +420,6 @@ def split_bibliography_entries(text):
             current.append(line)
         if current:
             blocks.append(" ".join(current))
-    # Join wrapped lines and discard tiny fragments.
     cleaned = []
     for block in blocks:
         block = re.sub(r"\s+", " ", block).strip(" \t\n•-")
@@ -364,7 +429,6 @@ def split_bibliography_entries(text):
 
 
 def bibliography_fingerprint(entry):
-    # Remove punctuation and frequent generic citation vocabulary; keep names/title/year/identifier words.
     tokens = normalize_text(entry).split()
     return " ".join(token for token in tokens if token not in GENERIC_CITATION_TERMS and not token.isdigit())
 
@@ -396,7 +460,6 @@ def find_bibliographic_matches(submitted_references_text, references):
                 continue
             ri = int(row.argmax())
             score = float(row[ri])
-            # Require both a relatively high score and meaningful non-boilerplate token overlap.
             sub_i = valid_sub[si][0]
             src_i = valid_src[ri][0]
             sub_tokens = set(valid_sub[si][1].split())
@@ -405,14 +468,19 @@ def find_bibliographic_matches(submitted_references_text, references):
             meaningful_shared = [t for t in shared if len(t) > 2]
             if score < BIBLIOGRAPHY_ENTRY_THRESHOLD or len(meaningful_shared) < 3:
                 continue
-            # Report the strongest submitted-entry match for each source entry to avoid noisy duplicates.
             if src_i not in best_for_source or score > best_for_source[src_i]["similarity_score"]:
                 best_for_source[src_i] = {
-                    "source": ref["name"], "source_type": "local_pdf", "source_path": ref["path"],
-                    "match_type": "POSSIBLE_DUPLICATE_REFERENCE", "detection_methods": ["ENTRY_LEVEL_TFIDF"],
-                    "similarity_score": score, "submitted_reference": submitted_entries[sub_i],
-                    "source_reference": source_entries[src_i], "shared_terms": meaningful_shared[:25],
-                    "submitted_reference_index": sub_i + 1, "source_reference_index": src_i + 1,
+                    "source": ref["name"],
+                    "source_type": "local_file",
+                    "source_path": ref["path"],
+                    "match_type": "POSSIBLE_DUPLICATE_REFERENCE",
+                    "detection_methods": ["ENTRY_LEVEL_TFIDF"],
+                    "similarity_score": score,
+                    "submitted_reference": submitted_entries[sub_i],
+                    "source_reference": source_entries[src_i],
+                    "shared_terms": meaningful_shared[:25],
+                    "submitted_reference_index": sub_i + 1,
+                    "source_reference_index": src_i + 1,
                 }
         results.extend(best_for_source.values())
     return sorted(results, key=lambda x: x["similarity_score"], reverse=True)
@@ -430,7 +498,11 @@ def search_arxiv(query, max_results=5):
         papers = []
         for entry in root.findall("atom:entry", ns):
             get_text = lambda tag: (entry.findtext(f"atom:{tag}", default="", namespaces=ns) or "").strip()
-            papers.append({"title": re.sub(r"\s+", " ", get_text("title")), "abstract": re.sub(r"\s+", " ", get_text("summary")), "url": get_text("id")})
+            papers.append({
+                "title": re.sub(r"\s+", " ", get_text("title")),
+                "abstract": re.sub(r"\s+", " ", get_text("summary")),
+                "url": get_text("id"),
+            })
         return papers
     except Exception as exc:
         print(f"WARNING: arXiv search failed: {exc}")
@@ -458,9 +530,17 @@ def compare_against_arxiv_abstracts(submitted_passages, arxiv_papers):
         score = float(row[best])
         if score >= SEMANTIC_SIMILARITY_THRESHOLD:
             paper = papers[best]
-            matches.append({"submitted_passage_index": i, "submitted_passage": submitted_passages[i], "source": paper["title"],
-                            "source_type": "arxiv_abstract", "source_path": paper["url"], "match_type": "ARXIV_ABSTRACT_SEMANTIC_SIMILARITY",
-                            "detection_methods": ["ARXIV_ABSTRACT_SEMANTIC_SIMILARITY"], "similarity_score": score, "reference_passage": paper["abstract"]})
+            matches.append({
+                "submitted_passage_index": i,
+                "submitted_passage": submitted_passages[i],
+                "source": paper["title"],
+                "source_type": "arxiv_abstract",
+                "source_path": paper["url"],
+                "match_type": "ARXIV_ABSTRACT_SEMANTIC_SIMILARITY",
+                "detection_methods": ["ARXIV_ABSTRACT_SEMANTIC_SIMILARITY"],
+                "similarity_score": score,
+                "reference_passage": paper["abstract"],
+            })
     return matches
 
 
@@ -486,7 +566,6 @@ def calculate_summary(main_text, content_matches, bibliography_matches, referenc
         idx = match.get("submitted_passage_index")
         if idx is not None:
             passage_counts[idx] = max(passage_counts.get(idx, 0), count_words(match.get("submitted_passage", "")))
-    # This is an approximate chunk-based estimate; overlapping chunks can overcount.
     flagged = min(total, sum(passage_counts.values()))
     return {
         "status": "POTENTIAL SIMILARITY FOUND" if content_matches else "NO MATCHES FOUND IN CHECKED SOURCES",
@@ -502,62 +581,94 @@ def calculate_summary(main_text, content_matches, bibliography_matches, referenc
     }
 
 
-def write_reports(submitted_pdf, summary, content_matches, bibliography_matches, arxiv_matches, references, output_dir=None):
+def write_reports(submitted_file, summary, content_matches, bibliography_matches, arxiv_matches, references, output_dir=None):
     output_dir = Path(output_dir or OUTPUT_DIR)
     output_dir.mkdir(parents=True, exist_ok=True)
     stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-    stem = Path(submitted_pdf).stem
+    stem = Path(submitted_file).stem
     txt_path = output_dir / f"{stem}_plagiarism_report_{stamp}.txt"
     json_path = output_dir / f"{stem}_plagiarism_report_{stamp}.json"
     report = {
-        "submitted_pdf": str(Path(submitted_pdf).resolve()), "generated_at": datetime.now().isoformat(timespec="seconds"),
-        "summary": summary, "local_reference_matches": content_matches, "bibliographic_matches": bibliography_matches,
+        "submitted_pdf": str(Path(submitted_file).resolve()),
+        "generated_at": datetime.now().isoformat(timespec="seconds"),
+        "summary": summary,
+        "local_reference_matches": content_matches,
+        "bibliographic_matches": bibliography_matches,
         "arxiv_abstract_matches": arxiv_matches,
-        "reference_pdfs_checked": [{"name": r["name"], "path": r["path"], "references_section_detected": r["references_found"],
-                                    "total_words": count_words(r["full_text"]), "main_text_words": count_words(r["main_text"]),
-                                    "bibliography_words": count_words(r["bibliography_text"])} for r in references],
-        "limitations": ["Only the listed local PDFs and any retrieved arXiv abstracts were checked.",
-                        "Bibliographic matches are possible duplicate citation entries, not plagiarism findings.",
-                        "Automatic reference parsing can fail on unusual PDF layouts.",
-                        "Semantic similarity is not proof of copied text; human review is required.",
-                        "Estimated flagged-word coverage is approximate and may overcount overlapping passages."]
+        "reference_pdfs_checked": [
+            {
+                "name": r["name"],
+                "path": r["path"],
+                "references_section_detected": r["references_found"],
+                "total_words": count_words(r["full_text"]),
+                "main_text_words": count_words(r["main_text"]),
+                "bibliography_words": count_words(r["bibliography_text"]),
+            }
+            for r in references
+        ],
+        "limitations": [
+            "Only the listed local reference files and any retrieved arXiv abstracts were checked.",
+            "Bibliographic matches are possible duplicate citation entries, not plagiarism findings.",
+            "Automatic reference parsing can fail on unusual document layouts.",
+            "Semantic similarity is not proof of copied text; human review is required.",
+            "Estimated flagged-word coverage is approximate and may overcount overlapping passages.",
+        ],
     }
     json_path.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
     with txt_path.open("w", encoding="utf-8") as f:
         f.write("AUTOREVIEW - PLAGIARISM SIMILARITY REPORT\n" + "=" * 72 + "\n\n")
-        f.write(f"Submitted PDF: {submitted_pdf}\nGenerated: {report['generated_at']}\n\nSUMMARY\n" + "-" * 72 + "\n")
+        f.write(f"Submitted File: {submitted_file}\nGenerated: {report['generated_at']}\n\nSUMMARY\n" + "-" * 72 + "\n")
         for key, value in summary.items():
             f.write(f"{key}: {value}\n")
         f.write("\nLOCAL REFERENCE CONTENT MATCHES\n" + "-" * 72 + "\n")
         if not content_matches:
             f.write("No matches crossed the configured thresholds in checked local reference main text.\n")
         for i, m in enumerate(content_matches, 1):
-            f.write(f"\nMatch {i}\nSource: {m.get('source','')}\nMatch type: {m.get('match_type','')}\nSimilarity score: {m.get('similarity_score',0)*100:.2f}%\nSource path/URL: {m.get('source_path','')}\nSubmitted passage:\n{m.get('submitted_passage','')}\nReference passage:\n{m.get('reference_passage','')}\n")
+            f.write(
+                f"\nMatch {i}\nSource: {m.get('source','')}\nMatch type: {m.get('match_type','')}\n"
+                f"Similarity score: {m.get('similarity_score',0)*100:.2f}%\nSource path/URL: {m.get('source_path','')}\n"
+                f"Submitted passage:\n{m.get('submitted_passage','')}\nReference passage:\n{m.get('reference_passage','')}\n"
+            )
         f.write("\nPOSSIBLE DUPLICATE BIBLIOGRAPHY ENTRIES (NOT A PLAGIARISM SCORE)\n" + "-" * 72 + "\n")
         if not bibliography_matches:
             f.write("No individual reference-entry pairs crossed the configured threshold.\n")
         for i, m in enumerate(bibliography_matches, 1):
-            f.write(f"\nEntry pair {i}\nSource PDF: {m['source']}\nEntry similarity: {m['similarity_score']*100:.2f}%\nSubmitted reference #{m['submitted_reference_index']}:\n{m['submitted_reference']}\nSource reference #{m['source_reference_index']}:\n{m['source_reference']}\nShared meaningful terms: {', '.join(m['shared_terms'])}\n")
+            f.write(
+                f"\nEntry pair {i}\nSource file: {m['source']}\nEntry similarity: {m['similarity_score']*100:.2f}%\n"
+                f"Submitted reference #{m['submitted_reference_index']}:\n{m['submitted_reference']}\n"
+                f"Source reference #{m['source_reference_index']}:\n{m['source_reference']}\n"
+                f"Shared meaningful terms: {', '.join(m['shared_terms'])}\n"
+            )
         f.write("\nARXIV ABSTRACT MATCHES\n" + "-" * 72 + "\n")
         if not arxiv_matches:
             f.write("No abstract-level matches reported; this does not establish that no related paper exists.\n")
         for i, m in enumerate(arxiv_matches, 1):
-            f.write(f"\nMatch {i}\nSource: {m['source']}\nScore: {m['similarity_score']*100:.2f}%\nURL: {m['source_path']}\nSubmitted passage:\n{m['submitted_passage']}\nAbstract:\n{m['reference_passage']}\n")
-        f.write("\nREFERENCE PDFs CHECKED\n" + "-" * 72 + "\n")
+            f.write(
+                f"\nMatch {i}\nSource: {m['source']}\nScore: {m['similarity_score']*100:.2f}%\nURL: {m['source_path']}\n"
+                f"Submitted passage:\n{m['submitted_passage']}\nAbstract:\n{m['reference_passage']}\n"
+            )
+        f.write("\nREFERENCE FILES CHECKED\n" + "-" * 72 + "\n")
         for r in references:
-            f.write(f"{r['name']} | main text: {count_words(r['main_text'])} words | bibliography: {count_words(r['bibliography_text'])} words | references heading detected: {r['references_found']}\n")
-        f.write("\nDISCLAIMER\n" + "-" * 72 + "\nSimilarity results require human interpretation. Bibliographic overlaps are not counted as copied main-body content. This tool does not replace a professional plagiarism-detection service.\n")
+            f.write(
+                f"{r['name']} | main text: {count_words(r['main_text'])} words | "
+                f"bibliography: {count_words(r['bibliography_text'])} words | references heading detected: {r['references_found']}\n"
+            )
+        f.write(
+            "\nDISCLAIMER\n" + "-" * 72 + "\nSimilarity results require human interpretation. "
+            "Bibliographic overlaps are not counted as copied main-body content. "
+            "This tool does not replace a professional plagiarism-detection service.\n"
+        )
     return txt_path, json_path
 
 
-def run_plagiarism_check(submitted_pdf, reference_dirs=None, offline=False, arxiv_query=None, arxiv_results=5):
-    submitted_pdf = Path(submitted_pdf)
+def run_plagiarism_check(submitted_file, reference_dirs=None, offline=False, arxiv_query=None, arxiv_results=5):
+    submitted_file = Path(submitted_file)
     print("\n" + "=" * 64 + "\nAUTOREVIEW PLAGIARISM CHECKER\n" + "=" * 64)
-    print(f"\nSubmitted PDF: {submitted_pdf}")
+    print(f"\nSubmitted File: {submitted_file}")
     print("\n[1/7] Extracting submitted paper text...")
-    full_text = extract_pdf_text(submitted_pdf)
+    full_text = extract_text_from_file(submitted_file)
     if not full_text:
-        raise ValueError("No text could be extracted. The PDF may be scanned/image-only and may require OCR.")
+        raise ValueError("No text could be extracted. If this is a PDF, it may be scanned/image-only and require OCR.")
     main_text, bibliography, refs_found = split_references_section(full_text)
     print(f"Total extracted words: {count_words(full_text)}")
     print(f"Main-text words: {count_words(main_text)}")
@@ -567,11 +678,11 @@ def run_plagiarism_check(submitted_pdf, reference_dirs=None, offline=False, arxi
     submitted_passages = split_into_passages(main_text)
     print(f"Main-text passages created: {len(submitted_passages)}")
     if not submitted_passages:
-        raise ValueError("No suitable main-text passages were created. Check the PDF text extraction and section split.")
-    print("\n[3/7] Loading local reference PDFs...")
-    references = load_reference_papers(reference_dirs, submitted_pdf)
-    print(f"Reference PDFs loaded: {len(references)}")
-    print("\n[4/7] Comparing main content against local PDFs...")
+        raise ValueError("No suitable main-text passages were created. Check the file text extraction and section split.")
+    print("\n[3/7] Loading local reference files...")
+    references = load_reference_papers(reference_dirs, submitted_file)
+    print(f"Reference files loaded: {len(references)}")
+    print("\n[4/7] Comparing main content against local reference files...")
     exact = find_exact_matches(submitted_passages, references)
     print(f"Exact matches: {len(exact)}")
     tfidf = find_similar_matches(submitted_passages, references)
@@ -598,7 +709,7 @@ def run_plagiarism_check(submitted_pdf, reference_dirs=None, offline=False, arxi
         print("No arXiv query provided; skipping online abstract search.")
     print("\n[7/7] Calculating summary and writing reports...")
     summary = calculate_summary(main_text, content, bibliography_matches, refs_found)
-    txt_path, json_path = write_reports(submitted_pdf, summary, content, bibliography_matches, arxiv_matches, references)
+    txt_path, json_path = write_reports(submitted_file, summary, content, bibliography_matches, arxiv_matches, references)
     print("\n" + "=" * 64 + "\nPLAGIARISM CHECK COMPLETE\n" + "=" * 64)
     print(f"Status: {summary['status']}")
     print(f"Estimated flagged-word coverage: {summary['estimated_flagged_word_coverage_percent']}%")
@@ -613,8 +724,10 @@ def run_plagiarism_check(submitted_pdf, reference_dirs=None, offline=False, arxi
         "bibliography_matches": bibliography_matches,
         "arxiv_matches": arxiv_matches,
         "reference_pdfs_checked": [
-            {"name": reference.get("name", "Unknown reference"),
-             "path": reference.get("path", "")}
+            {
+                "name": reference.get("name", "Unknown reference"),
+                "path": reference.get("path", ""),
+            }
             for reference in references
         ],
         "txt_report": str(txt_path.resolve()),
@@ -623,9 +736,9 @@ def run_plagiarism_check(submitted_pdf, reference_dirs=None, offline=False, arxi
 
 
 def main():
-    parser = argparse.ArgumentParser(description="AutoReview plagiarism similarity checker. Compares a submitted PDF against local reference PDFs and optionally arXiv abstracts.")
-    parser.add_argument("pdf", help="Path to the submitted research paper PDF.")
-    parser.add_argument("--references", nargs="*", default=None, help="Directories containing reference PDFs.")
+    parser = argparse.ArgumentParser(description="AutoReview plagiarism similarity checker. Compares a submitted document against local reference files and optionally arXiv abstracts.")
+    parser.add_argument("pdf", help="Path to the submitted research paper (PDF, DOCX, TXT, MD, RTF, HTML, CSV, JSON).")
+    parser.add_argument("--references", nargs="*", default=None, help="Directories containing reference files.")
     parser.add_argument("--offline", action="store_true", help="Skip online arXiv abstract searching.")
     parser.add_argument("--arxiv-query", default=None, help="Topic or keywords to search on arXiv; only abstracts are compared.")
     parser.add_argument("--arxiv-results", type=int, default=5, help="Maximum number of arXiv records to retrieve.")
