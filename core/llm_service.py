@@ -73,7 +73,7 @@ def ask_qwen(prompt, max_tokens=1200):
                         f"Retrying in {wait_time} seconds..."
                     )
 
-                    time.sleep(wait_time)
+                    time.sleep(5)
                     continue
 
                 raise RuntimeError(

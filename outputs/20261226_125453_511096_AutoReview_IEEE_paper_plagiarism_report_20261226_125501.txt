@@ -1,0 +1,50 @@
+AUTOREVIEW - PLAGIARISM SIMILARITY REPORT
+========================================================================
+
+Submitted File: C:\major project\AutoReview\outputs\uploaded_papers\20261226_125453_511096_AutoReview_IEEE_paper.docx
+Generated: 2026-12-26T12:55:01
+
+SUMMARY
+------------------------------------------------------------------------
+status: POTENTIAL SIMILARITY FOUND
+submitted_main_text_word_count: 1499
+references_section_found: True
+content_match_records: 1
+online_abstract_match_records: 0
+exact_match_records: 0
+tfidf_match_records: 0
+semantic_match_records: 1
+bibliographic_possible_duplicate_entries: 0
+estimated_flagged_word_coverage_percent: 4.2
+note: Similarity is an indicator for human review, not proof of plagiarism. Only the sources checked are covered; zero matches does not prove originality.
+
+LOCAL REFERENCE CONTENT MATCHES
+------------------------------------------------------------------------
+
+Match 1
+Source: reference paper1.pdf
+Match type: SEMANTIC_SIMILARITY
+Similarity score: 75.33%
+Source path/URL: C:\major project\AutoReview\data\reference papers\reference paper1.pdf
+Submitted passage:
+Retrieval-augmented generation (RAG) supplies a model with documents fetched at run time [8], [9]. For a related writing task, Ali et al. [10] compared spaCy, T5 and a GPT-3.5-turbo RAG pipeline for generating literature reviews. Auto Review does not train a new model. Its focus is combining role-specific review, retrieval, claim checking and desk checks in one tool.
+Reference passage:
+Abstract—This research presents and compares multiple ap- proaches to automate the generation of literature reviews using several Natural Language Processing (NLP) techniques and retrieval-augmented generation (RAG) with a Large Language Model (LLM). The ever-increasing number of research articles provides a huge challenge for manual literature review. It has resulted in an increased demand for automation. Developing a system capable of automatically generating the literature reviews from only the PDF files as input is the primary objective of this research work. The effectiveness of several Natural Language Processing (NLP) strategies, such as the frequency-based method (spaCy), the transformer model (Simple T5),
+
+POSSIBLE DUPLICATE BIBLIOGRAPHY ENTRIES (NOT A PLAGIARISM SCORE)
+------------------------------------------------------------------------
+No individual reference-entry pairs crossed the configured threshold.
+
+ONLINE ACADEMIC ABSTRACT MATCHES (arXiv / OpenAlex / Semantic Scholar)
+------------------------------------------------------------------------
+No abstract-level matches reported; this does not establish that no related paper exists.
+
+REFERENCE FILES CHECKED
+------------------------------------------------------------------------
+reference paper1.pdf | main text: 3909 words | bibliography: 150 words | references heading detected: True
+reference paper2.pdf | main text: 10771 words | bibliography: 5730 words | references heading detected: True
+reference paper3.pdf | main text: 5777 words | bibliography: 11171 words | references heading detected: True
+
+DISCLAIMER
+------------------------------------------------------------------------
+Similarity results require human interpretation. Bibliographic overlaps are not counted as copied main-body content. This tool does not replace a professional plagiarism-detection service.

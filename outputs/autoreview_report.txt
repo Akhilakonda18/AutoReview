@@ -2,8 +2,8 @@
 AUTOREVIEW - RESEARCH PAPER REVIEW REPORT
 ================================================================================
 
-Paper: C:\major project\AutoReview\outputs\uploaded_papers\20261225_183535_950319_Sample_Research_Paper_for_AutoReview_Testing.pdf
-Generated: 2026-12-25 18:37:07
+Paper: C:\major project\AutoReview\outputs\uploaded_papers\20261226_142402_962139_AutoReview_IEEE_paper.docx
+Generated: 2026-12-26 14:24:55
 
 ================================================================================
 INDIVIDUAL AGENT RESULTS
@@ -15,206 +15,201 @@ Structure Agent
 SCORE: 8.5/10
 
 STRENGTHS:
-- Clear structural organization containing all essential sections: Abstract, Introduction, Related Work, Methodology, Experimental Results, Discussion and Limitations, Conclusion, and References.
-- Logical flow moving smoothly from the problem statement and background to architecture design, empirical evaluation, limitations, and future directions.
-- Concise and well-formatted presentation of quantitative metrics and hardware performance benchmarks in Table I.
+- The manuscript presents a clear, standard academic structure including a concise Abstract, Introduction, Literature Survey, Proposed Methodology, Results and Discussion, Limitations and Future Work, Conclusion, and References.
+- The section ordering is logical and follows the standard progression of a computer science research paper.
+- The flow is coherent, with clear transitions explaining the role of specialist agents, RAG pipeline, verification, similarity screening, and template compliance.
+- Visual/tabular elements such as workflow descriptions and agent outputs are appropriately referenced and placed.
 
 WEAKNESSES:
-- The evaluation is limited to a single curated repository (PlantVillage subset) without real-world field imagery testing, as noted by the authors.
-- Ablation analysis and baseline comparisons are relatively narrow (restricted to three lightweight CNN baselines and a single-seed evaluation).
-- Class-wise confusion matrices and multi-seed statistical significance metrics are omitted.
+- The manuscript includes brief stub-like subsection headers or text fragments (e.g., "System architecture of AutoReview.", "Specialist agents") that disrupt seamless prose integration.
+- The section discussing evaluation protocols and published reference results mentions external papers (e.g., Table III and Fig. 3 data from ICLR 2024 and SciTLDR) without a fully integrated comparative evaluation of the manuscript's own system on those benchmarks.
 
 KEY FINDINGS / GAPS:
-- LeafFormer-Lite achieves 96.4% top-1 accuracy with 1.8M parameters and 0.42 GFLOPs, running at 24.5 FPS on a Raspberry Pi 4.
-- Removing the self-attention blocks causes accuracy to drop to 94.3%, demonstrating the utility of global context modeling.
-- Gap exists in testing cross-dataset generalization on complex, real-world field images with varying illumination and occlusion.
+- The structural completeness is high, containing all necessary components for a methods and framework paper.
+- A minor gap exists in the deep integration of figure captions, which appear occasionally as isolated text fragments rather than fully contextualized figure descriptions.
 
 SUGGESTIONS:
-- Expand experimental validation to include field-captured images with unconstrained backgrounds, variable illumination, and occlusions.
-- Incorporate multi-seed random initializations and report standard deviations to establish statistical significance.
-- Include class-wise performance breakdowns or confusion matrices to identify specific disease categories where the model struggles.
+- Integrate isolated figure captions and table descriptions more smoothly into the surrounding narrative prose.
+- Ensure that external published reference results are more explicitly contrasted with the system's own empirical evaluations once available.
 
 EVIDENCE AND LIMITATIONS:
-- The evaluation relies entirely on the supplied manuscript text; external reference papers provided in context (e.g., reference paper1.pdf, reference paper2.pdf) were not used to judge the internal manuscript structure.
-- All structural observations are strictly derived from the visible sections and text of the submitted manuscript.
+- Assessment is based strictly on the provided manuscript text. All expected sections (Abstract, Introduction, Related Work/Literature Survey, Methodology, Results/Evaluation, Discussion, Conclusion, and References) are present and clearly delineated.
 
 --------------------------------------------------------------------------------
 Novelty Agent
 --------------------------------------------------------------------------------
-NOVELTY SCORE: 6/10
+NOVELTY SCORE: 6.5/10
 
 STRENGTHS:
-- Proposes a specific lightweight hybrid architecture ("LeafFormer-Lite") combining MobileNet-style inverted residuals with a compact self-attention bottleneck tailored for edge devices.
-- Provides concrete, reproducible resource-consumption metrics including parameter counts (1.8M), GFLOPs (0.42), top-1 accuracy (96.4%), and on-device frames-per-second measurements (24.5 FPS on a Raspberry Pi 4).
-- Includes a targeted ablation study evaluating the removal of the self-attention blocks to quantify the contribution of global context modeling.
+- Proposes a structured multi-agent architecture where seven specialist Gemini-based agents independently review distinct sections of a research manuscript (structure, novelty, methodology, literature, experiments, writing, and citation).
+- Introduces an evidence-grounded verification step utilizing an LLM verifier to compare each agent's review against the manuscript text and retrieved evidence, allowing a single self-correction attempt before score fusion and final reporting.
+- Integrates automated desk-check capabilities (exact, TF-IDF, and semantic similarity screening against local reference papers, alongside rule-based template compliance checking) directly into the same application workflow.
+- Combines dual knowledge sources (an arXiv metadata index filtered by topic and local reference PDFs) via reciprocal rank fusion (RRF) to supply context to the specialist agents.
 
 WEAKNESSES:
-- The architectural components (inverted residuals and multi-head self-attention) are well-established individually in prior literature (e.g., MobileNet and Vision Transformers), limiting broader structural originality.
-- Evaluation is restricted to a single curated repository subset (PlantVillage) involving 10 tomato and potato classes, omitting real-world field imagery with complex backgrounds.
-- Comparison is limited to three baseline models, excluding other recent lightweight hybrid architectures.
+- The underlying conceptual components (multi-agent review pipelines, RAG for scientific text, and automated similarity/template screening) build upon existing frameworks such as MARG, AgentReview, and prior literature review automation tools discussed in the manuscript.
+- The novelty of the automated literature review and RAG generation pipeline overlaps heavily with prior studies (e.g., Ali et al., cited in the manuscript), with Auto Review primarily repackaging these components into a unified tool framework.
+- The verification step relies on an LLM verifier, which the authors themselves note is subject to limitations and is not absolute proof of correctness.
 
 KEY FINDINGS / GAPS:
-- The manuscript claims novelty in introducing a two-stage stem combining inverted residuals with a compact self-attention bottleneck for edge-based plant pathology.
-- The retrieved external evidence (e.g., Reference Paper 1, arXiv dataset on distributed peer review, and automated literature review studies) focuses entirely on natural language processing, scientific literature review automation, and peer review systems; none of the retrieved evidence discusses plant leaf disease detection, edge AI vision models, or hybrid CNN-Transformer architectures. Thus, external evidence neither overlaps with nor invalidates the manuscript's specific computer vision application.
-- Gaps noted in the manuscript include the lack of cross-dataset generalization tests on field-captured imagery, omitted class-wise confusion matrices, and the absence of evaluation across multiple random seeds.
+- The manuscript claims to introduce a complete system pipeline that combines role-specific review, retrieval, claim checking, and desk checks in one tool.
+- The retrieved external evidence (e.g., Reference Paper 1 / arXiv dataset on distributed peer review) highlights general efforts in automating scientific reviewing and managing peer review via machine learning, but does not contain the specific multi-agent verification and integrated desk-check framework proposed in the manuscript.
+- A full quantitative benchmark of Auto Review against human review decisions has not yet been carried out, leaving the empirical effectiveness of the framework unproven in the supplied text.
 
 SUGGESTIONS:
-- Expand the experimental evaluation to include real-world field images featuring varying illumination, occlusion, and background clutter.
-- Compare LeafFormer-Lite against a broader range of recent lightweight vision transformers and hybrid models (e.g., MobileViT).
-- Incorporate statistical significance testing across multiple random seeds and provide detailed class-wise performance breakdowns.
+- Conduct the planned controlled comparison and benchmark against human-annotated review datasets to validate whether the multi-agent and verification pipeline improves review quality over single-agent baselines.
+- Expand the external evidence retrieval corpus beyond the current 5,000 arXiv records to mitigate limitations observed during the sample run where retrieved papers did not match the manuscript topic.
 
 EVIDENCE AND LIMITATIONS:
-- Retrieved evidence sources (reference paper1.pdf and arXiv dataset) pertain to automated literature review generation, NLP approaches (spaCy, T5, GPT-3.5), and distributed peer review; they do not contain computer vision or plant disease detection models. Consequently, direct comparisons to prior edge-AI plant disease architectures cannot be made from the supplied evidence set.
-- Limitations of this analysis: The assessment is constrained strictly to the provided manuscript text and the supplied external retrieval set; absence of prior work in the retrieval set does not imply absolute global originality.
+- The evaluation of novelty is based solely on the claims made in the submitted manuscript and the provided external evidence excerpts ([Evidence 1] through [Evidence 5]).
+- Retrieved external evidence discusses general automation of literature reviews, RAG pipelines, and distributed peer review [Evidence 1–5], but does not mention the specific "Auto Review" multi-agent verification framework described in the submitted manuscript.
+- Due to the limited retrieval set, claims of absolute originality cannot be verified [Constraint Checklist Item: Label the score as strength and substantiation of the novelty claim, not proof of absolute originality].
 
 --------------------------------------------------------------------------------
 Methodology Agent
 --------------------------------------------------------------------------------
-METHODOLOGY SCORE: 7.5/10
+METHODOLOGY SCORE: 6.5/10
 
 STRENGTHS:
-- Clear architectural description of the hybrid design, detailing the transition from depthwise separable convolutions/inverted residual blocks to a multi-head self-attention stage at the 14 × 14 feature map resolution.
-- Specific training hyperparameters and data splitting configurations are provided (AdamW, learning rate 3 × 10−4, cosine decay, 40 epochs, batch size 32, 70/15/15 split on 12,000 images).
-- Concrete deployment evaluation criteria (parameters, GFLOPs, top-1 accuracy, and Raspberry Pi 4 frames per second measured via ONNX Runtime).
-- Explicit acknowledgment of limitations, including the lack of field imagery evaluation, omission of multi-seed statistical significance testing, and a restricted baseline comparison.
+- Proposes a structured multi-agent architecture ("Auto Review") decomposing the review task into seven specialist areas (Structure, Novelty, Methodology, Literature, Experiment, Writing, and Citation) plus a final reviewer agent.
+- Integrates a Retrieval-Augmented Generation (RAG) framework combining an arXiv metadata index and local reference PDFs using Reciprocal Rank Fusion (RRF) and custom weighting.
+- Implements an explicit verification step where an LLM checks each agent review against the manuscript and retrieved evidence, allowing one self-correction attempt and applying verification labels (supported, needs revision, unverified).
+- Incorporates supplementary automated checks including exact, TF-IDF, and semantic similarity screening (using all-MiniLM-L6-v2) and rule-based template compliance.
 
 WEAKNESSES:
-- The ablation study description is minimal (only reporting a drop to 94.3% accuracy when removing self-attention blocks) without broader parameter or component-wise sensitivity analyses.
-- Only three lightweight CNN baselines were evaluated, omitting comparison with newer hybrid or transformer-based edge architectures.
+- The evaluation of the review pipeline is limited to a single sample test manuscript; no systematic evaluation on a human-annotated review dataset has been completed yet.
+- Sequential agent execution and LLM dependency introduce potential API limits, latency, and reliance on the verifier model's own accuracy (since the verifier is also an LLM).
+- The arXiv knowledge source is restricted to 5,000 papers matching specific topics, which limits the system's effectiveness when evaluating papers from out-of-domain fields (as observed in the sample run).
+- Although evaluation metrics (accuracy, F1, MCC, balanced accuracy, G-mean, ROUGE, and MaxSim) are defined in the protocol, they have only been run on illustrative inputs without benchmark values reported for Auto Review.
 
 KEY FINDINGS / GAPS:
-- LeafFormer-Lite achieves 96.4% top-1 accuracy using 1.8 million parameters and 0.42 GFLOPs, running at 24.5 FPS on a Raspberry Pi 4.
-- Removing the self-attention bottleneck reduces top-1 accuracy to 94.3%, indicating that global context modeling aids in differentiating visually similar disease symptoms (e.g., early vs. late blight).
-- Real-world validation on cluttered field-captured imagery is identified as an open gap for future work.
+- The framework demonstrates that multi-agent LLM systems with RAG and verification can successfully flag out-of-domain evidence (e.g., withholding support during the literature review when retrieved papers mismatch the manuscript topic).
+- A gap exists in validating the alignment between Auto Review's generated critiques/scores and actual human expert review decisions, which remains designated for future work.
 
 SUGGESTIONS:
-- Evaluate cross-dataset generalization and robustness under real-world field conditions featuring variable illumination and complex backgrounds.
-- Expand the baseline comparisons to include more recent lightweight hybrid architectures.
-- Conduct multi-seed training runs to report statistical variance and provide class-wise confusion matrices.
+- Conduct a rigorous empirical evaluation using a large, human-annotated dataset of research papers and expert reviews to quantify the system's accuracy and alignment with human decisions.
+- Expand the arXiv corpus and knowledge retrieval scope to support multi-disciplinary or cross-domain manuscript evaluations.
+- Integrate open-weight local models to mitigate API limits, latency, and cost constraints.
 
 EVIDENCE AND LIMITATIONS:
-- The evaluation relies entirely on a curated subset of the PlantVillage benchmark (10 tomato and potato classes, 12,000 total images); retrieved evidence or external datasets not explicitly cited in the primary manuscript are absent from this assessment.
+- The manuscript provides clear architectural descriptions, formulas for evidence ranking ($R$) and score fusion ($S$), similarity thresholds, and sample output tables.
+- Limitations explicitly noted in the text include the lack of large-scale human-review benchmarking, reliance on LLM-based verification (which is not infallible), TF-IDF/title-abstract retrieval limitations, and API rate constraints from sequential execution.
 
 --------------------------------------------------------------------------------
 Literature Agent
 --------------------------------------------------------------------------------
-LITERATURE SCORE: 6/10
+LITERATURE SCORE: 6.5/10
 
 STRENGTHS:
-- The related work section efficiently contextualizes the transition from traditional computer vision and standard CNNs (ResNet, DenseNet, AlexNet, GoogLeNet) to mobile-oriented architectures (MobileNetV3) and Vision Transformers.
-- Cites foundational and highly relevant literature in the domain, including the PlantVillage dataset repository paper [1], Vision Transformers [2], early deep learning plant disease detection by Mohanty et al. [3], and MobileNetV3 [4].
-- Clearly identifies the research gap: standard CNNs struggle with long-range spatial relationships, while vanilla Vision Transformers exceed typical edge hardware memory and compute budgets.
+- The manuscript includes a dedicated "Literature Survey" section that contextualizes the proposed work within recent developments in automated peer review and multi-agent systems (citing MARG, Agent Review, The AI Scientist, and Agent Reviewers).
+- The related work section appropriately touches upon retrieval-augmented generation (RAG) and prior work on automated literature reviews (e.g., Ali et al., 2024).
+- The paper clearly delineates its contributions from existing literature, emphasizing that while prior works discuss the potential of LLMs for reviewing, Auto Review integrates role-specific review, evidence retrieval, claim checking, and desk checks into a single application pipeline.
 
 WEAKNESSES:
-- The literature review is relatively brief (spanning only two paragraphs in Section II), lacking an in-depth discussion of existing hybrid CNN-Transformer architectures specifically designed for resource-constrained or agricultural applications.
-- The manuscript explicitly notes in its discussion that it omitted comparisons against recent hybrid architectures, reflecting a gap in covering the broader related literature on lightweight hybrid models.
+- The literature survey is relatively brief and compressed into a few paragraphs, leaving broader methodological comparisons (such as specific multi-agent orchestration paradigms or alternative critique-verification loops) under-explored.
+- The connection between the retrieved external evidence (e.g., studies on automating systematic literature reviews and NLP/LLM pipelines like Ali et al. [10]) and the manuscript's architectural choices could be tied together more explicitly.
 
 KEY FINDINGS / GAPS:
-- The manuscript identifies the trade-off between the local feature extraction capabilities of CNNs and the global context modeling of Transformers as the core architectural gap for edge-based plant pathology.
-- It highlights that existing literature predominantly focuses on either pure CNNs or resource-heavy Transformers, failing to provide optimal lightweight hybrid trade-offs for real-time edge deployment on agricultural devices.
+- The manuscript identifies a distinct research gap: single-prompt LLM reviews lack trustworthiness due to hallucinations, limited contextual grounding in retrieved evidence, and the conflation of multiple evaluative tasks into a single output.
+- The authors address this gap by proposing a decomposed multi-agent framework paired with explicit evidence verification and local retrieval corpora.
 
 SUGGESTIONS:
-- Expand the related work section to include a more thorough review of recent lightweight hybrid CNN-Transformer models (e.g., MobileViT or similar compact architectures) to better position LeafFormer-Lite within the current state of the art.
-- Discuss prior literature addressing field-condition challenges (e.g., complex backgrounds, varying illumination) to further motivate the transition from controlled benchmarks to real-world deployment.
+- Expand the literature survey to provide a more granular comparison with existing multi-agent peer-review frameworks (e.g., detailing how Auto Review's verification/correction loop differs from existing review simulation systems).
+- Explicitly discuss how findings from prior literature regarding LLM hallucinations and reviewer bias directly informed the design of the seven specialist agents and the verifier module.
 
 EVIDENCE AND LIMITATIONS:
-- Retrieved external evidence (such as references discussing automated systematic literature reviews and NLP/ML pipelines like reference paper1.pdf and arXiv: Distributed peer review) pertains to automated scientific reviewing and review generation tools, which are outside the primary focus of the submitted manuscript (crop disease detection). These retrieved documents cannot be used to prove missing citations or gaps in the manuscript's specific computer vision domain.
-- The supplied manuscript text is treated as the primary source for evaluating its related work coverage and research gap explanations; limitations are clearly acknowledged regarding the omission of broader hybrid baseline comparisons.
+- According to the supplied manuscript, a limitation of the current literature review agent and its retrieval mechanism is that the arXiv corpus is restricted to 5,000 papers covering specific topics (LLMs, RAG, peer review, information retrieval), which causes the literature agent to return "unverified" labels when evaluating papers outside these domains (noted in the sample run).
+- Based on the retrieved external evidence (specifically reference paper1.pdf / Ali et al.), related efforts focus on generating literature review segments or evaluating LLM effectiveness in academic research, whereas the manuscript extends this by building an end-to-end multi-agent review system. (Distinction: The external evidence discusses automated literature review pipelines and tool support [7-10], whereas the manuscript focuses on an automated paper-review framework; the supplied text does not report human-benchmark evaluations).
 
 --------------------------------------------------------------------------------
 Experiment Agent
 --------------------------------------------------------------------------------
-EXPERIMENT SCORE: 7.5/10
+EXPERIMENT SCORE: 3.5/10
 
 STRENGTHS:
-- Clear evaluation setup reporting exact dataset splits (12,000 images from PlantVillage partitioned into 70% training, 15% validation, and 15% test splits across 10 tomato and potato classes).
-- Comprehensive performance metrics covering multiple dimensions: model size (parameters), computational complexity (GFLOPs), classification accuracy (Top-1 Acc. %), and deployment throughput (FPS on Raspberry Pi 4).
-- Provides a direct empirical comparison against established lightweight baselines (MobileNetV2, MobileNetV3-Small, and ShuffleNetV2) under identical testing conditions.
-- Includes a targeted ablation experiment removing the self-attention blocks to quantify the contribution of global context modeling.
-- Transparent reporting of hardware/runtime environment specifications (single-threaded CPU using ONNX Runtime).
+- The manuscript details a multi-agent framework layout utilizing seven distinct specialist roles (Structure, Novelty, Methodology, Literature, Experiment, Writing, and Citation) powered by Gemini (gemini-3.5-flash-lite).
+- It reports a concrete sample run on a test manuscript regarding a lightweight image classification model, showing individual agent scores and verification labels (e.g., Structure: 8.5/Supported, Novelty: 6.0/Unverified).
+- Incorporates a clear verification and score fusion mechanism that validates reviews against manuscript text and retrieved evidence, allowing one correction attempt and calculating an arithmetic mean for the overall score (7.64 out of 10).
+- Integrates quantitative screening mechanisms, such as exact matching, TF-IDF lexical overlap, and semantic similarity via `all-MiniLM-L6-v2`, along with a rule-based template compliance module.
 
 WEAKNESSES:
-- Absence of statistical significance testing across multiple random seeds, as explicitly acknowledged in the limitations.
-- Limited baseline diversity, restricted to three standard lightweight CNN architectures without comparison to recent hybrid CNN-Transformer models.
-- Evaluation is confined to a single curated repository (PlantVillage) lacking real-world field imagery with complex backgrounds, illumination variations, and occlusions.
-- Omission of class-wise performance metrics (such as per-class precision, recall, confusion matrices, or F1-scores).
+- No large-scale benchmark values or quantitative evaluation metrics (such as accuracy, F1-score, MCC, balanced accuracy, or G-mean) are reported for Auto Review itself, as the evaluation module has only been run on illustrative inputs.
+- The evaluation protocol is incomplete; published baseline results (e.g., from ICLR 2024 and SciTLDR datasets) are cited externally from prior literature and are explicitly noted as not being Auto Review results.
+- Limited scope of validation: the system was tested on only a single sample manuscript, which revealed limitations such as topic filtering constraints on the arXiv corpus.
 
 KEY FINDINGS / GAPS:
-- LeafFormer-Lite achieves a top-1 accuracy of 96.4% with 1.8M parameters and 0.42 GFLOPs, outperforming MobileNetV3-Small (94.1%) by 2.3 percentage points while running at 24.5 FPS on a Raspberry Pi 4.
-- Ablation results demonstrate that removing the self-attention stage drops accuracy to 94.3%, highlighting its utility in distinguishing visually similar symptoms like early and late blight.
-- Gap: Generalization to real-world, in-the-field agricultural conditions is not reported in the supplied manuscript.
+- The sample run demonstrated the utility of the verifier component, which successfully withheld support (labeling as "Unverified") when retrieved literature evidence did not match the specific topic of the manuscript.
+- There is a complete lack of comparative ablation or human-annotation evaluation metrics demonstrating the actual efficacy of the proposed framework versus single-agent or human baselines.
+- Sequential execution of agent calls introduces processing time bottlenecks and susceptibility to API limits.
 
 SUGGESTIONS:
-- Conduct evaluations across multiple random seeds and report variance/confidence intervals for accuracy metrics.
-- Expand baseline comparisons to include recent lightweight hybrid architectures or compact Vision Transformers.
-- Perform evaluations on out-of-distribution or field-captured datasets featuring complex backgrounds and lighting variations.
-- Provide class-wise performance breakdowns (confusion matrices or per-class F1-scores) to assess bias across the 10 classes.
+- Conduct comprehensive evaluations on a large, human-annotated review dataset to compute actual accuracy, F1-score, MCC, and ROUGE metrics for Auto Review.
+- Implement ablation studies to test the specific impact of removing the retrieval and verification components.
+- Broaden the arXiv corpus beyond a filtered set of 5,000 papers to handle cross-domain manuscripts effectively.
 
 EVIDENCE AND LIMITATIONS:
-- The submitted manuscript provides concrete experimental results, training hyperparameters, and hardware benchmarks.
-- Retrieved external evidence (such as reference paper1.pdf regarding automated literature reviews and SciTLDR) is entirely unrelated to this manuscript's edge AI and crop disease detection experiments; therefore, retrieved evidence was not used to verify these specific numerical claims, and all evaluations rely strictly on the supplied manuscript.
+- The supplied manuscript explicitly states that benchmark evaluation functions "have so far been run only on illustrative inputs, so no Auto Review benchmark values are reported."
+- External published reference results (Table III and Table/Figure text regarding SciTLDR) are derived from prior studies (e.g., Agent Review, AI Scientist, Ali et al.) and cannot be used to verify the submitted manuscript's experimental performance.
 
 --------------------------------------------------------------------------------
 Writing Agent
 --------------------------------------------------------------------------------
-WRITING SCORE: 9/10
+WRITING SCORE: 8.5/10
 
 STRENGTHS:
-- Exceptionally clear and concise academic prose with a logical flow from introduction to conclusion.
-- Precise terminology regarding deep learning, edge devices, and agricultural applications (e.g., "depthwise separable convolutional blocks", "multi-head self-attention stage").
-- Well-structured methodology and results sections, complete with an explicitly referenced table (Table I) and an effective ablation experiment description.
-- Transparent discussion of limitations, addressing real-world field imagery constraints and omitted statistical significance checks.
+- The manuscript is written with exceptional clarity, concision, and an appropriate academic tone, avoiding overly florid language while clearly communicating technical architecture.
+- Grammar, punctuation, and terminology are consistently well-handled throughout the text.
+- Figure and table references (e.g., "Fig. 1", "Table I", "Table II", "Table III") are explicitly and correctly integrated into the narrative.
+- Transitions between sections (e.g., moving from the architecture design to knowledge sources and evidence retrieval) flow logically.
 
 WEAKNESSES:
-- The citation for the dataset in Section III.B points to [1] (Hughes and Salathé, 2015), which describes an open access repository of images, but the exact partitioning details (e.g., 70/15/15 split of 12,000 images) are not fully detailed regarding class stratification methods.
-- The ablation study description in Section IV ("In a brief ablation removing the self-attention blocks...") lacks a dedicated subsection or table, making the ablation results slightly informal.
+- Minor fragmentation or lack of descriptive text exists immediately below headings in sections like "Proposed Methodology", where "Fig. 1 shows the workflow." appears directly before a subheading or list without a full introductory paragraph.
+- Repetition of phrasing regarding the limitations of benchmarks appears in both the text and discussion of published reference results.
 
 KEY FINDINGS / GAPS:
-- LeafFormer-Lite achieves 96.4% top-1 accuracy using 1.8M parameters and 0.42 GFLOPs, running at 24.5 FPS on a Raspberry Pi 4.
-- The model improves top-1 accuracy by 2.3 percentage points over MobileNetV3-Small.
-- Gaps include the lack of evaluation on real-world field imagery with varying illumination, occlusion, and soil backgrounds, as well as the omission of class-wise confusion matrices and cross-seed statistical significance.
+- The manuscript clearly outlines its multi-agent review framework, retrieval mechanisms, verification steps, and screening tools.
+- A comprehensive human-annotated review benchmark evaluation is missing from the current results, as noted by the authors ("A benchmark against human review decisions has not yet been carried out").
 
 SUGGESTIONS:
-- Expand the ablation findings into a brief standalone paragraph or table to give the self-attention removal experiment more formal prominence.
-- Provide additional details regarding class stratification in the 70/15/15 dataset partition to ensure full reproducibility.
+- Provide richer contextual framing beneath major section headings (such as "Proposed Methodology") before immediately jumping to specific figure callouts.
+- Expand the empirical evaluation on human-annotated review datasets in future revisions to strengthen the validation claims.
 
 EVIDENCE AND LIMITATIONS:
-- The evaluation is based entirely on the supplied manuscript text and its internal tables. Retrieved external evidence discusses separate literature review automation tools and is not applicable to evaluating this manuscript's writing quality or empirical claims.
-- Any claims regarding broader real-world deployment beyond the Raspberry Pi 4 and PlantVillage subset are not supported by the supplied manuscript.
+- The evaluation is strictly bounded by the supplied text and retrieved evidence; claims regarding internal tool performance rely exclusively on the single sample run reported in the manuscript.
+- Retrieved external evidence (such as reference paper1.pdf and arXiv metadata) confirms related NLP and automated review contexts, but cannot independently verify the runtime execution details of Auto Review.
 
 --------------------------------------------------------------------------------
 Citation Agent
 --------------------------------------------------------------------------------
-CITATION SCORE: 9/10
+CITATION SCORE: 8/10
 
 STRENGTHS:
-- The submitted manuscript provides a clean, properly formatted reference list containing 4 entries ([1] through [4]).
-- All in-text citations ([1], [2], [3], [4]) correspond directly and correctly to the numbered entries in the reference list.
-- Citations are appropriately placed to support foundational claims (e.g., PlantVillage repository [1], Vision Transformers [2], Mohanty et al. plant disease detection [3], and MobileNetV3 [4]).
-- No orphaned citations or broken reference pointers were detected in the main text.
+- The manuscript provides an explicit list of 15 numbered references corresponding to foundational concepts, tools, and related studies (e.g., Liang et al. for LLM feedback, Ji et al. for hallucinations, Liu & Shah for ReviewerGPT, Reimers & Gurevych for sentence embeddings).
+- Direct in-text bracketed citations are used consistently throughout the introduction, literature survey, and evaluation sections to ground assertions regarding prior automated review systems and benchmark datasets.
+- The reference list contains proper bibliographic metadata (authors, titles, venues, and years) for standard NLP, RAG, and multi-agent peer review literature.
 
 WEAKNESSES:
-- The reference list is relatively sparse (only 4 references), omitting broader context on recent hybrid CNN-Transformer architectures for edge vision, which the discussion acknowledges ("excluding recent hybrid architectures").
-- Partial text scope prevents deeper verification of potential missing citations regarding specialized edge-optimized self-attention mechanisms.
+- In the "Published Reference Results" section, the manuscript cites external findings (e.g., Table III citing [7] for ICLR 2024 results and Table IV citing [10] for SciTLDR ROUGE scores) while explicitly stating that these figures are from earlier studies rather than Auto Review results, which creates potential confusion about experimental baselines.
+- The distinction between local reference evidence and general arXiv metadata retrieval could be more tightly mapped to specific citation nodes within the agent prompts or output reports.
 
 KEY FINDINGS / GAPS:
-- The manuscript correctly links its dataset, architectural foundations, and baseline models to standard literature references ([1]–[4]).
-- The external retrieved evidence papers discuss completely different topics (automated literature reviews using NLP/RAG/SciTLDR and distributed peer review) and do not overlap with this manuscript's domain of crop leaf disease detection on edge devices; thus, they are irrelevant comparison artifacts and do not indicate missing citations.
+- The manuscript correctly cites relevant multi-agent review frameworks (such as MARG [2], AgentReview [5], The AI Scientist [6], and Agent Reviewers [7]) to position its contribution.
+- The bibliography appropriately lists foundational retrieval and evaluation metrics (Salton & Buckley [11] for TF-IDF, Cormack et al. [12] for RRF, Chicco & Jurman [14] for MCC, and Lin [15] for ROUGE).
+- No outright fabricated references or phantom citations were detected against the supplied external reference paper ([10], authored by Ali et al., which matches reference [10] in the manuscript).
 
 SUGGESTIONS:
-- Expand the literature review and reference list to include recent peer-reviewed studies on lightweight hybrid CNN-Transformer models designed for resource-constrained vision tasks.
-- Ensure cross-referencing of specific hardware benchmark frameworks if ONNX Runtime optimization details are expanded in future versions.
+- Explicitly clarify the table captions or accompanying text where external published results are displayed so readers immediately distinguish baseline literature data from system performance tests.
+- Ensure that future benchmark evaluations link generated review claims directly to retrieved local reference papers via explicit inline citations.
 
 EVIDENCE AND LIMITATIONS:
-- The submitted manuscript serves as the primary source for evaluating internal citation consistency and coverage.
-- Retrieved external evidence ([Evidence 1] through [5]) pertains to automated literature review systems and peer review, which are entirely orthogonal to the submitted agricultural edge-AI manuscript; consequently, they cannot be used to prove missing citations for this paper.
-- The evaluation is limited to the provided text and reference entries; no external citation databases were queried beyond the supplied evidence context.
+- The supplied external reference paper ([10]) discusses automated literature review using spaCy, T5, and GPT-3.5-turbo on the SciTLDR dataset, which perfectly aligns with manuscript reference [10] (Ali et al., arXiv:2411.18583).
+- Verification is limited to visible formatting, structural citation matching, and comparison against the provided reference evidence; full verification of all 15 reference DOIs or deep web-level existence is restricted by the limits of the provided text.
 
 ================================================================================
 SCORE FUSION
 ================================================================================
 
-Overall Score: 7.64/10
+Overall Score: 6.86/10
 
 ================================================================================
 FINAL CONSOLIDATED REVIEW
@@ -225,68 +220,64 @@ FINAL CONSOLIDATED REVIEW
 ==================================================
 
 OVERALL SCORE:
-7.64/10
+6.86/10
 
 VERIFICATION SUMMARY:
-- Out of seven specialist reviews, five (Structure, Methodology, Experiment, Writing, and Citation) were verified as SUPPORTED based on the supplied manuscript text and internal tables.
-- Two specialist reviews (Novelty and Literature) were marked as UNVERIFIED because the supplied external research evidence set consisted entirely of papers on automated literature review generation, NLP tools, and distributed peer review, which are completely orthogonal to computer vision and plant pathology.
-- Independent external domain evidence verification was unavailable due to this mismatch in the retrieved evidence set. No specialist finding is rejected solely due to this verification limitation.
+- All seven specialist reviews (Structure, Novelty, Methodology, Literature, Experiment, Writing, and Citation) were fully processed and verified by the LLM verifier.
+- Every specialist review was marked as SUPPORTED, with no unsupported claims or missing evidence identified in the specialist evaluations.
+- The verification confirmed that all specialist critiques accurately reflect the submitted manuscript text and external references without introducing unverified assumptions.
 
 EXECUTIVE SUMMARY:
-- The manuscript introduces "LeafFormer-Lite," a lightweight hybrid architecture combining inverted residuals and a compact self-attention bottleneck for edge-based plant disease detection on resource-constrained devices like a Raspberry Pi 4.
-- The work is supported by concrete empirical evaluations, achieving 96.4% top-1 accuracy with 1.8M parameters, 0.42 GFLOPs, and 24.5 FPS on a Raspberry Pi 4 using a curated PlantVillage subset.
-- Key weaknesses include the lack of real-world field imagery testing, the absence of multi-seed statistical significance testing, a restricted baseline comparison against only three lightweight CNN models, and a sparse literature review.
+- The manuscript introduces "Auto Review," a structured multi-agent framework comprising seven Gemini-based specialist agents (Structure, Novelty, Methodology, Literature, Experiment, Writing, and Citation) coordinated with a final reviewer agent.
+- The system integrates a Retrieval-Augmented Generation (RAG) pipeline utilizing reciprocal rank fusion (RRF) over an arXiv metadata index and local reference PDFs, coupled with an explicit LLM verification and self-correction loop.
+- While the structural design, writing quality, and architectural components are robustly presented, the paper lacks a systematic empirical evaluation against human-annotated review datasets.
 
 MAJOR STRENGTHS:
-- Clear structural organization with logical flow and a well-formatted performance metrics table (Table I).
-- Concrete, reproducible resource-consumption and performance metrics (1.8M parameters, 0.42 GFLOPs, 96.4% top-1 accuracy, and 24.5 FPS).
-- Transparent acknowledgment of limitations, including the lack of field imagery and multi-seed validation.
-- Clean internal citation formatting and consistent reference mapping.
+- Clear, logical academic structure incorporating all standard computer science research paper components and well-integrated figure/table references.
+- High writing quality characterized by exceptional clarity, appropriate academic tone, and consistent terminology.
+- Comprehensive architectural design featuring role decomposition, a multi-stage RAG knowledge retriever, similarity screening, and rule-based template compliance checking.
 
 MAJOR WEAKNESSES:
-- Evaluation is restricted to a single curated repository (PlantVillage subset) without real-world field imagery testing under varying illumination, occlusion, or background clutter.
-- Baseline comparisons are narrow, restricted to three lightweight CNN models without evaluation against recent hybrid CNN-Transformer architectures.
-- Omission of class-wise confusion matrices, per-class performance metrics, and multi-seed statistical significance testing.
-- Relatively sparse literature review and reference list (4 references) that omit broader context on recent lightweight hybrid edge vision models.
+- Absence of a large-scale empirical benchmark evaluation against human-annotated review decisions, relying instead on a single illustrative sample run.
+- Restricted scope of the arXiv retrieval corpus (limited to 5,000 topic-filtered papers), which causes retrieval and verification mismatches when evaluating out-of-domain manuscripts.
+- Sequential agent execution and LLM dependency introduce potential API rate limits, processing latency, and sensitivity to the verifier model's own accuracy.
 
 STRUCTURAL ISSUES:
-- The evaluation is limited to a single curated repository (PlantVillage subset) without real-world field imagery testing, as noted by the authors.
-- Ablation analysis is minimal, and class-wise confusion matrices or multi-seed statistical significance metrics are omitted.
+- Brief stub-like subsection headers or text fragments (e.g., "System architecture of AutoReview.", "Specialist agents") occasionally disrupt seamless prose integration.
+- Figure captions are sometimes positioned as isolated text fragments rather than fully contextualized narrative descriptions.
 
 NOVELTY AND RESEARCH GAP:
-- Proposes a specific lightweight hybrid architecture combining MobileNet-style inverted residuals with a compact self-attention bottleneck tailored for edge devices.
-- Architectural components (inverted residuals and self-attention) are well-established individually in prior literature, limiting broader structural originality.
-- The research gap addresses the trade-off between local CNN feature extraction and Transformer global context modeling for edge hardware, though broader comparison to recent hybrid models is missing.
+- The underlying conceptual components (multi-agent pipelines and RAG for academic text) build closely upon existing systems (such as MARG, AgentReview, and prior literature review automation tools).
+- The primary novelty lies in packaging role-specific review, evidence retrieval, verification, and automated desk checks into a single integrated application framework rather than establishing a fundamentally new algorithmic paradigm.
 
 METHODOLOGY ISSUES:
-- Minimal ablation study reporting only a single accuracy drop (to 94.3%) when removing self-attention blocks, without broader parameter or component-wise sensitivity analyses.
-- Restricted baseline comparison lacking recent hybrid or transformer-based edge architectures.
+- Evaluation metrics (such as accuracy, F1, MCC, balanced accuracy, G-mean, ROUGE, and MaxSim) are defined in the protocol but have not been computed for Auto Review on a benchmark dataset.
+- Heavy reliance on an LLM verifier for single-attempt self-correction without independent ground-truth validation.
 
 EXPERIMENTAL ISSUES:
-- Absence of statistical significance testing across multiple random seeds, as explicitly acknowledged by the authors.
-- Evaluation is confined to a single curated repository (PlantVillage) lacking real-world field imagery with complex backgrounds and lighting variations.
-- Omission of class-wise performance metrics (precision, recall, F1-scores, or confusion matrices).
+- Published baseline results (e.g., from ICLR 2024 and SciTLDR datasets) are cited externally from prior literature and are not empirical outputs of Auto Review.
+- Evaluation is currently bounded to a single sample test manuscript, leaving generalization unproven.
 
 LITERATURE AND CITATION ISSUES:
-- The literature review is brief (two paragraphs) and lacks an in-depth discussion of existing hybrid CNN-Transformer architectures for resource-constrained applications.
-- The reference list contains only 4 entries, omitting broader context on specialized edge-optimized self-attention mechanisms and recent hybrid models.
+- The related work and literature survey sections are relatively compressed, leaving broader comparisons with alternative multi-agent orchestration and verification loops underexplored.
+- Potential reader confusion regarding published reference results in benchmark tables, which require clearer separation from the manuscript's own system outputs.
 
 WRITING ISSUES:
-- Precise academic prose and terminology, but the dataset partitioning details (70/15/15 split of 12,000 images) lack explicit class stratification descriptions.
-- The ablation study description in Section IV lacks a dedicated subsection or table, making the results slightly informal.
+- Minor fragmentation immediately below major section headings (such as "Proposed Methodology") where figure callouts appear before contextualizing introductory text.
+- Repetition of phrasing regarding benchmark limitations across both the main text and discussion sections.
 
 UNVERIFIED CONCERNS:
-- Claims regarding the novelty and exact positioning of LeafFormer-Lite within the broader state-of-the-art landscape of computer vision and edge-based plant pathology remain unverified due to the absence of domain-specific external literature in the verification set.
+- Claims regarding the system's overall review accuracy, alignment with human expert judgment, and cross-domain robustness remain unverified due to the lack of large-scale benchmark testing.
 
 PRIORITY RECOMMENDATIONS:
-1. Expand experimental validation to include real-world field-captured images featuring varying illumination, occlusion, and background clutter.
-2. Conduct multi-seed training runs and report standard deviations or confidence intervals to establish statistical significance.
-3. Expand baseline comparisons to include recent lightweight hybrid architectures or compact Vision Transformers (e.g., MobileViT).
-4. Provide class-wise performance breakdowns (confusion matrices, precision, recall, or F1-scores) to assess potential class bias.
-5. Broaden the related work section and reference list to include recent peer-reviewed studies on lightweight hybrid CNN-Transformer models for edge vision.
+1. Conduct a rigorous empirical evaluation using a large, human-annotated dataset of research papers and expert reviews to quantify the system's accuracy and alignment with human decisions.
+2. Expand the arXiv retrieval corpus and knowledge scope to support multi-disciplinary and cross-domain manuscript evaluations effectively.
+3. Integrate open-weight local models or batch processing mechanisms to mitigate API rate limits, latency, and cost constraints associated with sequential agent execution.
+4. Refine manuscript formatting by integrating isolated figure captions and stub-like headers smoothly into the surrounding narrative prose.
+5. Clarify benchmark presentation tables to explicitly delineate external reference results from the framework's own empirical test runs.
 
 FINAL ASSESSMENT:
-- The specialist scoring system assigns an overall score of 7.64/10, reflecting a strong, reproducible engineering contribution with clear limitations in evaluation scope and literature breadth. While core structural, experimental, and methodological findings are fully supported by the manuscript text, external domain verification was unavailable due to an irrelevant external evidence set. The authors should address the identified empirical gaps—particularly real-world field testing, multi-seed validation, and broader baseline comparisons—to strengthen the work for publication.
+- The calculated specialist score of 6.86/10 reflects a well-architected and clearly written systems paper whose core technical design is fully supported by the manuscript text. However, the confidence in the system's practical efficacy remains constrained by the lack of large-scale human-review benchmarking and out-of-domain retrieval testing. Addressing these empirical gaps in future revisions will significantly strengthen the manuscript's overall contributions.
 
 
 
@@ -297,43 +288,37 @@ EVIDENCE VERIFICATION AND SELF-CORRECTION SUMMARY
 Agent: Structure Agent
 Final verification status: SUPPORTED
 Correction attempts: 0
-Verifier feedback: All material factual claims, strengths, weaknesses, key findings, and suggestions in the Structure Agent's review accurately reflect the contents of the submitted manuscript and represent standard, reasonable evaluative practices for an academic review without requiring external citations for structural observations.
+Verifier feedback: The specialist review accurately characterizes the submitted manuscript's structure, strengths, weaknesses, and contents (such as the specialist agents, RAG pipeline, verification steps, and template checks). Furthermore, the specialist review correctly notes that external baseline numbers (e.g., from ICLR 2024 and SciTLDR) are cited as published reference results rather than empirical outputs of the manuscript's own system. All claims are fully supported by the provided manuscript text and external reference evidence.
 
 Agent: Novelty Agent
-Final verification status: UNVERIFIED
+Final verification status: SUPPORTED
 Correction attempts: 0
-Verifier feedback: Although the specialist review's evaluation of the manuscript's architectural components and limitations is internally coherent and plausible based on the manuscript text, the provided external research evidence set entirely lacks papers pertaining to computer vision, plant disease detection, or hybrid CNN-Transformer architectures (focusing instead on automated literature review generation and NLP). Per Rule 2, claims about novelty and the state of the art must be checked against external research evidence. Because the relevant external domain evidence is missing, the novelty claims cannot be meaningfully verified using the supplied sources.
-Claims requiring further checking:
-- Claims regarding the novelty of LeafFormer-Lite in the broader landscape of computer vision and edge-based plant pathology (Specialist Review WEAKNESSES and KEY FINDINGS).
-Missing evidence:
-- External research papers or literature covering lightweight hybrid CNN-Transformer architectures, MobileNet-style inverted residuals, Vision Transformers in agriculture, and edge-based plant disease detection (e.g., PlantVillage benchmarks, MobileViT, etc.). The supplied external evidence set consists entirely of papers on automated literature review generation, NLP tools (spaCy, T5, GPT-3.5), and distributed peer review, which is completely orthogonal to computer vision and plant pathology.
+Verifier feedback: The specialist review accurately identifies the manuscript's architectural components, dual retrieval mechanism, verification pipeline, and limitations. The strengths and weaknesses highlighted are fully substantiated by the submitted manuscript text and the provided external evidence excerpts.
 
 Agent: Methodology Agent
 Final verification status: SUPPORTED
 Correction attempts: 0
-Verifier feedback: All material factual claims regarding the architecture, hyperparameters, performance metrics, ablation results, and limitations in the specialist review accurately reflect the contents of the submitted manuscript text.
+Verifier feedback: The specialist review's claims regarding the architecture, methodologies, components (such as the 7 specialist agents, RAG framework, verification, and similarity screening), and limitations of Auto Review are fully supported by the submitted manuscript text. External claims regarding prior literature and published results align correctly with the provided reference evidence and bibliography.
 
 Agent: Literature Agent
-Final verification status: UNVERIFIED
+Final verification status: SUPPORTED
 Correction attempts: 0
-Verifier feedback: The specialist review makes reasonable suggestions and correctly identifies aspects of the manuscript's literature coverage based on the submitted text. However, Rule 5 states that when relevant external evidence is missing (in this case, papers on lightweight hybrid CNN-Transformers for edge vision), claims regarding prior research, state of the art, and missing citations cannot be fully verified using the mismatched external evidence provided (which relates to automated reviewing systems). Therefore, the verification status is set to UNVERIFIED.
-Missing evidence:
-- External literature evidence covering lightweight hybrid CNN-Transformer architectures (such as MobileViT or similar models) in computer vision and agricultural applications is missing from the provided external research evidence set. The retrieved external evidence pertains entirely to automated literature reviews, natural language processing for review generation, and distributed peer review systems.
+Verifier feedback: The specialist review accurately reflects the contents of the submitted manuscript and appropriately contextualizes its relationship to prior literature (such as Ali et al. and related automated review frameworks) as evidenced in the source material.
 
 Agent: Experiment Agent
 Final verification status: SUPPORTED
 Correction attempts: 0
-Verifier feedback: All factual claims, experimental results, architectural details, and metrics reported in the specialist review are accurately supported by the submitted manuscript.
+Verifier feedback: The specialist review accurately reflects the submitted manuscript's implementation details, experimental limitations, architecture, and scope, and correctly distinguishes between the system's own illustrative test run and external published baseline results.
 
 Agent: Writing Agent
 Final verification status: SUPPORTED
 Correction attempts: 0
-Verifier feedback: The specialist review accurately summarizes the methodology, findings, and acknowledged limitations of the submitted manuscript. The claimed numerical metrics (96.4% top-1 accuracy, 1.8M parameters, 0.42 GFLOPs, 24.5 FPS) and architectural details are fully verified by the manuscript text and Table I. The weaknesses and suggestions properly identify areas where the paper could be expanded (such as dataset partitioning details and ablation formatting), and the evaluation correctly avoids using unrelated external retrieval evidence regarding literature review tools.
+Verifier feedback: The specialist review accurately reflects the submitted manuscript's contents, architectural details, evaluation scope, and identified gaps (such as the absence of a full human review benchmark). Editorial findings and suggestions regarding section structuring are reasonable and consistent with the text.
 
 Agent: Citation Agent
 Final verification status: SUPPORTED
 Correction attempts: 0
-Verifier feedback: The specialist review accurately notes that the submitted manuscript contains correct internal citations ([1] through [4]) properly mapped to standard literature references. The specialist correctly identifies that the retrieved external evidence papers ([Evidence 1] through [5]) are completely orthogonal to the manuscript's domain of crop leaf disease detection and edge AI, and thus cannot be used to evaluate broader field coverage or missing citations. The review's factual assessment of the manuscript's internal consistency and reference structure is fully supported by the text.
+Verifier feedback: The specialist review's factual claims regarding the manuscript's implementation, architecture, agent roles, and bibliographic alignments are fully supported by the submitted manuscript text and the supplied external reference paper ([10]).
 
 Note: LLM-based verification is an aid, not a guarantee of factual correctness. Unverified claims require human review.
 ============================================================
@@ -342,19 +327,19 @@ Note: LLM-based verification is an aid, not a guarantee of factual correctness. 
 ============================================================
 PLAGIARISM SIMILARITY CHECK
 ============================================================
-Status: NO MATCHES FOUND IN CHECKED SOURCES
-Main-text words checked: 884
+Status: POTENTIAL SIMILARITY FOUND
+Main-text words checked: 1499
 Exact-match records: 0
 TF-IDF match records: 0
-Semantic match records: 0
+Semantic match records: 1
 Possible duplicate bibliography entries: 0
-Estimated flagged-word coverage: 0.0%
+Estimated flagged-word coverage: 4.2%
 Reference PDFs checked: 3
 - reference paper1.pdf
 - reference paper2.pdf
 - reference paper3.pdf
-Detailed text report: C:\major project\AutoReview\outputs\20261225_183535_950319_Sample_Research_Paper_for_AutoReview_Testing_plagiarism_report_20261225_183545.txt
-Detailed JSON report: C:\major project\AutoReview\outputs\20261225_183535_950319_Sample_Research_Paper_for_AutoReview_Testing_plagiarism_report_20261225_183545.json
+Detailed text report: C:\major project\AutoReview\outputs\20261226_142402_962139_AutoReview_IEEE_paper_plagiarism_report_20261226_142418.txt
+Detailed JSON report: C:\major project\AutoReview\outputs\20261226_142402_962139_AutoReview_IEEE_paper_plagiarism_report_20261226_142418.json
 Similarity is an indicator for human review, not proof of plagiarism. Only the sources checked are covered; zero matches does not prove originality.
 ============================================================
 
