@@ -78,7 +78,7 @@ AutoReview/
 
 The processed RAG corpus and TF-IDF index are included in `data/research_dataset/index/` and `data/research_dataset/processed/`.
 
-The raw arXiv metadata snapshot (`arxiv-metadata-oai-snapshot.json`, ~3.6 GB) is excluded from this repository due to GitHub's 100 MB file size limit. If you want to rebuild the index from scratch:
+The raw arXiv metadata snapshot (`arxiv-metadata-oai-snapshot.json`) is excluded from this repository due to GitHub's 100 MB file size limit. If you want to rebuild the index from scratch:
 
 1. Download the dataset from: [https://www.kaggle.com/datasets/akhilakonda18/search-paper-abstract]
 2. Place the file at: `data/research_dataset/arxiv-metadata-oai-snapshot.json`
